@@ -51,6 +51,31 @@ jobs:
       - name: Run mypy
         run: mypy src
 
+  numbers:
+    name: Public numbers in sync
+    # The README badge, the project trees and the promotion drafts quote the
+    # test count, the file count, the command count and the product count.
+    # They used to drift silently (a 309-test badge against 362 tests, a
+    # package.json stuck on an old version) until v0.27.0. This gate makes
+    # the drift a build failure instead of a reader's confusion.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install
+        run: pip install -e .
+
+      - name: Install pytest
+        run: pip install pytest
+
+      - name: Audit the public numbers
+        run: python scripts/release.py --check
+
   test:
     name: Tests (${{ matrix.os }}, Python ${{ matrix.python-version }})
     runs-on: ${{ matrix.os }}

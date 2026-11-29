@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 > name `agent_skill_manager` is kept for the python package to avoid
 > confusion with skill-creator projects). ``pip install cn-skill-sync``.
 
+## Unreleased
+
+### Feat
+
+- **scripts,ci**: one-command release pipeline (`python scripts/release.py 0.28.0`) - bumps the version in all five sources, rewrites the public numbers from measured facts, generates the changelog section from the commits, runs the gates, waits for CI to go green before tagging, publishes to PyPI, verifies the install from the real index and creates the GitHub Release; `--dry-run` shows the plan, `--check` audits the numbers and is wired into CI as a build gate
+
+### Docs
+
+- **consistency**: the README test badge now carries the collected count (`Tests-453`) instead of the passed count, which differed per platform because one test is Windows-only
+
 ## v0.27.0 (2026-11-29)
 
 ### Feat

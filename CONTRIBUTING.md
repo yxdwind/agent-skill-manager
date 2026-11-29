@@ -103,6 +103,43 @@ pre-commit install         # one-time setup
 - [ ] Commit header follows Conventional Commits
 - [ ] `CHANGELOG.md` Unreleased section updated if user-visible
 
+## Releasing
+
+One command does the whole thing - version bump, public numbers, changelog,
+gates, commit, CI wait, tag, PyPI, verification, GitHub Release:
+
+```bash
+python scripts/release.py 0.28.0 --dry-run   # print the plan, change nothing
+python scripts/release.py 0.28.0             # release
+```
+
+What it does, in order:
+
+1. **Preflight** - clean tree, on `master`, in sync with `origin/master`,
+   the target version is valid and newer, and the tag does not exist yet.
+2. **Facts** - the real test count (collected, so it is identical on every
+   platform), the test-file count, the command count and the product count.
+3. **Bump** - the version in all five sources: `pyproject.toml`
+   `[project].version`, `pyproject.toml` `[tool.commitizen].version`,
+   `src/__init__.py`, `package.json` and the `CHANGELOG.md` heading.
+4. **Sync the public numbers** - the README badges / project trees and the
+   `docs/promotion/` drafts are rewritten from the facts.
+5. **Gates** - pytest, ruff, mypy, a wheel build and a clean-venv smoke
+   install of that wheel.
+6. **Commit + push**, then **wait for CI to go green** on that commit.
+7. **Tag + push the tag** - this fires the `Publish to PyPI` workflow.
+8. **Verify** - the workflow succeeded, PyPI serves the version, and a clean
+   venv installs *from the real index* and runs the smoke checks.
+9. **GitHub Release** with notes generated from the changelog.
+
+Useful flags: `--check` (audit the numbers and exit non-zero on drift - CI
+runs it), `--sync-numbers` (update the numbers without a release),
+`--no-publish` (stop after pushing the release commit), `--notes-file FILE`
+(custom release notes), `--yes` (skip the confirmation).
+
+The script refuses to tag before CI is green: the tag is what triggers the
+PyPI publish, so the CI wait is a hard gate, not a nicety.
+
 ## Release / number discipline
 
 Docs have been wrong before (a `3.8+` badge against `requires-python >=3.10`,
@@ -113,14 +150,22 @@ must have one authoritative source and a reproduce command. Before tagging:
 |-------|-----------------|-----------|-----------------|
 | version | `pyproject.toml` `[project].version` | `askill version` | `[tool.commitizen].version`, `src/__init__.py`, `package.json`, `CHANGELOG.md` |
 | Python floor | `pyproject.toml` `requires-python` | — | both README Python badges |
-| test count | `pytest -q` | `pytest -q` | both README Tests badges, project-structure trees, `docs/promotion/` drafts |
+| test count | collected test count | `python scripts/release.py --check` | both README Tests badges, project-structure trees, `docs/promotion/` drafts |
 | command count | `add_parser` calls in `controllers/parsers/` | `grep -rh "add_parser(" src/controllers/parsers/*.py \| wc -l` | both README project-structure trees |
 | product count | `len(PRODUCTS)` | `askill products` | both README tables / badges, this file |
+
+The test count is the **collected** count, not the passed count: the suite
+has a Windows-only test, so "452 passed on Linux" vs "453 passed on Windows"
+would make the badge lie on one of the two platforms. `python scripts/release.py
+--check` is wired into CI, so a stale number is now a build failure instead
+of a reader's confusion.
 
 Known release pitfalls (learned the hard way): `cz bump --changelog` has been
 observed to print a plan without writing files — verify the diff before tagging;
 create the tag only after the bump commit lands; check README heading anchors
-before renaming a heading (a badge links to `#支持的产品`).
+before renaming a heading (a badge links to `#支持的产品`); PyPI's `/simple/`
+index lags the JSON API by 1–3 minutes, and `uv` caches the index, so an
+install right after publishing needs `uv pip install --refresh`.
 
 ## Code style
 
