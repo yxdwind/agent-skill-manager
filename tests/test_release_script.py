@@ -310,7 +310,16 @@ def test_render_release_notes_splits_highlights_and_fixes():
 def test_release_title_uses_the_first_feature():
     section = rel.render_changelog_section(
         ["feat(auto-adopt): import product skills"], "0.28.0", "2026-11-29")
-    assert rel.release_title(section, "0.28.0") == "v0.28.0 - import product skills"
+    assert rel.release_title(section, "0.28.0") == "v0.28.0 — import product skills"
+
+
+def test_release_title_cuts_a_long_bullet_down_to_a_title():
+    subject = ("feat(scripts): one-command release pipeline "
+               "(`python scripts/release.py`) - bumps the version in all five "
+               "sources and waits for CI")
+    section = rel.render_changelog_section(
+        [subject], "0.28.0", "2026-11-29")
+    assert rel.release_title(section, "0.28.0") == "v0.28.0 — one-command release pipeline"
 
 
 def test_release_title_falls_back_to_the_version():

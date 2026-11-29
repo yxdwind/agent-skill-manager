@@ -776,7 +776,12 @@ def changelog_section(text: str, version: str) -> str:
 
 
 def release_title(section: str, version: str) -> str:
-    """``v0.28.0 - <first feature>`` - the repo's release-title convention."""
+    """``v0.28.0 - one-command release pipeline`` - the repo's title convention.
+
+    The first feature bullet is the headline, but a bullet is a sentence:
+    it has to be cut down to a title, otherwise the release title becomes
+    a paragraph.
+    """
     current = ""
     for line in section.splitlines():
         if line.startswith("### "):
@@ -784,7 +789,16 @@ def release_title(section: str, version: str) -> str:
             continue
         if current == "Feat" and line.startswith("- "):
             subject = re.sub(r"^-\s*(?:\*\*[^*]+\*\*:\s*)?", "", line).strip()
-            return f"v{version} - {subject}"
+            # cut at the first clause break
+            for separator in (" - ", " — ", ", ", "; "):
+                if separator in subject:
+                    subject = subject.split(separator)[0].strip()
+                    break
+            # a trailing parenthetical is noise in a title
+            head = re.split(r"\s+\(", subject)[0].strip()
+            if len(head) >= 20:
+                subject = head
+            return f"v{version} — {subject}"
     return f"v{version}"
 
 

@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ### Docs
 
-- **consistency**: the README test badge now carries the collected count (`Tests-453`) instead of the passed count, which differed per platform because one test is Windows-only
+- **consistency**: the README test badge now carries the collected count instead of the passed count, which differed per platform because one test is Windows-only
 
 ## v0.27.0 (2026-11-29)
 
