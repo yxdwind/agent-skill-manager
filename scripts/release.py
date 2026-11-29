@@ -542,11 +542,17 @@ def build_wheel(runner: Runner) -> Path:
     if out_dir.exists():
         shutil.rmtree(out_dir)
     if shutil.which("uv"):
-        subprocess.run(["uv", "build", "--wheel", "--out-dir", str(out_dir)],
-                       cwd=str(REPO), capture_output=True, text=True, check=True)
+        command = ["uv", "build", "--wheel", "--out-dir", str(out_dir)]
     else:
-        subprocess.run([sys.executable, "-m", "build", "--wheel", "--outdir", str(out_dir)],
-                       cwd=str(REPO), capture_output=True, text=True, check=True)
+        command = [sys.executable, "-m", "build", "--wheel", "--outdir", str(out_dir)]
+    result = subprocess.run(command, cwd=str(REPO), capture_output=True, text=True,
+                            encoding="utf-8", errors="replace")
+    if result.returncode != 0:
+        # Never swallow the build output: "exit status 2" alone is useless.
+        raise ReleaseError(
+            f"the wheel build failed ({' '.join(command)}):\n"
+            f"{(result.stdout or '')[-2000:]}\n{(result.stderr or '')[-2000:]}"
+        )
     wheels = sorted(out_dir.glob("*.whl"))
     if not wheels:
         raise ReleaseError("the wheel build produced no file")
@@ -562,8 +568,13 @@ def smoke_install_wheel(wheel: Path) -> None:
     subprocess.run([sys.executable, "-m", "venv", str(venv_dir)],
                    capture_output=True, text=True, check=True)
     python = venv_dir / ("Scripts" if sys.platform == "win32" else "bin") / "python"
-    subprocess.run([str(python), "-m", "pip", "install", "--quiet", str(wheel)],
-                   capture_output=True, text=True, check=True)
+    install = subprocess.run([str(python), "-m", "pip", "install", "--quiet", str(wheel)],
+                             capture_output=True, text=True, encoding="utf-8",
+                             errors="replace")
+    if install.returncode != 0:
+        raise ReleaseError(
+            f"installing the built wheel failed:\n{install.stdout[-1500:]}\n"
+            f"{install.stderr[-1500:]}")
     checks = [
         ["-m", "agent_skill_manager.controllers.cli", "version"],
         ["-m", "agent_skill_manager.controllers.cli", "--help"],
@@ -572,7 +583,9 @@ def smoke_install_wheel(wheel: Path) -> None:
         result = subprocess.run([str(python), *check_args], capture_output=True,
                                 text=True, encoding="utf-8", errors="replace")
         if result.returncode != 0:
-            raise ReleaseError(f"wheel smoke check failed: {' '.join(check_args)}")
+            raise ReleaseError(
+                f"wheel smoke check failed: {' '.join(check_args)}\n"
+                f"{(result.stderr or '')[-1500:]}")
 
 
 def gh_available() -> bool:
@@ -671,7 +684,8 @@ def smoke_install_from_pypi(version: str) -> None:
     )
     if result.returncode != 0:
         raise ReleaseError(
-            f"installing {PKG_NAME}=={version} from PyPI failed:\n{result.stderr[-2000:]}"
+            f"installing {PKG_NAME}=={version} from PyPI failed:\n"
+            f"{(result.stdout or '')[-1500:]}\n{(result.stderr or '')[-1500:]}"
         )
     out = subprocess.run(
         [str(python), "-m", "agent_skill_manager.controllers.cli", "version"],
