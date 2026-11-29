@@ -250,7 +250,7 @@ def _run_auto_adopt(*, verbose: bool = True, json_events: bool = False) -> dict:
                 "adopted": adopted,
                 "skipped": notable,
                 "pending": len(found["candidates"]) - len(adopted),
-            }, ensure_ascii=False))
+            }, ensure_ascii=False), flush=True)
     elif verbose and adopted:
         print(f"  [auto-adopt] adopted {len(adopted)} skill(s) from product dirs")
         if notable:
@@ -285,13 +285,27 @@ def watch_loop(
     is repaired even when the central repository is quiet.
     """
     if not CENTRAL_DIR.exists():
-        if json_events:
-            print(json.dumps({"event": "error", "message": f"central repository not found: {CENTRAL_DIR}"}))
+        if auto_adopt:
+            # `--auto-adopt` exists to populate the central repo, so it
+            # creates it when missing. Opt-in only: without the flag the
+            # behaviour below is unchanged.
+            try:
+                CENTRAL_DIR.mkdir(parents=True, exist_ok=True)
+            except OSError as exc:
+                msg = f"could not create the central repository: {CENTRAL_DIR} ({exc})"
+                if json_events:
+                    print(json.dumps({"event": "error", "message": msg}), flush=True)
+                else:
+                    print(msg)
+                return
+        else:
+            if json_events:
+                print(json.dumps({"event": "error", "message": f"central repository not found: {CENTRAL_DIR}"}), flush=True)
+                return
+            print(f"Central repository not found: {CENTRAL_DIR}")
+            from .sync import print_onboarding
+            print_onboarding()
             return
-        print(f"Central repository not found: {CENTRAL_DIR}")
-        from .sync import print_onboarding
-        print_onboarding()
-        return
 
     backend = create_watcher(CENTRAL_DIR, poll_interval=interval)
     mode = backend.describe()
@@ -351,7 +365,7 @@ def watch_loop(
     prev = snapshot_central()
     n_top = len({k.split("/", 1)[0] for k in prev})
     if json_events:
-        print(json.dumps({"event": "start", "backend": mode, "tracking": n_top}))
+        print(json.dumps({"event": "start", "backend": mode, "tracking": n_top}), flush=True)
     else:
         print(f"Tracking {n_top} entries. Ready (watching for changes).", flush=True)
 
@@ -362,7 +376,7 @@ def watch_loop(
             except OSError as exc:
                 # native backend died mid-run: degrade to polling, keep watching
                 if json_events:
-                    print(json.dumps({"event": "backend-fallback", "mode": "poll", "reason": str(exc)}))
+                    print(json.dumps({"event": "backend-fallback", "mode": "poll", "reason": str(exc)}), flush=True)
                 else:
                     print(
                         f"  [watch] {mode} watcher failed ({exc}); "
@@ -391,7 +405,7 @@ def watch_loop(
                     if json_events:
                         print(json.dumps({
                             "event": "deleted", "skill": name, "cleaned_from": sorted(set(cleaned)),
-                        }))
+                        }), flush=True)
                     else:
                         print(f"- deleted skill: {name}")
 
@@ -418,7 +432,7 @@ def watch_loop(
                             "conflicts": [s for s, ok, m in sync_results if m == "conflict"],
                             "pack_pending": [s for s, ok, m in sync_results if m == "pack"],
                             "verdict": new_verdict,
-                        }, ensure_ascii=False))
+                        }, ensure_ascii=False), flush=True)
                     else:
                         print(f"  [watch] synced '{name}' to all products")
                         pack_skipped = [s for s, ok, m in sync_results if m == "pack"]
@@ -448,7 +462,7 @@ def watch_loop(
                     print(json.dumps({
                         "event": "reconcile",
                         "repaired": dict(sorted(repaired.items())),
-                    }, ensure_ascii=False))
+                    }, ensure_ascii=False), flush=True)
     except KeyboardInterrupt:
         if not json_events:
             print("\nWatch stopped.")

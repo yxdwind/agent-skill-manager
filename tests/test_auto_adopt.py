@@ -234,3 +234,47 @@ def test_cli_undo_confirmed_removes_central_but_keeps_source(tmp_path, monkeypat
     assert not (central / "alpha").exists()
     assert source.exists()  # the product-side real directory survives
     assert "alpha" not in load_audit(central)["entries"]
+
+
+def test_watch_auto_adopt_creates_a_missing_central_repo(tmp_path, monkeypatch):
+    """The feature exists to populate the central repo, so it may create it."""
+    missing = tmp_path / "no-central-yet"
+
+    class FakeBackend:
+        def describe(self):
+            return "fake"
+
+        def wait(self, timeout):
+            raise KeyboardInterrupt()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(watch_mod, "CENTRAL_DIR", missing)
+    monkeypatch.setattr(watch_mod, "create_watcher", lambda root, poll_interval=3: FakeBackend())
+    with patch.object(watch_mod, "_run_auto_adopt") as run:
+        watch_mod.watch_loop(interval=1, auto_adopt=True)
+    assert missing.exists()
+    assert run.call_count >= 1
+
+
+def test_watch_without_auto_adopt_still_refuses_a_missing_central_repo(tmp_path, monkeypatch, capsys):
+    missing = tmp_path / "still-missing"
+
+    class FakeBackend:
+        def describe(self):
+            return "fake"
+
+        def wait(self, timeout):
+            raise KeyboardInterrupt()
+
+        def close(self):
+            pass
+
+    monkeypatch.setattr(watch_mod, "CENTRAL_DIR", missing)
+    monkeypatch.setattr(watch_mod, "create_watcher", lambda root, poll_interval=3: FakeBackend())
+    with patch.object(watch_mod, "_run_auto_adopt") as run:
+        watch_mod.watch_loop(interval=1)
+    assert not missing.exists()
+    assert run.call_count == 0
+    assert "Central repository not found" in capsys.readouterr().out
