@@ -3,11 +3,10 @@
 import json
 from unittest.mock import patch
 
-import pytest
-
 import agent_skill_manager.config.products as products_mod
 import agent_skill_manager.services.auto_adopt as aamod
 import agent_skill_manager.services.watch as watch_mod
+import pytest
 from agent_skill_manager.controllers import cli
 from agent_skill_manager.services.auto_adopt import (
     adopt_one,
