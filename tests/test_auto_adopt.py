@@ -3,6 +3,9 @@
 import json
 from unittest.mock import patch
 
+import pytest
+
+import agent_skill_manager.config.products as products_mod
 import agent_skill_manager.services.auto_adopt as aamod
 import agent_skill_manager.services.watch as watch_mod
 from agent_skill_manager.controllers import cli
@@ -24,8 +27,10 @@ def _product(tmp_path, short="proda", method="symlink", extra=None):
         "extra_dirs_macos": [], "extra_dirs_windows": [], "extra_dirs_linux": [],
     }
     if extra:
+        # every platform key, otherwise the Linux CI job scans nothing
         spec["extra_dirs_windows"] = [str(extra)]
         spec["extra_dirs_macos"] = [str(extra)]
+        spec["extra_dirs_linux"] = [str(extra)]
     return spec, pdir
 
 
@@ -77,6 +82,23 @@ def test_native_and_pack_products_are_not_scanned(tmp_path):
 
 
 def test_extra_dirs_are_covered(tmp_path):
+    extra = tmp_path / "extra"
+    extra.mkdir()
+    spec, _ = _product(tmp_path, extra=extra)
+    _skill(extra, "from-extra")
+    found = scan_candidates(central=_central(tmp_path), products=[spec])
+    assert [c["name"] for c in found["candidates"]] == ["from-extra"]
+
+
+@pytest.mark.parametrize("platform_key", ["windows", "macos", "linux"])
+def test_extra_dirs_are_covered_on_every_platform(tmp_path, monkeypatch, platform_key):
+    """The extra-dir keys are per platform.
+
+    A fixture that only sets the Windows and macOS keys scans nothing on the
+    Linux CI runner - the local machine never noticed. Pin all three keys so
+    the platform gap cannot come back unnoticed.
+    """
+    monkeypatch.setattr(products_mod, "_platform_key", lambda: platform_key)
     extra = tmp_path / "extra"
     extra.mkdir()
     spec, _ = _product(tmp_path, extra=extra)
