@@ -45,3 +45,5 @@ htmlcov/
 docs/.vitepress/
 .coverage.*
 .zwork/
+.workbuddy/
+uv.lock
