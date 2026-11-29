@@ -114,7 +114,7 @@ must have one authoritative source and a reproduce command. Before tagging:
 | version | `pyproject.toml` `[project].version` | `askill version` | `[tool.commitizen].version`, `src/__init__.py`, `package.json`, `CHANGELOG.md` |
 | Python floor | `pyproject.toml` `requires-python` | — | both README Python badges |
 | test count | `pytest -q` | `pytest -q` | both README Tests badges, project-structure trees, `docs/promotion/` drafts |
-| command count | `add_parser` calls in `cli.py` | `grep -c add_parser src/controllers/cli.py` | both README project-structure trees |
+| command count | `add_parser` calls in `controllers/parsers/` | `grep -rh "add_parser(" src/controllers/parsers/*.py \| wc -l` | both README project-structure trees |
 | product count | `len(PRODUCTS)` | `askill products` | both README tables / badges, this file |
 
 Known release pitfalls (learned the hard way): `cz bump --changelog` has been

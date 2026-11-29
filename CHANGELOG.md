@@ -8,11 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 > name `agent_skill_manager` is kept for the python package to avoid
 > confusion with skill-creator projects). ``pip install cn-skill-sync``.
 
-## Unreleased
+## v0.27.0 (2026-11-29)
 
 ### Feat
 
 - **cli,services**: opt-in `askill watch --auto-adopt` imports new product-side skill directories into the central repo (2-second time budget, `.askill-adoptions.json` ledger, `askill adopt --undo <skill>`); existing content and real directories are never overwritten or deleted
+
+### Fix
+
+- **watch**: `--auto-adopt` now creates the central repository when it is missing - the feature exists to populate it, and the old guard made it unreachable on a fresh machine; without the flag the behaviour (and the onboarding hint) is unchanged
+- **watch**: every JSON event is written with `flush=True`, so `askill watch --json | consumer` sees events immediately instead of after the pipe buffer fills
+
+### Docs
+
+- **consistency**: release number discipline - test badge and project tree now read 420 tests / 33 files, `docs/promotion/` drafts follow, and the command-count reproduce command points at `src/controllers/parsers/` (the old `grep -c add_parser src/controllers/cli.py` returns 0 since the parser split)
 
 ## v0.26.2 (2026-11-28)
 
