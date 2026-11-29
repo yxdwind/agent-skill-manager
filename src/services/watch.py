@@ -25,6 +25,7 @@ import contextlib
 import json
 import time
 from pathlib import Path
+from typing import Any
 
 from ..config.products import (
     CENTRAL_DIR,
@@ -34,6 +35,7 @@ from ..config.products import (
 from ..utils.filesystem import is_symlink_or_junction, remove_path
 from ..utils.watcher import PollingWatcher, create_watcher
 from .audit import analyze_skill_dir
+from .auto_adopt import TIME_BUDGET_S, adopt_one, scan_candidates
 from .sync import _disable_in_settings, list_skills, sync_skill
 
 # ---------------------------------------------------------------- constants
@@ -224,12 +226,46 @@ def audit_downgrade_check(
     return verdict
 
 
+def _run_auto_adopt(*, verbose: bool = True, json_events: bool = False) -> dict:
+    """One bounded product-side scan; leftovers are found again next iteration.
+
+    A 2-second monotonic budget (Q15) keeps the watch loop responsive during a
+    bulk install without a queue: unadopted candidates still have no central
+    namesake, so the next scan discovers them naturally.
+    """
+    found = scan_candidates()
+    adopted: list[str] = []
+    deadline = time.monotonic() + TIME_BUDGET_S
+    for candidate in found["candidates"]:
+        if time.monotonic() >= deadline:
+            break
+        if adopt_one(candidate, verbose=False)["status"] == "adopted":
+            adopted.append(candidate["name"])
+    notable = [s for s in found["skipped"]
+               if s["reason"] in ("duplicate", "already-central")]
+    if json_events:
+        if adopted or notable:
+            print(json.dumps({
+                "event": "auto-adopt",
+                "adopted": adopted,
+                "skipped": notable,
+                "pending": len(found["candidates"]) - len(adopted),
+            }, ensure_ascii=False))
+    elif verbose and adopted:
+        print(f"  [auto-adopt] adopted {len(adopted)} skill(s) from product dirs")
+        if notable:
+            shown = ", ".join(f"{s['name']} ({s['reason']})" for s in notable[:5])
+            print(f"  [auto-adopt] left alone: {shown}")
+    return {"adopted": adopted, "skipped": notable}
+
+
 # ---------------------------------------------------------------- main loop
 
 def watch_loop(
     interval: int = POLL_INTERVAL_S,
     on_change=None,
     json_events: bool = False,
+    auto_adopt: bool = False,
 ) -> None:
     """Run the watch loop until interrupted (Ctrl+C).
 
@@ -259,6 +295,24 @@ def watch_loop(
 
     backend = create_watcher(CENTRAL_DIR, poll_interval=interval)
     mode = backend.describe()
+    cadence: float = float(interval)  # may be tightened to a float time budget
+    product_backends: list[tuple[str, Any]] = []
+    if auto_adopt:
+        # Product-side watchers are opt-in only (Q5): with the flag off the
+        # loop below is byte-for-byte the original implementation.
+        for product in PRODUCTS:
+            if product.get("sync_method") != "symlink":
+                continue
+            for directory in get_all_product_dirs(product):
+                if not directory or not Path(directory).exists():
+                    continue
+                try:
+                    product_backends.append((
+                        f"{product['short']}:{directory}",
+                        create_watcher(Path(directory), poll_interval=interval),
+                    ))
+                except OSError:
+                    continue
     if mode == "poll":
         cadence = interval
         if not json_events:
@@ -286,9 +340,14 @@ def watch_loop(
     # link lost on the product side needs its own sweep - this is what the
     # "reconcile" banner promises. Never tighter than RECONCILE_INTERVAL_S:
     # in poll mode `cadence` is only a few seconds.
+    if auto_adopt:
+        # bounded product-side latency; reconcile cadence stays >= 30s
+        cadence = min(cadence, TIME_BUDGET_S)
     reconcile_every = max(cadence, RECONCILE_INTERVAL_S)
     last_reconcile = time.monotonic()
 
+    if auto_adopt:
+        _run_auto_adopt(verbose=not json_events, json_events=json_events)  # Q10 initial sweep
     prev = snapshot_central()
     n_top = len({k.split("/", 1)[0] for k in prev})
     if json_events:
@@ -316,6 +375,11 @@ def watch_loop(
                 reconcile_every = max(cadence, RECONCILE_INTERVAL_S)
                 continue
 
+            if auto_adopt:
+                for _, product_backend in product_backends:
+                    with contextlib.suppress(OSError):
+                        product_backend.wait(0)  # drain/debounce product events
+                _run_auto_adopt(verbose=not json_events, json_events=json_events)
             curr = snapshot_central()
             changed, deleted = diff_snapshots(prev, curr)
 
@@ -378,6 +442,8 @@ def watch_loop(
             if time.monotonic() - last_reconcile >= reconcile_every:
                 last_reconcile = time.monotonic()
                 repaired = reconcile_missing(verbose=not json_events)
+                if auto_adopt:
+                    _run_auto_adopt(verbose=not json_events, json_events=json_events)
                 if json_events and repaired:
                     print(json.dumps({
                         "event": "reconcile",
@@ -388,3 +454,6 @@ def watch_loop(
             print("\nWatch stopped.")
     finally:
         backend.close()
+        for _, product_backend in product_backends:
+            with contextlib.suppress(Exception):
+                product_backend.close()

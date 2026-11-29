@@ -187,6 +187,7 @@ askill install --sync https://github.com/user/repo/blob/main/my-skill/SKILL.md  
 # Adopt skills from one platform into the central repo and sync everywhere
 askill adopt autoclaw my-skill                       # adopt one skill from AutoClaw
 askill adopt kimi                                    # adopt all skills from Kimi
+askill adopt --undo my-skill                     # undo auto-adopt (keeps the source directory)
 
 # Static security audit: prompt injection / dangerous code / secrets / binaries
 askill audit                                         # audit all skills
@@ -195,6 +196,7 @@ askill audit my-skill                                # audit one skill
 # Live watch: auto-sync on every skill change (event-driven since v0.10.0)
 askill watch                                         # watch ~/.agents/skills/ (native fs events)
 askill watch --interval 5                            # fallback poll interval (s)
+askill watch --auto-adopt                       # opt-in: import new product-side skills
 
 # Skill upgrades: GitHub-origin tracking + one-command update (v0.8.0)
 askill update --check                                # list available updates

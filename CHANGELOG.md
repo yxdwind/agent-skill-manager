@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 > name `agent_skill_manager` is kept for the python package to avoid
 > confusion with skill-creator projects). ``pip install cn-skill-sync``.
 
+## Unreleased
+
+### Feat
+
+- **cli,services**: opt-in `askill watch --auto-adopt` imports new product-side skill directories into the central repo (2-second time budget, `.askill-adoptions.json` ledger, `askill adopt --undo <skill>`); existing content and real directories are never overwritten or deleted
+
 ## v0.26.2 (2026-11-28)
 
 ### Fix

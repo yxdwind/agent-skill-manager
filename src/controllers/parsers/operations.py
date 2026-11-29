@@ -71,6 +71,10 @@ def add_watch(sub, *, quiet, common) -> None:
             "ReadDirectoryChangesW events wake syncs instantly when available)"
         ),
     )
+    p_watch.add_argument(
+        "--auto-adopt", action="store_true",
+        help="Opt-in: import new product-side skills into the central repo",
+    )
 
 
 def add_update(sub, *, quiet, common) -> None:

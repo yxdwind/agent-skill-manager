@@ -257,6 +257,7 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
                 "product dirs contain real folders shadowing central skills: "
                 + ", ".join(real_dir_products)
                 + " - inspect with: askill drift"
+                + " (auto-adopted? use: askill adopt --undo <skill>)"
             ),
         })
 

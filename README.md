@@ -186,6 +186,7 @@ askill install --sync https://github.com/user/repo/blob/main/my-skill/SKILL.md  
 # 从一个平台拉取 skill 到中央仓库，并同步到其他所有平台（adopt）
 askill adopt autoclaw my-skill                       # 从 AutoClaw 采纳指定 skill
 askill adopt kimi                                    # 从 Kimi 采纳全部 skill
+askill adopt --undo my-skill                     # 撤销 auto-adopt（保留来源真实目录）
 # 安全评测（静态分析：提示注入 / 危险代码 / 敏感信息 / 二进制文件）
 askill audit                                         # 评测中央仓库全部 skill
 askill audit my-skill                                # 评测指定 skill
@@ -193,6 +194,7 @@ askill audit my-skill                                # 评测指定 skill
 # 实时监听：skill 一改动自动同步到全部产品（v0.10.0 事件驱动）
 askill watch                                         # 常驻监听 ~/.agents/skills/（原生文件事件）
 askill watch --interval 5                            # 自定义降级轮询间隔（秒）
+askill watch --auto-adopt                       # opt-in：产品侧新装 skill 自动收进中央
 
 # skill 升级：GitHub 来源自动追踪，一键检测/应用更新（v0.8.0 新增）
 askill update --check                                # 只检查有哪些更新

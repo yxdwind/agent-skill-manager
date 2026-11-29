@@ -376,9 +376,47 @@ def _print_pack(skill_name=None, *, quiet=False):
     return 0 if pack_skill(skill_name, verbose=not quiet) else 1
 
 
-def _print_adopt(platform_short, skill_name=None, *, quiet=False):
-    """Adopt skills from one platform to all others. Returns 1 on unknown platform."""
+def _print_adopt(
+    platform_short, skill_name=None, *, quiet=False,
+    undo=None, json_mode=False,
+):
+    """Adopt from a platform, or undo one auto-adoption (Q12)."""
+    if undo:
+        from ..services.auto_adopt import undo as undo_adoption
+        from ..services.auto_adopt import undo_plan as build_undo_plan
+
+        if json_mode:
+            # dry-run: print the plan, change nothing (Q12)
+            result = undo_adoption(undo, dry_run=True, verbose=False)
+            print(json.dumps(result, ensure_ascii=False, indent=2))
+            return 0 if result["ok"] else 1
+
+        # Plan first, delete only after the user confirmed (Q12).
+        plan = build_undo_plan(undo)
+        if plan is None:
+            print(f"Error: not an auto-adopted skill: {undo}")
+            return 1
+        print(f"Undo auto-adoption of '{undo}':")
+        print(f"  central: {plan.get('central_path', '(none)')}")
+        print(f"  links:   {', '.join(plan.get('product_links', [])) or '(none)'}")
+        print(f"  source:  {plan.get('source_path', '(unknown)')} (kept)")
+        try:
+            answer = input("Confirm undo? [y/N] ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() not in {"y", "yes"}:
+            print("Cancelled - nothing was changed.")
+            return 1
+        result = undo_adoption(undo, dry_run=False, verbose=not quiet)
+        if not result["ok"]:
+            print(f"Error: {result.get('error', 'unknown error')}")
+            return 1
+        print(f"  removed {len(result['removed'])} location(s); source directory kept.")
+        return 0
     from ..config.products import get_product_by_short
+    if platform_short is None:
+        print("Usage: askill adopt <platform|all> [skill] | askill adopt --undo <skill>")
+        return 2
     if platform_short != "all" and get_product_by_short(platform_short) is None:
         print(f"Unknown platform: {platform_short}")
         print(f"Available: {', '.join(p['short'] for p in PRODUCTS)} (or 'all')")
@@ -609,6 +647,7 @@ def _cmd_drift(product_short, *, quiet=False, json_mode=False):
     print("  differs -> decide which side wins:")
     print("            askill sync <skill> --force        keep central, overwrite product")
     print("            (or copy the product version back into the central repo by hand)")
+    print("  auto    -> askill adopt --undo <skill>   revert an auto-adopted skill")
     print()
     return 0
 
@@ -1127,7 +1166,10 @@ def _dispatch_watch(args: argparse.Namespace) -> None:
     # ReadDirectoryChangesW/inotify/kqueue layer; `status` stays fast.
     from ..services.watch import watch_loop
 
-    watch_loop(interval=args.interval, json_events=args.json_mode)
+    watch_loop(
+        interval=args.interval, json_events=args.json_mode,
+        auto_adopt=getattr(args, "auto_adopt", False),
+    )
 
 
 _HANDLERS: dict[str, Callable[[argparse.Namespace], int | None]] = {
@@ -1141,7 +1183,11 @@ _HANDLERS: dict[str, Callable[[argparse.Namespace], int | None]] = {
     "rollback": _cmd_rollback,
     "remove": lambda a: _print_remove(a.skill_name, quiet=a.quiet),
     "pack": lambda a: _print_pack(skill_name=a.skill_name, quiet=a.quiet),
-    "adopt": lambda a: _print_adopt(a.platform_short.lower(), a.skill_name, quiet=a.quiet),
+    "adopt": lambda a: _print_adopt(
+        a.platform_short.lower() if a.platform_short else None,
+        a.skill_name, quiet=a.quiet,
+        undo=getattr(a, "undo", None), json_mode=getattr(a, "json_mode", False),
+    ),
     "audit": _dispatch_audit,
     "search": lambda a: _cmd_search(a.query, a.install_idx, quiet=a.quiet, json_mode=a.json_mode),
     "new": lambda a: _cmd_new(

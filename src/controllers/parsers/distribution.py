@@ -129,10 +129,18 @@ def add_adopt(sub, *, quiet, common) -> None:
         parents=[quiet],
     )
     p_adopt.add_argument(
-        "platform_short",
+        "platform_short", nargs="?", default=None,
         help="Short name of source product, or 'all'",
     )
     p_adopt.add_argument("skill_name", nargs="?", default=None)
+    p_adopt.add_argument(
+        "--undo", metavar="SKILL", default=None,
+        help="Undo one auto-adopted skill (prints plan and confirms before deleting)",
+    )
+    p_adopt.add_argument(
+        "--json", action="store_true", dest="json_mode",
+        help="With --undo: print the plan as JSON and change nothing",
+    )
 
 
 def add_products(sub, *, quiet, common) -> None:
