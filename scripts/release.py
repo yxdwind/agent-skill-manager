@@ -526,14 +526,40 @@ def collect_facts(runner: Runner) -> Facts:
     )
 
 
+def pytest_basetemp() -> Path:
+    """A unique ``--basetemp`` directory for this run.
+
+    Reusing one directory is a trap: pytest wipes the basetemp at startup,
+    and the suite creates real Windows junctions inside it. Removing those
+    can fail, and pytest then errors out on *every* test that uses
+    ``tmp_path`` - 313 errors and a 14-minute run instead of 90 seconds.
+    A fresh directory per run sidesteps the cleanup entirely.
+    """
+    stamp = time.strftime("%Y%m%d-%H%M%S")
+    return REPO / f".pytest-tmp-release-{stamp}"
+
+
+def cleanup_old_basetemps(keep: Path) -> None:
+    """Best-effort removal of the basetemps left by earlier runs.
+
+    ``ignore_errors`` is the point: these directories can contain Windows
+    junctions, and a failed removal must never break a release.
+    """
+    for path in REPO.glob(".pytest-tmp-release-*"):
+        if path != keep and path.is_dir():
+            shutil.rmtree(path, ignore_errors=True)
+
+
 def run_gates(runner: Runner) -> None:
+    basetemp = pytest_basetemp()
     print("  pytest ...")
     runner.run("pytest", "-q", "-p", "no:cacheprovider",
-               "--basetemp", ".pytest-tmp-release", timeout=1800)
+               "--basetemp", str(basetemp), timeout=1800)
+    cleanup_old_basetemps(basetemp)
     print("  ruff ...")
-    runner.run("ruff", "check", "src", "tests")
+    runner.run("ruff", "check", "src", "tests", "scripts")
     print("  mypy ...")
-    runner.run("mypy", "src")
+    runner.run("mypy", "src", "scripts")
 
 
 def build_wheel(runner: Runner) -> Path:
