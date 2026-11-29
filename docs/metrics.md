@@ -46,7 +46,7 @@ python scripts/check_upstream_paths.py --json
 |------|------|------:|-------------:|--------------|-------------------:|-------------:|------|
 | 2026-11 | 11-15 | 2 | 794（至 14 日） | 36.5（含发版） | 2 | 9 | 基线；PR #2763 发出 |
 | 2026-11 | 11-16 | — | — | — | 2 | 9 | **PR #2763 被 antfu 关闭**，明确推荐 `.agents/skills` 统一路径 → Bear 信号已观测 [A15]（见 `market-analysis` §7）；同日发布 **v0.26.0** |
-| 2026-11 | 11-29 | — | — | — | — | 9 | 发布 **v0.27.0**：opt-in `watch --auto-adopt`（产品侧 skill 自动纳管，2 秒预算 + `.askill-adoptions.json` 账本 + `adopt --undo` 撤销）；路径上游化路线不变（PR 仍 CLOSED），本版继续走「机制差异化」 |
+| 2026-11 | 11-29 | — | — | — | — | 9 | 发布 **v0.27.0**（opt-in `watch --auto-adopt`：产品侧 skill 自动纳管，2 秒预算 + `.askill-adoptions.json` 账本 + `adopt --undo` 撤销）：release workflow `46207445357` success、PyPI `cn-skill-sync==0.27.0`、GitHub Release `v0.27.0` 已创建；真实 PyPI 干净 venv 实装冒烟通过（CLI 报 0.27.0、15 条路径、21 命令、`auto_adopt` 模块可导入、新 flag 就位）。路径上游化路线不变（PR 仍 CLOSED），本版继续走「机制差异化」 |
 
 > 每月更新一行即可。**「非发版日基线」**是关键指标：把发版当天的自测下载剔除后，才能看出真实用户是否增长。
 > 若该值连续两月不涨，而上游国产条目数持续上升 → Bear 情景（标准收敛）正在发生，应把重心从路径同步迁到审计/门禁。
