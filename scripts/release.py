@@ -212,14 +212,41 @@ def bump_package_json(text: str, new: str) -> str:
     return new_text
 
 
-def bump_changelog(text: str, new: str, day: str) -> str:
-    """Turn the ``## Unreleased`` heading into the released version."""
-    heading = f"## v{new} ({day})"
-    if re.search(r"(?m)^## Unreleased\s*$", text):
-        return re.sub(r"(?m)^## Unreleased\s*$", heading, text, count=1)
-    if re.search(rf"(?m)^## v{re.escape(new)} ", text):
-        raise ReleaseError(f"CHANGELOG.md already has a v{new} section")
-    raise ReleaseError("CHANGELOG.md has no '## Unreleased' section to release")
+def find_unreleased(text: str) -> tuple[int, int] | None:
+    """Locate the ``## Unreleased`` section as ``(start, end)`` offsets."""
+    match = re.search(r"(?m)^## Unreleased\s*$", text)
+    if not match:
+        return None
+    following = re.search(r"(?m)^## ", text[match.end():])
+    end = match.end() + following.start() if following else len(text)
+    return match.start(), end
+
+
+def unreleased_body(text: str) -> str:
+    """The content of the ``## Unreleased`` section, without the heading."""
+    span = find_unreleased(text)
+    if span is None:
+        return ""
+    body = text[span[0] + len("## Unreleased"):span[1]]
+    return body.strip("\n")
+
+
+def apply_release(text: str, section: str) -> str:
+    """Put a new version section into the changelog.
+
+    A fresh empty ``## Unreleased`` stays at the top for the next cycle and
+    the released section goes right below it, above the previous release.
+    """
+    span = find_unreleased(text)
+    if span:
+        start, end = span
+        head = text[:start] + "## Unreleased\n\n"
+        tail = text[end:].lstrip("\n")
+        return head + section + "\n" + tail
+    match = re.search(r"(?m)^## ", text)
+    if not match:
+        raise ReleaseError("CHANGELOG.md has no version section")
+    return text[:match.start()] + section + "\n" + text[match.start():]
 
 
 # ------------------------------------------------------- number discipline
@@ -376,15 +403,6 @@ def render_changelog_section(commits: list[str], version: str, day: str,
         lines.append("- (no user-visible changes)")
         lines.append("")
     return "\n".join(lines).rstrip("\n") + "\n"
-
-
-def insert_changelog_section(text: str, section: str) -> str:
-    """Insert a new version section above the current top-most one."""
-    match = re.search(r"(?m)^## ", text)
-    if not match:
-        raise ReleaseError("CHANGELOG.md has no version section")
-    head, tail = text[:match.start()], text[match.start():]
-    return head + section + "\n" + tail
 
 
 # ------------------------------------------------------------------- git
@@ -845,13 +863,20 @@ def main(argv: list[str] | None = None) -> int:
         changelog_path = REPO / "CHANGELOG.md"
         changelog_text = read_text(changelog_path)
         if args.changelog_file:
+            # An explicit file wins over everything else.
             body = read_text(Path(args.changelog_file)).strip()
             section = f"## v{version} ({day})\n\n{body}\n"
         else:
-            section = render_changelog_section(
-                commits_since(last_tag()), version, day,
-                include_all=args.include_all_commits)
-        new_changelog = insert_changelog_section(changelog_text, section)
+            curated = unreleased_body(changelog_text)
+            if curated.strip():
+                # A hand-written Unreleased section is the source of truth:
+                # it becomes the release body and Unreleased starts over.
+                section = f"## v{version} ({day})\n\n{curated}\n"
+            else:
+                section = render_changelog_section(
+                    commits_since(last_tag()), version, day,
+                    include_all=args.include_all_commits)
+        new_changelog = apply_release(changelog_text, section)
         changes.append("CHANGELOG.md")
         if not args.dry_run:
             write_text(changelog_path, new_changelog)

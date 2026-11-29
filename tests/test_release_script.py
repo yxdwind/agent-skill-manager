@@ -75,9 +75,31 @@ def test_render_changelog_without_user_visible_changes_is_still_valid():
 
 def test_insert_changelog_section_goes_above_the_previous_release():
     text = "# Changelog\n\n## v0.27.0 (2026-11-29)\n\n### Feat\n\n- old\n"
-    out = rel.insert_changelog_section(text, "## v0.28.0 (2026-11-30)\n\n### Fix\n\n- new\n")
+    out = rel.apply_release(text, "## v0.28.0 (2026-11-30)\n\n### Fix\n\n- new\n")
     assert out.index("v0.28.0") < out.index("v0.27.0")
     assert "## v0.27.0 (2026-11-29)" in out
+
+
+def test_apply_release_keeps_a_fresh_unreleased_section_on_top():
+    text = "# Changelog\n\n## Unreleased\n\n### Feat\n\n- new work\n\n## v0.27.0 (2026-11-29)\n\n- old\n"
+    out = rel.apply_release(text, "## v0.28.0 (2026-11-30)\n\n- released\n")
+    head, _, rest = out.partition("## Unreleased")
+    assert head.strip() == "# Changelog"
+    assert "## Unreleased" in out
+    assert out.index("## Unreleased") < out.index("## v0.28.0")
+    assert out.index("## v0.28.0") < out.index("## v0.27.0")
+
+
+def test_unreleased_body_returns_the_curated_content():
+    text = "# Changelog\n\n## Unreleased\n\n### Feat\n\n- something\n\n## v0.27.0\n\n- old\n"
+    body = rel.unreleased_body(text)
+    assert "### Feat" in body
+    assert "- something" in body
+    assert "v0.27.0" not in body
+
+
+def test_unreleased_body_is_empty_without_the_section():
+    assert rel.unreleased_body("# Changelog\n\n## v0.27.0\n\n- old\n") == ""
 
 
 # --------------------------------------------------------------- version
@@ -114,20 +136,11 @@ def test_bump_package_json_updates_the_version_field():
 
 
 def test_bump_changelog_renames_the_unreleased_heading():
-    out = rel.bump_changelog("# Changelog\n\n## Unreleased\n\n### Feat\n", "0.28.0", "2026-11-29")
+    out = rel.apply_release(
+        "# Changelog\n\n## Unreleased\n\n### Feat\n\n- x\n",
+        "## v0.28.0 (2026-11-29)\n\n### Feat\n\n- x\n")
     assert "## v0.28.0 (2026-11-29)" in out
-    assert "## Unreleased" not in out
-
-
-def test_bump_changelog_refuses_to_release_a_version_that_already_exists():
-    text = "# Changelog\n\n## v0.28.0 (2026-11-29)\n"
-    with pytest.raises(rel.ReleaseError):
-        rel.bump_changelog(text, "0.28.0", "2026-11-29")
-
-
-def test_bump_changelog_refuses_a_file_without_unreleased():
-    with pytest.raises(rel.ReleaseError):
-        rel.bump_changelog("# Changelog\n\n## v0.27.0 (2026-11-29)\n", "0.28.0", "2026-11-29")
+    assert out.count("## Unreleased") == 1
 
 
 # ------------------------------------------------------------ test count
