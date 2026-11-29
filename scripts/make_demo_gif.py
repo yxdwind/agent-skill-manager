@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Render docs/demo.gif — a terminal-animation demo for askill (README hero).
 
 Pure Pillow, no external deps. ASCII-only glyphs (Consolas-safe):
@@ -19,7 +18,7 @@ VIOLET = (139, 92, 246)
 GREY = (139, 148, 158)
 YELLOW = (255, 189, 46)
 
-_cache = {}
+_cache: dict[str, object] = {}
 
 
 def mono(size, bold=False):
@@ -81,11 +80,11 @@ def scene_frames(cmd, outputs, hold=16, type_speed=1, out_speed=2):
         frames.append(render_scene([("$ " + cmd[:n], PROMPT_COLOR, True)], cursor=(0, 0)))
     # output reveal
     for n in range(1, len(outputs) + 1):
-        lines = [("$ " + cmd, PROMPT_COLOR, True)] + outputs[:n]
+        lines = [("$ " + cmd, PROMPT_COLOR, True), *outputs[:n]]
         frames.append(render_scene(lines, cursor=(len(outputs[:n]), 0)))
     # hold with blinking cursor
     for k in range(hold):
-        lines = [("$ " + cmd, PROMPT_COLOR, True)] + outputs
+        lines = [("$ " + cmd, PROMPT_COLOR, True), *outputs]
         frames.append(render_scene(lines, cursor=(len(outputs), 0), cursor_on=(k % 6) < 4))
     return frames
 

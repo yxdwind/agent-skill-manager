@@ -698,8 +698,7 @@ def render_release_notes(section: str, facts: Facts, version: str) -> str:
         "## Quality gates",
         "",
         f"- {facts.tests} tests passing, ruff and mypy clean, CI green.",
-        f"- Wheel smoke-installed in a clean venv: {facts.commands} commands, "
-        f"{facts.products} product path records.",
+        f"- Wheel smoke-installed in a clean venv: {facts.commands} commands, {facts.products} product path records.",
         "",
         "Full details: CHANGELOG.md.",
     ])
@@ -818,11 +817,11 @@ def main(argv: list[str] | None = None) -> int:
               f"{facts.commands} commands, {facts.products} products")
 
         print(f"\nrelease plan for v{version}:")
-        print(f"  - bump 5 version sources")
+        print("  - bump 5 version sources")
         print(f"  - sync the public numbers ({facts.tests} tests, "
               f"{facts.test_files} files, {facts.commands} commands, "
               f"{facts.products} products)")
-        print(f"  - gates, commit, push, wait for CI")
+        print("  - gates, commit, push, wait for CI")
         if not args.no_publish:
             print(f"  - tag v{version}, publish to PyPI, verify, create the GitHub Release")
         if not confirm("proceed?", assume_yes=args.yes or args.dry_run):

@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """Render docs/social-preview.png (1280x640) for agent-skill-manager."""
 from PIL import Image, ImageDraw, ImageFont
 
@@ -26,7 +25,7 @@ for i in range(-H, W, 80):
     d.line([(i, 0), (i + H, H)], fill=(22, 29, 41), width=1)
     d.line([(i + H, 0), (i, H)], fill=(22, 29, 41), width=1)
 
-_font_cache = {}
+_font_cache: dict[str, object] = {}
 
 
 def mono(size, bold=True):

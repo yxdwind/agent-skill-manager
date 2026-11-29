@@ -27,7 +27,7 @@ jobs:
         run: pip install "ruff==0.16.9"
 
       - name: Run ruff
-        run: ruff check src tests
+        run: ruff check src tests scripts
 
   typecheck:
     name: Type check (mypy)
@@ -49,7 +49,7 @@ jobs:
           pip install "mypy==1.14.1"
 
       - name: Run mypy
-        run: mypy src
+        run: mypy src scripts
 
   numbers:
     name: Public numbers in sync
