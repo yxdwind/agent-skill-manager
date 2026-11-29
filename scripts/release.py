@@ -724,19 +724,34 @@ def pypi_serves(version: str, timeout_min: int) -> bool:
     return False
 
 
-def smoke_install_from_pypi(version: str, work: Path) -> None:
-    """Install from the real index into a clean venv and smoke it."""
+def smoke_install_from_pypi(version: str, work: Path, *, attempts: int = 10,
+                            wait_s: int = 30) -> None:
+    """Install from the real index into a clean venv and smoke it.
+
+    The simple index propagates a new release over a few minutes, and pip
+    can still see the previous version list on its first attempt - the
+    upload is done at that point, the index is not. Retrying is the right
+    response; failing the release is not.
+    """
     print(f"  installing {PKG_NAME}=={version} from PyPI ...")
     venv_dir = work / "venv-pypi"
     subprocess.run([sys.executable, "-m", "venv", str(venv_dir)],
                    capture_output=True, text=True, check=True)
     python = venv_dir / ("Scripts" if sys.platform == "win32" else "bin") / "python"
-    result = subprocess.run(
-        [str(python), "-m", "pip", "install", "--quiet", "--no-cache-dir",
-         f"{PKG_NAME}=={version}"],
-        capture_output=True, text=True, encoding="utf-8", errors="replace",
-    )
-    if result.returncode != 0:
+    result = None
+    for attempt in range(1, attempts + 1):
+        result = subprocess.run(
+            [str(python), "-m", "pip", "install", "--quiet", "--no-cache-dir",
+             f"{PKG_NAME}=={version}"],
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if result.returncode == 0:
+            break
+        if attempt < attempts:
+            print(f"  the index does not list {version} yet "
+                  f"(attempt {attempt}/{attempts}), retrying in {wait_s}s")
+            time.sleep(wait_s)
+    if result is not None and result.returncode != 0:
         raise ReleaseError(
             f"installing {PKG_NAME}=={version} from PyPI failed:\n"
             f"{(result.stdout or '')[-1500:]}\n{(result.stderr or '')[-1500:]}"
@@ -747,6 +762,17 @@ def smoke_install_from_pypi(version: str, work: Path) -> None:
     )
     if out.returncode != 0 or version not in out.stdout:
         raise ReleaseError(f"the installed CLI does not report {version}: {out.stdout!r}")
+    print(f"  installed from PyPI: {out.stdout.strip()}")
+
+
+def changelog_section(text: str, version: str) -> str:
+    """The body of a released ``## vX.Y.Z`` section, without the heading."""
+    match = re.search(rf"(?m)^## v{re.escape(version)} \([^\)]*\)\s*$", text)
+    if not match:
+        raise ReleaseError(f"CHANGELOG.md has no v{version} section")
+    following = re.search(r"(?m)^## ", text[match.end():])
+    end = match.end() + following.start() if following else len(text)
+    return text[match.end():end].strip("\n")
 
 
 def release_title(section: str, version: str) -> str:
@@ -808,6 +834,9 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
                         help="skip pytest / ruff / mypy (not recommended)")
     parser.add_argument("--no-publish", action="store_true",
                         help="stop after pushing the release commit")
+    parser.add_argument("--resume", metavar="VERSION",
+                        help="finish a release whose publish already happened "
+                             "(verify PyPI and create the GitHub Release)")
     parser.add_argument("--notes-file", metavar="FILE",
                         help="markdown body for the GitHub Release")
     parser.add_argument("--changelog-file", metavar="FILE",
@@ -859,6 +888,57 @@ def audit_numbers(facts: Facts) -> list[str]:
     return drifts
 
 
+def resume_release(args: argparse.Namespace, runner: Runner) -> int:
+    """Finish a release whose publish already happened.
+
+    The tag is on the remote and the PyPI upload is done, but the machine
+    slept (or the index lagged) before the verification and the GitHub
+    Release. This picks up exactly there.
+    """
+    version = args.resume
+    tag = f"v{version}"
+    if not tag_exists(tag):
+        raise ReleaseError(f"there is no local tag {tag} - nothing to resume")
+    work = release_workdir()
+    try:
+        print(f"resuming the release of {tag}")
+        section_body = changelog_section(read_text(REPO / "CHANGELOG.md"), version)
+        section = f"## v{version} ({date.today().isoformat()})\n\n{section_body}\n"
+
+        print("[1/3] checking the release workflow")
+        wait_for_release_workflow(tag, args.ci_timeout)
+
+        print("[2/3] verifying the published release")
+        if not pypi_serves(version, args.pypi_timeout):
+            raise ReleaseError(f"PyPI does not serve {PKG_NAME}=={version} yet")
+        smoke_install_from_pypi(version, work)
+
+        print("[3/3] creating the GitHub Release")
+        facts = collect_facts(runner)
+        notes = (read_text(Path(args.notes_file)) if args.notes_file
+                 else render_release_notes(section, facts, version))
+        notes_path = work / "release-notes.md"
+        notes_path.write_text(notes, encoding="utf-8", newline="")
+        existing = subprocess.run(
+            ["gh", "release", "view", tag], cwd=str(REPO),
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+        )
+        if existing.returncode == 0:
+            print("  the GitHub Release already exists")
+        else:
+            subprocess.run(
+                ["gh", "release", "create", tag, "--title",
+                 release_title(section, version),
+                 "--notes-file", str(notes_path), "--verify-tag"],
+                cwd=str(REPO), check=True, capture_output=True, text=True,
+            )
+            print("  created")
+        print(f"\n{tag} is complete: PyPI serves it and the GitHub Release exists.")
+        return 0
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def main(argv: list[str] | None = None) -> int:
     args = parse_args(argv)
     runner = Runner(use_uv=not args.no_uv)
@@ -890,9 +970,12 @@ def main(argv: list[str] | None = None) -> int:
                 print("\nthe public numbers were already correct")
             return 0
 
-        if not args.version:
+        if not args.version and not args.resume:
             print("error: a target version is required (or use --check)")
             return 2
+
+        if args.resume:
+            return resume_release(args, runner)
 
         version = args.version
         day = date.today().isoformat()
