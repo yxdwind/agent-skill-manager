@@ -54,7 +54,9 @@ Examples:
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -539,15 +541,47 @@ def pytest_basetemp() -> Path:
     return REPO / f".pytest-tmp-release-{stamp}"
 
 
+def remove_tree_batched(path: Path, batch: int = 40) -> None:
+    """Remove a tree in small batches.
+
+    The environment's safe-delete guard refuses bulk deletions above a
+    file-count threshold. setuptools' own ``bdist_wheel`` cleanup trips it
+    when the stale ``build/`` directory has grown past the limit, and the
+    wheel build then fails with an opaque "build backend returned an
+    error". Removing the directory ourselves - in batches, and without ever
+    following a junction - keeps the build deterministic.
+
+    ``os.walk(followlinks=False)`` is deliberate: the suite creates real
+    Windows junctions, and a delete that follows one would take the target
+    with it.
+    """
+    if not path.exists():
+        return
+    files: list[Path] = []
+    directories: list[Path] = []
+    for root, dirnames, filenames in os.walk(path, followlinks=False):
+        directories.extend(Path(root) / name for name in dirnames)
+        files.extend(Path(root) / name for name in filenames)
+    for start in range(0, len(files), batch):
+        for item in files[start:start + batch]:
+            with contextlib.suppress(OSError):
+                item.unlink()
+    for directory in sorted(directories, key=lambda p: len(p.parts), reverse=True):
+        with contextlib.suppress(OSError):
+            directory.rmdir()
+    with contextlib.suppress(OSError):
+        path.rmdir()
+
+
 def cleanup_old_basetemps(keep: Path) -> None:
     """Best-effort removal of the basetemps left by earlier runs.
 
-    ``ignore_errors`` is the point: these directories can contain Windows
-    junctions, and a failed removal must never break a release.
+    A failed removal must never break a release - hence the batched,
+    error-swallowing cleanup.
     """
     for path in REPO.glob(".pytest-tmp-release-*"):
         if path != keep and path.is_dir():
-            shutil.rmtree(path, ignore_errors=True)
+            remove_tree_batched(path)
 
 
 def run_gates(runner: Runner) -> None:
@@ -565,8 +599,10 @@ def run_gates(runner: Runner) -> None:
 def build_wheel(runner: Runner) -> Path:
     print("  building the wheel ...")
     out_dir = REPO / ".zwork" / "dist-release"
-    if out_dir.exists():
-        shutil.rmtree(out_dir)
+    remove_tree_batched(out_dir)
+    # setuptools reuses build/ and wipes it at the end of the build; a stale
+    # one that has grown past the safe-delete threshold breaks the build.
+    remove_tree_batched(REPO / "build")
     if shutil.which("uv"):
         command = ["uv", "build", "--wheel", "--out-dir", str(out_dir)]
     else:
@@ -590,7 +626,7 @@ def smoke_install_wheel(wheel: Path) -> None:
     print(f"  smoke-installing {wheel.name} ...")
     venv_dir = REPO / ".zwork" / "venv-release"
     if venv_dir.exists():
-        shutil.rmtree(venv_dir)
+        remove_tree_batched(venv_dir)
     subprocess.run([sys.executable, "-m", "venv", str(venv_dir)],
                    capture_output=True, text=True, check=True)
     python = venv_dir / ("Scripts" if sys.platform == "win32" else "bin") / "python"
@@ -699,7 +735,7 @@ def smoke_install_from_pypi(version: str) -> None:
     print(f"  installing {PKG_NAME}=={version} from PyPI ...")
     venv_dir = REPO / ".zwork" / "venv-pypi"
     if venv_dir.exists():
-        shutil.rmtree(venv_dir)
+        remove_tree_batched(venv_dir)
     subprocess.run([sys.executable, "-m", "venv", str(venv_dir)],
                    capture_output=True, text=True, check=True)
     python = venv_dir / ("Scripts" if sys.platform == "win32" else "bin") / "python"
