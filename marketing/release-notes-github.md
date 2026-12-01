@@ -1,8 +1,11 @@
 # GitHub Release 页面预生成文案（v0.20.1 → v0.26.2）
 
-> 用法：GitHub → Releases → Draft a new release → Choose a tag 选对应 tag →
-> 把下面对应段落整段粘贴到描述框 → Publish。全部是英文（Release 页惯例），共 8 个版本。
-> 目标：把你的操作压到每个版本约 1 分钟。
+> 用法（二选一）：
+> A. 自动：`gh auth login` 登录一次 → `python scripts/backfill_releases.py --apply`
+>    （先 dry-run 看计划；已有 Release 自动跳过）。
+> B. 手动：GitHub → Releases → Draft a new release → Choose a tag 选对应 tag →
+>    把下面对应段落整段粘贴到描述框 → Publish。
+> 全部是英文（Release 页惯例），共 8 个版本。目标：把你的操作压到约 1 分钟（A）/ 每版本约 1 分钟（B）。
 >
 > 注：v0.27.0 起的 Release 由 `scripts/release.py` 发布管线自动创建，无需手动补。
 > v0.26.0 已有 Release 页；缺的是下列 8 个 tag（含下方新增的 v0.26.1 / v0.26.2）。
