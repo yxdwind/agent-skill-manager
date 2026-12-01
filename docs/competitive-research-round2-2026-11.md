@@ -78,3 +78,19 @@ caliber 的 `score` 无 LLM 检查上下文文件与仓库的一致性。我们�
 
 成功标准：347+ 测试全绿；PyPI 0.24.0 + venv 实装；README 数字全部带口径；
 至少 2 个聚合站收录 askill-ops / skills 仓库。
+
+## 脉搏复检（2026-12-01，11-13 基线 → 12-01 实测）
+
+| 仓库 | 11-13 | 12-01 | Δ |
+|---|---|---|---|
+| davila7/claude-code-templates | ~33,000 | 34,618 | +1.6k |
+| NanmiCoder/cc-haha | ~15,000 | 15,682 | +~700 |
+| tech-leads-club/agent-skills | ~7,200 | 7,232 | 平 |
+| jeremylongshore/tons-of-skills-marketplace | ~2,900 | 2,961 | +~60 |
+| FrancyJGLisboa/agent-skills-platform | ~2,400 | 2,418 | 平 |
+| caliber-ai-org/ai-setup | ~1,300 | 1,321 | 平 |
+| binance/binance-skills-hub | ~1,000 | 1,235 | +~200 |
+
+结论：头部（claude-code-templates）月增 ~5%，生态仍在动；第二梯队普遍平缓。
+无影响定位的变化，不触发策略调整；askill 仍 2 stars，差距靠内容与社区动作。
+（注：11-13 列为当时调研读数，非精确基线；Δ 仅作方向判断。）
