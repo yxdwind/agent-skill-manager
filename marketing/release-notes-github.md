@@ -1,8 +1,38 @@
-# GitHub Release 页面预生成文案（v0.20.1 → v0.25.0）
+# GitHub Release 页面预生成文案（v0.20.1 → v0.26.2）
 
 > 用法：GitHub → Releases → Draft a new release → Choose a tag 选对应 tag →
-> 把下面对应段落整段粘贴到描述框 → Publish。全部是英文（Release 页惯例），共 6 个版本。
+> 把下面对应段落整段粘贴到描述框 → Publish。全部是英文（Release 页惯例），共 8 个版本。
 > 目标：把你的操作压到每个版本约 1 分钟。
+>
+> 注：v0.27.0 起的 Release 由 `scripts/release.py` 发布管线自动创建，无需手动补。
+> v0.26.0 已有 Release 页；缺的是下列 8 个 tag（含下方新增的 v0.26.1 / v0.26.2）。
+
+---
+
+## Tag: v0.26.2
+
+**Title:** v0.26.2 — Windows watch backend rewritten: no more lost events
+
+```
+### Fix
+- `askill watch` (Windows): the backend is rewritten as OVERLAPPED ReadDirectoryChangesW. The old blocking design could silently drop a change twice: between opening the directory and the reader thread's first read (a startup window that widens under load), and inside the post-wait debounce absorb (a change landing there was cleared). A 60-round stress loop measured 11 lost events -> 0 after the rewrite.
+- Mechanically: the async read is issued synchronously at creation (the watch is armed before the constructor returns), wait() blocks on the kernel manual-reset event set by IO completion (no Python set/clear race), and a monotonic counter keeps the consume semantics.
+
+Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+```
+
+---
+
+## Tag: v0.26.1
+
+**Title:** v0.26.1 — Readable `askill status` at any terminal width
+
+```
+### Fix
+- `askill status`: when the product matrix no longer fits the terminal (15 products squeezed the status column into unreadable 6-character cells), the table now switches to a grouped vertical layout — one block per skill, products grouped by state (ok / manual / n-a / conflict / missing), full names never truncated, wrapped to the terminal width. Wide terminals keep the classic matrix; `--json` output is unchanged.
+
+Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+```
 
 ---
 
