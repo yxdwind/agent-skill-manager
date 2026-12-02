@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## v0.29.0 (2026-12-02)
+
 ### Feat
 
 - **cli,services**: `askill upgrade` upgrades the CLI itself from PyPI - compares the running version against the PyPI JSON API (stdlib urllib, zero dependencies), detects the install mode via PEP 610 `direct_url.json` (editable installs are refused with a `git pull` hint; pip-less uv venvs get the `uv tool upgrade` hint) and delegates the replacement to `sys.executable -m pip install --upgrade cn-skill-sync`; `--check` compares only, `--json` is machine-readable
