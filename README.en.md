@@ -359,6 +359,24 @@ askill update my-skill     # only this skill
 
 Note the distinction: `update` upgrades **skills**; `askill upgrade` (v0.29.0) upgrades the **askill CLI itself** (compares against PyPI, then lets pip do the replacement; editable/source installs are refused with a `git pull` hint).
 
+### askill upgrade — self-upgrade (v0.29.0)
+
+`askill upgrade` upgrades the askill CLI itself: compare against PyPI (stdlib urllib, zero dependencies), then let pip do the file replacement in the same interpreter (`python -m pip install --upgrade cn-skill-sync`) - the tool never replaces its own files.
+
+```bash
+askill upgrade --check    # compare only (read-only network call)
+askill upgrade            # upgrade when a newer version exists, report otherwise
+askill upgrade --json     # machine-readable (current / latest / upgrade_available / mode / action)
+```
+
+Install-mode aware (PEP 610 `direct_url.json`):
+
+- **pip install**: upgrades in place; open a **new terminal** afterwards (the running process keeps the old code)
+- **editable/source install**: refused with a `git pull` hint (the checkout *is* the running code; `--check` still works)
+- **pip-less environments** (uv tool venvs): hints `uv tool upgrade cn-skill-sync`
+
+Windows note: the running askill.exe is replaced via pip's rename handling (pip >= 21.1); if a file lock is reported, close other askill processes and retry.
+
 ## skills.sh Ecosystem (v0.11.0)
 
 [skills.sh](https://skills.sh) (by Vercel Labs) is the de-facto registry of the open Agent Skills ecosystem ([agentskills.io](https://agentskills.io) specification). askill integrates in three directions, all stdlib-only (urllib):

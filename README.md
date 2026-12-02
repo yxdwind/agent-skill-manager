@@ -347,6 +347,24 @@ askill update my-skill     # 只更新指定 skill
 
 注意区分：`update` 升级的是**技能**；`askill upgrade`（v0.29.0）升级的是 **askill 工具本身**（对比 PyPI 后由 pip 执行，editable 开发装会被拒绝并提示 `git pull`）。
 
+### askill upgrade — 工具自升级（v0.29.0）
+
+`askill upgrade` 升级 askill 本体：先对比 PyPI 最新版本（stdlib urllib，零依赖），再由 pip 在同一解释器里完成文件替换（`python -m pip install --upgrade cn-skill-sync`）——工具从不替换自己的文件。
+
+```bash
+askill upgrade --check    # 只对比不升级（网络只读）
+askill upgrade            # 有新版则升级，已最新则报告
+askill upgrade --json     # 机器可读（current / latest / upgrade_available / mode / action）
+```
+
+安装方式自适应（PEP 610 `direct_url.json`）：
+
+- **pip 安装**：直接升级；升级后**新开终端**生效（当前进程仍是旧代码）
+- **editable 开发装**：拒绝执行并提示 `git pull`（源码 checkout 就是运行代码；`--check` 仍可用）
+- **无 pip 的环境**（uv tool venv）：提示 `uv tool upgrade cn-skill-sync`
+
+Windows 说明：运行中的 askill.exe 由 pip 的重命名机制替换（pip ≥ 21.1）；万一报文件锁，关闭其他 askill 进程后重试。
+
 ## skills.sh 生态接入（v0.11.0）
 
 [skills.sh](https://skills.sh)（Vercel Labs）是开放 Agent Skills 生态（[agentskills.io](https://agentskills.io) 规范）的事实注册表。askill 三个方向接入，全程零依赖（标准库 urllib）：
