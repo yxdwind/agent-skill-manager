@@ -5,10 +5,13 @@
 >    （先 dry-run 看计划；已有 Release 自动跳过）。
 > B. 手动：GitHub → Releases → Draft a new release → Choose a tag 选对应 tag →
 >    把下面对应段落整段粘贴到描述框 → Publish。
-> 全部是英文（Release 页惯例），共 8 个版本。目标：把你的操作压到约 1 分钟（A）/ 每版本约 1 分钟（B）。
+> 全部是英文（Release 页惯例），共 8 个版本。
+>
+> ✅ 状态（2026-12-02）：8 页已全部通过方式 A 建成（v0.20.1 → v0.26.2），
+> 此文件保留为历史文案与 backfill 脚本的解析源；后续新版本由 release.py 自动建页。
 >
 > 注：v0.27.0 起的 Release 由 `scripts/release.py` 发布管线自动创建，无需手动补。
-> v0.26.0 已有 Release 页；缺的是下列 8 个 tag（含下方新增的 v0.26.1 / v0.26.2）。
+> v0.26.0 已有 Release 页；v0.20.1 → v0.26.2 共 8 页已于 2026-12-02 由 backfill 脚本补齐。
 
 ---
 
