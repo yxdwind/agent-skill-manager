@@ -10,7 +10,7 @@
 >
 > ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install cn-skill-sync`; the command it provides is called `askill`.
 
-[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-461-22c55e)](tests/)
+[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-489-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/agent-skill-manager)](https://skills.sh/yxdwind/agent-skill-manager)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/agent-skill-manager)
@@ -258,6 +258,10 @@ askill rollback <skill> [--list]
 # gone (doctor names them for you)
 askill sync --gc
 
+# Self-upgrade (v0.29.0): upgrade the askill CLI itself (pip/uv managed;
+# compares against PyPI, then lets pip do the replacement)
+askill upgrade [--check]
+
 # List all supported products
 askill products
 
@@ -302,14 +306,14 @@ agent-skill-manager/
 │   ├── __init__.py / __main__.py
 │   ├── config/products.py      # 15 product definitions (paths / sync method /
 │   │                           # settings / shared dirs / frontmatter needs, declarative)
-│   ├── controllers/cli.py      # CLI commands (21 commands)
+│   ├── controllers/cli.py      # CLI commands (22 commands)
 │   ├── models/                 # TypedDict data shapes
 │   ├── services/               # business logic (sync / audit / watch / sources
 │   │                           #             / registry / spec / welcome (first-run))
 │   └── utils/                  # filesystem.py (cross-platform file ops)
 │                               # watcher.py (native fs events: inotify/kqueue/ReadDirectoryChangesW)
 ├── .github/ISSUE_TEMPLATE/     # new-product support request (user files it, supported within a week)
-└── tests/                      # 461 tests (35 files, excerpt below)
+└── tests/                      # 489 tests (36 files, excerpt below)
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py
@@ -352,6 +356,8 @@ askill update --check      # list skills with a newer version upstream
 askill update              # check and apply all updates (auto-sync + re-audit after)
 askill update my-skill     # only this skill
 ```
+
+Note the distinction: `update` upgrades **skills**; `askill upgrade` (v0.29.0) upgrades the **askill CLI itself** (compares against PyPI, then lets pip do the replacement; editable/source installs are refused with a `git pull` hint).
 
 ## skills.sh Ecosystem (v0.11.0)
 

@@ -1172,6 +1172,118 @@ def _dispatch_watch(args: argparse.Namespace) -> None:
     )
 
 
+def _cmd_upgrade(args: argparse.Namespace) -> int:
+    """``askill upgrade`` body (v0.29.0): self-upgrade from PyPI."""
+    from ..services import upgrade as up
+
+    quiet = bool(getattr(args, "quiet", False))
+    json_mode = bool(getattr(args, "json_mode", False))
+    check_only = bool(getattr(args, "check", False))
+
+    info = up.detect_install_mode()
+    current = info["version"]
+    if current is None:
+        if json_mode:
+            print(json.dumps({"ok": False, "error": "distribution not installed"}))
+        else:
+            print(
+                f"Error: the {up.DIST_NAME} distribution is not installed - "
+                "reinstall with `pip install cn-skill-sync`."
+            )
+        return 1
+
+    try:
+        latest = up.fetch_latest_version()
+    except up.UpgradeError as exc:
+        if json_mode:
+            print(json.dumps({"ok": False, "error": str(exc)}))
+        else:
+            print(f"Error: {exc}")
+            print(
+                "If a proxy is configured, `askill doctor --json` diagnoses "
+                "reachability - PyPI must be reachable to check versions."
+            )
+        return 1
+
+    newer = up.is_newer(latest, current)
+
+    def _json_payload(action: str, ok: bool, message: str) -> str:
+        return json.dumps({
+            "ok": ok, "current": current, "latest": latest,
+            "upgrade_available": newer, "mode": info["mode"],
+            "action": action, "message": message,
+        }, ensure_ascii=False)
+
+    if check_only:
+        if json_mode:
+            print(_json_payload("none", True, "check only"))
+            return 0
+        if newer:
+            print(f"update available: {current} -> {latest} (run `askill upgrade`)")
+        else:
+            print(f"askill is up to date ({current})")
+        return 0
+
+    if not newer:
+        if json_mode:
+            print(_json_payload("none", True, "already up to date"))
+        elif not quiet:
+            print(f"askill is up to date ({current})")
+        return 0
+
+    if info["mode"] == "editable":
+        message = (
+            "editable/source install - PyPI cannot upgrade it; "
+            "the running code is your checkout, so upgrade with `git pull`"
+        )
+        if json_mode:
+            print(_json_payload("refuse-editable", False, message))
+        else:
+            print(f"Refusing to upgrade: {message}.")
+        return 1
+
+    if info["mode"] == "no-pip":
+        if up.uv_on_path():
+            message = "environment has no pip - run `uv tool upgrade cn-skill-sync`"
+        else:
+            message = (
+                "environment has no pip - reinstall via your original "
+                "installer (e.g. `uv tool install --force cn-skill-sync`)"
+            )
+        if json_mode:
+            print(_json_payload("hint-uv", False, message))
+        else:
+            print(f"Cannot upgrade in place: {message}.")
+        return 1
+
+    # mode == "pip": let pip do the replacement.
+    if not quiet:
+        print(f"upgrading cn-skill-sync {current} -> {latest} via pip ...")
+    result = up.run_pip_upgrade()
+    if result.returncode != 0:
+        tail = (result.stderr or result.stdout or "").strip()[-800:]
+        if json_mode:
+            print(_json_payload("pip", False, f"pip failed: {tail}"))
+        else:
+            print("upgrade failed:")
+            print(tail)
+            print(
+                "If this mentions a locked askill.exe, close other askill "
+                "processes (and this terminal) and retry."
+            )
+        return 1
+    if json_mode:
+        print(_json_payload("pip", True, f"upgraded to {latest}; restart to load it"))
+    else:
+        print(f"upgraded to {latest}.")
+        if not quiet:
+            print(
+                "The running process still has the old code - new terminals "
+                "pick it up. Changelog: " + up.CHANGELOG_URL
+            )
+    return 0
+
+
 _HANDLERS: dict[str, Callable[[argparse.Namespace], int | None]] = {
     "status": lambda a: _print_status(a.skill_name, quiet=a.quiet, json_mode=a.json_mode),
     "sync": lambda a: _print_sync(a.skill_name, force=a.force, quiet=a.quiet, only=a.only, gc=a.gc),
@@ -1203,6 +1315,7 @@ _HANDLERS: dict[str, Callable[[argparse.Namespace], int | None]] = {
     ),
     "watch": _dispatch_watch,
     "update": lambda a: _cmd_update(a.skill_name, a.check, quiet=a.quiet, json_mode=a.json_mode),
+    "upgrade": _cmd_upgrade,
     "products": lambda a: (
         _print_product_paths()
         if getattr(a, "paths", False)

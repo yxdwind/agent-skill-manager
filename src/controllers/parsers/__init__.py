@@ -70,6 +70,7 @@ def build_parser(product_count: int) -> argparse.ArgumentParser:
     authoring.add_verify(sub, quiet=quiet, common=common)
     operations.add_watch(sub, quiet=quiet, common=common)
     operations.add_update(sub, quiet=quiet, common=common)
+    operations.add_upgrade(sub, quiet=quiet, common=common)
     distribution.add_products(sub, quiet=quiet, common=common)
     distribution.add_drift(sub, quiet=quiet, common=common)
     operations.add_version(sub, quiet=quiet, common=common)

@@ -173,7 +173,7 @@ def _fake_repo(tmp_path, monkeypatch):
         "![Tests](https://img.shields.io/badge/Tests-362%20passed)](tests/)\n"
         "## 支持的产品（15 个）\n"
         "| 产品覆盖 | 15 个国产 agent（口径：`askill products`） |\n"
-        "│   ├── controllers/cli.py      # CLI 命令（21 commands）\n"
+        "│   ├── controllers/cli.py      # CLI 命令（22 commands）\n"
         "│   ├── config/products.py      # 15 个产品定义\n"
         "└── tests/                      # 362 个测试（25 个文件，下方为节选）\n",
         encoding="utf-8")
@@ -181,7 +181,7 @@ def _fake_repo(tmp_path, monkeypatch):
         "![Tests](https://img.shields.io/badge/Tests-362%20passed)](tests/)\n"
         "## Supported Products (15)\n"
         "| Product coverage | 15 domestic Chinese agents (cohort: `askill products`) |\n"
-        "│   ├── controllers/cli.py      # CLI commands (21 commands)\n"
+        "│   ├── controllers/cli.py      # CLI commands (22 commands)\n"
         "│   ├── config/products.py      # 15 product definitions\n"
         "└── tests/                      # 362 tests (25 files, excerpt below)\n",
         encoding="utf-8")
@@ -195,7 +195,7 @@ def _fake_repo(tmp_path, monkeypatch):
     return tmp_path
 
 
-FACTS = rel.Facts(tests=423, test_files=33, commands=21, products=15)
+FACTS = rel.Facts(tests=423, test_files=33, commands=22, products=15)
 
 
 def test_sync_numbers_rewrites_every_public_number(tmp_path, monkeypatch):
@@ -204,11 +204,11 @@ def test_sync_numbers_rewrites_every_public_number(tmp_path, monkeypatch):
     readme = (tmp_path / "README.md").read_text(encoding="utf-8")
     assert "Tests-423" in readme
     assert "423 个测试（33 个文件" in readme
-    assert "（21 commands）" in readme
+    assert "（22 commands）" in readme
     assert "15 个产品定义" in readme
     en = (tmp_path / "README.en.md").read_text(encoding="utf-8")
     assert "423 tests (33 files" in en
-    assert "(21 commands)" in en
+    assert "(22 commands)" in en
     assert "362" not in readme
     assert changed
 
@@ -339,6 +339,6 @@ def test_the_real_repo_numbers_are_in_sync():
         commands=rel.count_commands(),
         products=rel.count_products(),
     )
-    assert facts.commands == 21
+    assert facts.commands == 22
     assert facts.products == 15
     assert facts.test_files == len(list((REPO / "tests").glob("test_*.py")))

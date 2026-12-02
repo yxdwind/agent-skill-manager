@@ -13,7 +13,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/agent-skill-manager)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-461-22c55e)](tests/)
+[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-489-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/agent-skill-manager)](https://skills.sh/yxdwind/agent-skill-manager)
 [![Products](https://img.shields.io/badge/Products-15%20supported-8b5cf6)](#支持的产品)
 
@@ -249,6 +249,9 @@ askill rollback <skill> [--list]
 # 死链回收（v0.25.0）：清理产品目录里指向已删除技能的残留链接（doctor 会点名）
 askill sync --gc
 
+# 工具自升级（v0.29.0）：升级 askill 本体（pip/uv 托管；对比 PyPI 后由 pip 执行）
+askill upgrade [--check]
+
 # 列出所有支持的产品
 askill products
 
@@ -291,14 +294,14 @@ agent-skill-manager/
 │   ├── __init__.py / __main__.py
 │   ├── config/products.py      # 15 个产品定义（路径/sync方式/settings/共享目录/
 │   │                           # 产品级 frontmatter 要求，全部声明式）
-│   ├── controllers/cli.py      # CLI 命令（21 commands）
+│   ├── controllers/cli.py      # CLI 命令（22 commands）
 │   ├── models/                 # TypedDict 数据模型
 │   ├── services/               # 业务逻辑（sync / audit / watch / sources
 │   │                           #             / registry / spec / welcome（首跑引导））
 │   └── utils/                  # filesystem.py（跨平台文件操作）
 │                               # watcher.py（原生文件事件：inotify/kqueue/ReadDirectoryChangesW）
 ├── .github/ISSUE_TEMPLATE/     # 新产品支持请求模板（用户填报 → 一周内适配）
-└── tests/                      # 461 个测试（35 个文件，下方为节选）
+└── tests/                      # 489 个测试（36 个文件，下方为节选）
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py
@@ -341,6 +344,8 @@ askill update --check      # 列出哪些 skill 远端有新版本
 askill update              # 检查并应用全部更新（更新后自动同步 + 复检）
 askill update my-skill     # 只更新指定 skill
 ```
+
+注意区分：`update` 升级的是**技能**；`askill upgrade`（v0.29.0）升级的是 **askill 工具本身**（对比 PyPI 后由 pip 执行，editable 开发装会被拒绝并提示 `git pull`）。
 
 ## skills.sh 生态接入（v0.11.0）
 
