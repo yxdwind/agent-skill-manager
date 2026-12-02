@@ -71,7 +71,10 @@ jobs:
         run: pip install -e .
 
       - name: Install pytest
-        run: pip install pytest
+        # Pinned to match PYTEST_PIN in scripts/release.py: the collected
+        # count feeds the public numbers, and a floating pytest changes
+        # collection (9.1.x -> 489, 9.2.0 -> 490 on the same tree).
+        run: pip install pytest==9.2.0
 
       - name: Audit the public numbers
         run: python scripts/release.py --check

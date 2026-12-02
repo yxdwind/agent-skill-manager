@@ -24,6 +24,24 @@ SPEC.loader.exec_module(rel)
 # ------------------------------------------------------------- conventions
 
 
+def test_runner_pins_pytest_for_the_numbers_gate():
+    """The collected count feeds public numbers - the pytest spec must be
+    pinned in the uv path; the fallback path relies on the same pin in
+    ci.yml's numbers job."""
+    import sys as _sys
+    from unittest.mock import patch as _patch
+    runner = rel.Runner()
+    with _patch("shutil.which", return_value="C:/uv/uv.exe"):
+        assert runner.command("pytest", "-q") == [
+            "uv", "run", "--with-editable", ".", "--with", rel.PYTEST_PIN,
+            "pytest", "-q"]
+        assert runner.command("ruff", "check") == [
+            "uv", "run", "--with-editable", ".", "--with", "ruff",
+            "ruff", "check"]
+    fallback = rel.Runner(use_uv=False)
+    assert fallback.command("pytest") == [_sys.executable, "-m", "pytest"]
+
+
 def test_parse_conventional_splits_type_scope_and_subject():
     assert rel.parse_conventional("feat(auto-adopt): opt-in import") == (
         "feat", "auto-adopt", "opt-in import")

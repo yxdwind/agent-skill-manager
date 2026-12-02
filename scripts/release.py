@@ -74,6 +74,11 @@ PYPI_SIMPLE = f"https://pypi.org/simple/{PKG_NAME}/"
 
 SEMVER = re.compile(r"^(\d+)\.(\d+)\.(\d+)$")
 
+# The collected-test-count measurement must be reproducible across machines
+# and across time - see the comment in ``Runner.command``. Keep in sync with
+# the numbers job in .github/workflows/ci.yml.
+PYTEST_PIN = "pytest==9.2.0"
+
 
 class ReleaseError(RuntimeError):
     """A release step failed in a way the operator has to look at."""
@@ -457,8 +462,14 @@ class Runner:
         return ["uv", "run", "--with-editable", ".", *args]
 
     def command(self, tool: str, *args: str) -> list[str]:
+        # pytest is pinned (like ruff/mypy in CI): the *collected* count it
+        # reports feeds the public numbers, and a floating pytest silently
+        # changes collection - 9.1.x collected 489, 9.2.0 collects 490, the
+        # numbers gate then fails CI without any code change. Bump the pin
+        # in lockstep with ci.yml's numbers job and re-run --sync-numbers.
+        spec = PYTEST_PIN if tool == "pytest" else tool
         if self.use_uv and shutil.which("uv"):
-            return self._uv("--with", tool, tool, *args)
+            return self._uv("--with", spec, tool, *args)
         return [sys.executable, "-m", tool, *args]
 
     def run(self, tool: str, *args: str, timeout: int = 900,
