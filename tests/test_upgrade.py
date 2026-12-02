@@ -81,6 +81,11 @@ def test_detect_mode_editable_prefers_pkg_version_over_stale_metadata(monkeypatc
 
 def test_detect_mode_pip(monkeypatch):
     _patch_dist(monkeypatch, _FakeDist())
+    # Environment-independent: the release gate's uv env has no pip module,
+    # so the probe must be stubbed instead of trusting the interpreter.
+    monkeypatch.setattr(
+        importlib.util, "find_spec",
+        lambda name: object() if name == "pip" else None)
     info = up.detect_install_mode()
     assert info["mode"] == "pip"
 
