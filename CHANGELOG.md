@@ -10,6 +10,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## v0.30.0 (2026-12-03)
+
 ### Ci
 
 - **ci**: split the macOS test matrix into a separate non-gating workflow (`ci-macos.yml`) - the macOS runner pool kept cancelling queued jobs without ever starting them (steps=0 after ~15 min), turning ci.yml red with no test failure and blocking releases through `release.py`'s `wait_for_ci`; macOS tests still run on every push, a kqueue regression stays visible on its own badge, it just cannot block a release
