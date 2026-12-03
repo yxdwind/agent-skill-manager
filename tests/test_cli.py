@@ -150,7 +150,7 @@ class TestStatusTableLayout:
         )
 
     def test_drops_score_column_when_terminal_too_narrow(self, tmp_path, capsys, monkeypatch):
-        """With the real 15-product PRODUCTS list and a terminal wide enough
+        """With the real PRODUCTS list and a terminal wide enough
         for skill + products but not score, the score column is dropped and
         the products are NOT abbreviated."""
         from agent_skill_manager.config.products import PRODUCTS
@@ -159,14 +159,15 @@ class TestStatusTableLayout:
         _make_skill(central, "my-skill")
         n = len(PRODUCTS)
         # expected full table: skill_w(10) + (cell_w(12)+1)*n + (score_w(13)+1)
-        #                  = 10 + 13*15 + 14 = 219 cols
-        # drop-only zone:  10 + 13*15 = 205..218 cols
+        # drop-only zone:      10 + 13*n  ..  full - 1 (width derived from n so
+        # the test survives registry additions/removals)
+        drop_only_width = 10 + 13 * n + 1
         with patch("agent_skill_manager.services.sync.CENTRAL_DIR", central), \
              patch("agent_skill_manager.controllers.cli.CENTRAL_DIR", central), \
              patch("agent_skill_manager.services.sync.PRODUCTS", PRODUCTS), \
              patch("agent_skill_manager.controllers.cli.PRODUCTS", PRODUCTS):
             monkeypatch.setattr(cli.shutil, "get_terminal_size",
-                                lambda *a, **k: __import__("os").terminal_size((210, 20)))
+                                lambda *a, **k: __import__("os").terminal_size((drop_only_width, 20)))
             cli._print_status("my-skill")
         out = capsys.readouterr().out
         # Header should NOT contain "score" column header nor the
@@ -177,10 +178,10 @@ class TestStatusTableLayout:
         )
         assert header_line, f"no header line in:\n{out}"
         assert "score" not in header_line, (
-            f"score column should be dropped on 210-col terminal:\n{header_line}"
+            f"score column should be dropped on {drop_only_width}-col terminal:\n{header_line}"
         )
         assert "abbreviated" not in out, (
-            f"products should NOT be abbreviated on 210-col terminal:\n{out}"
+            f"products should NOT be abbreviated on {drop_only_width}-col terminal:\n{out}"
         )
 
     def test_grouped_layout_when_very_narrow(self, tmp_path, capsys, monkeypatch):

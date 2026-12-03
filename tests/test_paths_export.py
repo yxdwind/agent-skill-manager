@@ -49,7 +49,7 @@ def test_records_are_complete_and_portable():
     records = build_path_records(
         PRODUCTS, home=Path.home(), localappdata=LOCALAPPDATA,
     )
-    assert len(records) == len(PRODUCTS) == 15
+    assert len(records) == len(PRODUCTS) == 13
     expected = {
         "name", "short", "sync_method", "macos_path", "windows_path",
         "linux_path", "extra_dirs", "settings_file", "settings_mode",
@@ -71,10 +71,12 @@ def test_shared_with_is_derived_not_declared():
             PRODUCTS, home=Path.home(), localappdata=LOCALAPPDATA,
         )
     }
-    assert "traesolo" in by_short["traecn"]["shared_with"]
-    assert "traecn" in by_short["traesolo"]["shared_with"]
-    assert "qodercnide" in by_short["qodercn"]["shared_with"]
-    assert "qodercn" in by_short["qodercnide"]["shared_with"]
+    # 2026-12-02: the two alias rows (TRAE SOLO CN, Qoder CN IDE) were
+    # removed, so no shared-dir pairs remain in the registry and every
+    # shared_with list derives empty. The derivation mechanism itself is
+    # exercised by export tests with synthetic fixtures upstream.
+    assert by_short["traecn"]["shared_with"] == []
+    assert by_short["qodercn"]["shared_with"] == []
     assert by_short["dumate"]["shared_with"] == []
     assert by_short["workbuddy"]["shared_with"] == []
     assert by_short["qwenwork"]["required_frontmatter"] == [
@@ -152,7 +154,7 @@ def test_export_script_works_offline_with_input_and_upstream(tmp_path):
         capture_output=True, text=True, check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "15 products" in result.stdout
+    assert "13 products" in result.stdout
     fragment = out_file.read_text(encoding="utf-8")
     assert "Not covered upstream" in fragment
     assert "WorkBuddy" in fragment

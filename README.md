@@ -13,7 +13,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/agent-skill-manager)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-491-22c55e)](tests/)
+[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-489-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/agent-skill-manager)](https://skills.sh/yxdwind/agent-skill-manager)
 [![Products](https://img.shields.io/badge/Products-15%20supported-8b5cf6)](#支持的产品)
 
@@ -42,24 +42,22 @@
 
 **agent-skill-manager** 用「中央仓库 + 一键分发」解决这个问题：改一处，全同步。
 
-## 支持的产品（15 个）
+## 支持的产品（13 个）
 
-> 口径：15 = 声明式清单（`src/config/products.py`）里的产品数，`askill products` 可复现。
+> 口径：13 = 声明式清单（`src/config/products.py`）里的产品数，`askill products` 可复现。
 
 | 产品 | 公司 | macOS 目录 | Windows 目录 | Linux 目录 | 同步方式 |
 |------|------|-----------|-------------|-----------|----------|
 | AutoClaw2 | 智谱 | `~/.openclaw-autoclaw/skills/` | `%USERPROFILE%\.openclaw-autoclaw\skills\` | 同 macOS | symlink/junction |
-| Kimi | 月之暗面 | `~/.config/agents/skills/` | `%USERPROFILE%\.config\agents\skills\` | 同 macOS | symlink/junction |
+| Kimi Code CLI | 月之暗面 | `~/.config/agents/skills/` | `%USERPROFILE%\.config\agents\skills\` | 同 macOS | symlink/junction |
 | MiniMax Code | MiniMax | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` | 同 macOS | 原生支持 |
 | WorkBuddy | 腾讯 | `~/.workbuddy/skills/` | `%USERPROFILE%\.workbuddy\skills\` | — | symlink + settings.json |
 | Trae | 字节跳动 | `~/.trae/skills/` | `%USERPROFILE%\.trae\skills\` | — | symlink/junction |
-| Trae CN | 字节跳动 | `~/.trae-cn/skills/` | `%USERPROFILE%\.trae-cn\skills\` | — | symlink/junction |
-| TRAE SOLO CN | 字节跳动 | `~/.trae-cn/skills/`（与 Trae CN 共用） | `%USERPROFILE%\.trae-cn\skills\` | — | symlink/junction |
+| Trae CN | 字节跳动 | `~/.trae-cn/skills/`（IDE 与 SOLO 模式共用，SOLO Agent 已并入统一 Agent） | `%USERPROFILE%\.trae-cn\skills\` | — | symlink/junction |
 | DuMate | 百度 | App 内管理 | App 内管理 | App 内管理（zip 打包可用） | 打包 .zip 上传 |
 | CodeBuddy | 腾讯 | `~/.codebuddy/skills/` | `%USERPROFILE%\.codebuddy\skills\` | 同 macOS | symlink + settings.json |
 | Comate / 文心快码 | 百度 | `~/.comate/skills/` | `%USERPROFILE%\.comate\skills\` | 同 macOS | symlink/junction |
-| Qoder CN | 阿里 | `~/.qoder-cn/skills/` | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
-| Qoder CN IDE | 阿里 | `~/.qoder-cn/skills/`（与 Qoder CN 共用） | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
+| Qoder CN | 阿里 | `~/.qoder-cn/skills/`（IDE 与 CLI 形态共用） | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
 | QwenWork / 千问办公 | 阿里 | `~/.qwenworkcn/skills/` | `%USERPROFILE%\.qwenworkcn\skills\` | — | symlink/junction |
 | DoubaoWork / 豆包工作 | 字节跳动 | `~/.super_doubao/super-doubao-runtime/workspace/.user_skills/` | `%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\` | — | symlink/junction |
 | ZCode | ZCode | `~/.zcode/skills/` | `%USERPROFILE%\.zcode\skills\` | 同 macOS | symlink/junction |
@@ -88,7 +86,7 @@ PyPI 上另有名为 `agent-skill-manager` 的同类 CLI（命令 `sm`），面�
 
 | 维度 | askill（cn-skill-sync） |
 |------|------------------------|
-| 产品覆盖 | 15 个国产 agent（口径：`askill products`）：腾讯 CodeBuddy / WorkBuddy、百度 Comate / DuMate、阿里 QwenWork / Qoder CN、字节 DoubaoWork / Trae 中文系、MiniMax、Kimi、智谱 AutoClaw2、ZCode |
+| 产品覆盖 | 13 个国产 agent（口径：`askill products`）：腾讯 CodeBuddy / WorkBuddy、百度 Comate / DuMate、阿里 QwenWork / Qoder CN、字节 DoubaoWork / Trae 中文系、MiniMax、Kimi、智谱 AutoClaw2、ZCode |
 | 同步模型 | 中央仓库 `~/.agents/skills/` 是唯一权威源，各产品目录用 junction / symlink 指向它——磁盘上只有一份，改一处、全部产品生效 |
 | 常驻同步 | `askill watch` 挂在操作系统原生文件事件上，并定时对账把产品侧丢失的链接补回（v0.19.0） |
 | 网络依赖 | 离线优先：安装、同步、审计全程本地完成；只有从 GitHub 装新 skill 才触网 |
@@ -292,7 +290,7 @@ agent-skill-manager/
 │   └── product-matrix.md       # 产品能力矩阵盘点（v0.13.0 基线）
 ├── src/                        # 包根（映射为 agent_skill_manager 包）
 │   ├── __init__.py / __main__.py
-│   ├── config/products.py      # 15 个产品定义（路径/sync方式/settings/共享目录/
+│   ├── config/products.py      # 13 个产品定义（路径/sync方式/settings/共享目录/
 │   │                           # 产品级 frontmatter 要求，全部声明式）
 │   ├── controllers/cli.py      # CLI 命令（22 commands）
 │   ├── models/                 # TypedDict 数据模型
@@ -301,7 +299,7 @@ agent-skill-manager/
 │   └── utils/                  # filesystem.py（跨平台文件操作）
 │                               # watcher.py（原生文件事件：inotify/kqueue/ReadDirectoryChangesW）
 ├── .github/ISSUE_TEMPLATE/     # 新产品支持请求模板（用户填报 → 一周内适配）
-└── tests/                      # 491 个测试（36 个文件，下方为节选）
+└── tests/                      # 489 个测试（36 个文件，下方为节选）
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py

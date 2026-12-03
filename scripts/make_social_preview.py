@@ -86,7 +86,7 @@ d.rounded_rectangle([tx, ty, tx + tw_, ty + th], radius=14, fill=(9, 12, 18),
 for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
     d.ellipse([tx + 20 + i * 24, ty + 16, tx + 32 + i * 24, ty + 28], fill=c)
 d.text((tx + 20, ty + 48), "$ askill sync", font=mono(23, bold=False), fill=ACCENT2)
-rows = ["autoclaw", "kimi", "minimax", "trae", "codebuddy", "dumate (zip)", "... +9 more"]
+rows = ["autoclaw", "kimi", "minimax", "trae", "codebuddy", "dumate (zip)", "... +7 more"]
 ly = ty + 96
 for name in rows:
     if name.startswith("..."):

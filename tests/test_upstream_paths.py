@@ -90,7 +90,8 @@ def test_comparison_finds_divergent_paths_only(tmp_path):
     # Known disagreements from the 2026-11-15 analysis.
     assert "minimax" in shorts          # ~/.agents/skills vs ~/.minimax/skills
     assert "qodercn" in shorts          # ~/.qoder-cn vs ~/.lingma
-    assert "qodercnide" in shorts       # same shared-directory alias
+    # (the qodercnide alias row was removed on 2026-12-02, so its old
+    #  divergence entry no longer exists)
     # Identical paths must not be reported.
     assert "codebuddy" not in shorts
     assert "zcode" not in shorts

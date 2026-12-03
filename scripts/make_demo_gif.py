@@ -109,7 +109,7 @@ s2_out = [
     ("  trae-cn       linked", WHITE, False),
     ("  codebuddy     linked", WHITE, False),
     ("  qwenwork      linked", WHITE, False),
-    ("  ... +9 more products", GREY, False),
+    ("  ... +7 more products", GREY, False),
     ("  pdf -> synced to 15/15 products", GREEN, True),
 ]
 f2 = scene_frames("askill sync pdf", s2_out, hold=18)

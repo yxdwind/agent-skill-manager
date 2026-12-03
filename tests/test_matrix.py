@@ -21,12 +21,17 @@ from agent_skill_manager.services import sync as core
 from agent_skill_manager.services.spec import product_frontmatter_issues
 
 # declarative facts the docs promise (docs/product-matrix.md §1)
-EXPECTED_TOTAL = 15
+EXPECTED_TOTAL = 13
 NO_LINUX = {
-    "workbuddy", "trae", "traecn", "traesolo",
-    "qodercn", "qodercnide", "qwenwork", "doubaowork",
+    "workbuddy", "trae", "traecn",
+    "qodercn", "qwenwork", "doubaowork",
 }
-SHARED_PAIRS = [("traesolo", "traecn"), ("qodercnide", "qodercn")]
+# 2026-12-02: TRAE SOLO CN (merged into Trae's unified Agent) and Qoder CN
+# IDE (pure alias of Qoder CN) were removed; no shared-dir alias pairs are
+# declared today. The invariant test below stays as the placeholder for the
+# convention; the dedupe mechanism itself is covered by
+# test_shared_dir_synced_once with synthetic products.
+SHARED_PAIRS = []
 SETTINGS_PRODUCTS = {"workbuddy", "codebuddy"}
 QWENWORK_FIELDS = ["name", "version", "description", "description_zh"]
 

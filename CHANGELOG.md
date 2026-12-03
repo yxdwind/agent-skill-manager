@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **ci**: split the macOS test matrix into a separate non-gating workflow (`ci-macos.yml`) - the macOS runner pool kept cancelling queued jobs without ever starting them (steps=0 after ~15 min), turning ci.yml red with no test failure and blocking releases through `release.py`'s `wait_for_ci`; macOS tests still run on every push, a kqueue regression stays visible on its own badge, it just cannot block a release
 
+### Removed
+
+- **config**: TRAE SOLO CN - SOLO Agent merged into the unified Agent per Trae's official changelog (docs.trae.cn, 2026-10); the `~/.trae-cn/skills/` directory stays covered by the Trae CN entry
+- **config**: Qoder CN IDE - a pure alias of Qoder CN (both share `~/.qoder-cn/skills/`); the IDE form remains an official product line but the registry keeps a single row
+
+### Changed
+
+- **config**: display names updated to the current brands - Kimi → Kimi Code CLI (Moonshot's open-source CLI), QwenWork → 千问办公 (Alibaba unified the "千问" brand in 2026-02); Comate's note records the 2026-09 organizational merge into Baidu's DuMate matrix; short names and paths unchanged
+
 ## v0.29.0 (2026-12-02)
 
 ### Feat

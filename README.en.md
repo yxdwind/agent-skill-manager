@@ -10,7 +10,7 @@
 >
 > ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install cn-skill-sync`; the command it provides is called `askill`.
 
-[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-491-22c55e)](tests/)
+[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-489-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/agent-skill-manager)](https://skills.sh/yxdwind/agent-skill-manager)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/agent-skill-manager)
@@ -42,23 +42,21 @@ Every Chinese AI agent product keeps its skills in its own directory. Developing
 
 **agent-skill-manager** solves this with a central repository + one-command distribution: edit once, sync everywhere.
 
-## Supported Products (15)
+## Supported Products (13)
 
 | Product | Company | macOS Path | Windows Path | Linux Path | Sync Method |
 |---------|---------|-----------|--------------|------------|-------------|
 | AutoClaw2 | Zhipu | `~/.openclaw-autoclaw/skills/` | `%USERPROFILE%\.openclaw-autoclaw\skills\` | same as macOS | symlink/junction |
-| Kimi | Moonshot AI | `~/.config/agents/skills/` | `%USERPROFILE%\.config\agents\skills\` | same as macOS | symlink/junction |
+| Kimi Code CLI | Moonshot AI | `~/.config/agents/skills/` | `%USERPROFILE%\.config\agents\skills\` | same as macOS | symlink/junction |
 | MiniMax Code | MiniMax | `~/.agents/skills/` | `%USERPROFILE%\.agents\skills\` | same as macOS | native |
 | WorkBuddy | Tencent | `~/.workbuddy/skills/` | `%USERPROFILE%\.workbuddy\skills\` | — | symlink + settings.json |
 | Trae | ByteDance | `~/.trae/skills/` | `%USERPROFILE%\.trae\skills\` | — | symlink/junction |
-| Trae CN | ByteDance | `~/.trae-cn/skills/` | `%USERPROFILE%\.trae-cn\skills\` | — | symlink/junction |
-| TRAE SOLO CN | ByteDance | `~/.trae-cn/skills/` (shared with Trae CN) | `%USERPROFILE%\.trae-cn\skills\` | — | symlink/junction |
+| Trae CN | ByteDance | `~/.trae-cn/skills/` (IDE and SOLO modes share it; SOLO Agent merged into the unified Agent) | `%USERPROFILE%\.trae-cn\skills\` | — | symlink/junction |
 | DuMate | Baidu | App-managed | App-managed | App-managed (.zip pack works) | pack .zip upload |
 | CodeBuddy | Tencent | `~/.codebuddy/skills/` | `%USERPROFILE%\.codebuddy\skills\` | same as macOS | symlink + settings.json |
 | Comate / Wenxin Kuaima | Baidu | `~/.comate/skills/` | `%USERPROFILE%\.comate\skills\` | same as macOS | symlink/junction |
-| Qoder CN | Alibaba | `~/.qoder-cn/skills/` | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
-| Qoder CN IDE | Alibaba | `~/.qoder-cn/skills/` (shared with Qoder CN) | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
-| QwenWork / Qianwen Office | Alibaba | `~/.qwenworkcn/skills/` | `%USERPROFILE%\.qwenworkcn\skills\` | — | symlink/junction |
+| Qoder CN | Alibaba | `~/.qoder-cn/skills/` (IDE and CLI forms share it) | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
+| QwenWork / 千问办公 | Alibaba | `~/.qwenworkcn/skills/` | `%USERPROFILE%\.qwenworkcn\skills\` | — | symlink/junction |
 | DoubaoWork | ByteDance | `~/.super_doubao/super-doubao-runtime/workspace/.user_skills/` | `%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\` | — | symlink/junction |
 | ZCode | ZCode | `~/.zcode/skills/` | `%USERPROFILE%\.zcode\skills\` | same as macOS | symlink/junction |
 
@@ -86,7 +84,7 @@ Another CLI on PyPI named `agent-skill-manager` (command `sm`) targets internati
 
 | Dimension | askill (cn-skill-sync) |
 |-----------|------------------------|
-| Product coverage | 15 domestic Chinese agents (cohort: `askill products`): Tencent CodeBuddy / WorkBuddy, Baidu Comate / DuMate, Alibaba QwenWork / Qoder CN, ByteDance DoubaoWork / Trae (CN variants), MiniMax, Kimi, Zhipu AutoClaw2, ZCode |
+| Product coverage | 13 domestic Chinese agents (cohort: `askill products`): Tencent CodeBuddy / WorkBuddy, Baidu Comate / DuMate, Alibaba QwenWork / Qoder CN, ByteDance DoubaoWork / Trae (CN variants), MiniMax, Kimi, Zhipu AutoClaw2, ZCode |
 | Sync model | One central repository `~/.agents/skills/` as the single source of truth; product directories hold junctions / symlinks to it — one copy on disk, edit once and every product sees it |
 | Live sync | `askill watch` idles on native OS file events and periodically reconciles, re-creating product-side links that went missing (v0.19.0) |
 | Network | Offline-first: install, sync and audit all run locally; only fetching a new skill from GitHub touches the network |
@@ -304,7 +302,7 @@ agent-skill-manager/
 │   └── product-matrix.md       # product capability matrix (v0.13.0 baseline)
 ├── src/                        # package root (mapped as agent_skill_manager)
 │   ├── __init__.py / __main__.py
-│   ├── config/products.py      # 15 product definitions (paths / sync method /
+│   ├── config/products.py      # 13 product definitions (paths / sync method /
 │   │                           # settings / shared dirs / frontmatter needs, declarative)
 │   ├── controllers/cli.py      # CLI commands (22 commands)
 │   ├── models/                 # TypedDict data shapes
@@ -313,7 +311,7 @@ agent-skill-manager/
 │   └── utils/                  # filesystem.py (cross-platform file ops)
 │                               # watcher.py (native fs events: inotify/kqueue/ReadDirectoryChangesW)
 ├── .github/ISSUE_TEMPLATE/     # new-product support request (user files it, supported within a week)
-└── tests/                      # 491 tests (36 files, excerpt below)
+└── tests/                      # 489 tests (36 files, excerpt below)
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py

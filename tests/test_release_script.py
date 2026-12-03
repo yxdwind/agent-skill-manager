@@ -358,5 +358,5 @@ def test_the_real_repo_numbers_are_in_sync():
         products=rel.count_products(),
     )
     assert facts.commands == 22
-    assert facts.products == 15
+    assert facts.products == 13
     assert facts.test_files == len(list((REPO / "tests").glob("test_*.py")))

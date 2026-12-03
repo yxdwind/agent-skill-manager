@@ -160,22 +160,14 @@ class TestProducts:
         assert "qwenwork" in shorts
         assert "doubaowork" in shorts
 
-    def test_v090_products_count(self):
-        """v0.9.0: 15 products after adding Trae CN, TRAE SOLO CN, Qoder CN IDE, ZCode and reworking qoder/autoclaw."""
-        assert len(PRODUCTS) == 15
+    def test_products_count(self):
+        """13 products since 2026-12-02: TRAE SOLO CN (merged into Trae's
+        unified Agent) and Qoder CN IDE (pure alias of Qoder CN) were removed
+        from the v0.9.0-era list of 15."""
+        assert len(PRODUCTS) == 13
 
     def test_traecn_path(self):
         self._assert_platform_path("traecn", ".trae-cn")
-
-    def test_traesolo_shares_dir_with_traecn(self):
-        traecn = get_product_path(get_product_by_short("traecn"))
-        traesolo = get_product_path(get_product_by_short("traesolo"))
-        assert traesolo == traecn
-
-    def test_qodercnide_shares_dir_with_qodercn(self):
-        qodercn = get_product_path(get_product_by_short("qodercn"))
-        qodercnide = get_product_path(get_product_by_short("qodercnide"))
-        assert qodercnide == qodercn
 
     def test_zcode_path(self):
         zcode = get_product_by_short("zcode")
