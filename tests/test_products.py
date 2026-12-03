@@ -11,6 +11,14 @@ from agent_skill_manager.config.products import (
     get_product_path,
 )
 
+# CLI-based products that carry a linux_path (v0.10.0 set plus Qwen Code,
+# added 2026-12). Single source for the two Linux assertions below - a
+# registry change updates this one constant, not per-test copies.
+LINUX_PRODUCTS = {
+    "autoclaw2", "kimi", "minimax", "codebuddy", "comate", "qwencode",
+    "zcode",
+}
+
 
 class TestProducts:
     def test_products_not_empty(self):
@@ -54,9 +62,7 @@ class TestProducts:
         On Linux only the CLI-based products carry a linux_path - desktop /
         IDE apps without a Linux build stay None (v0.10.0).
         """
-        linux_products = {
-            "autoclaw2", "kimi", "minimax", "codebuddy", "comate", "zcode",
-        }
+        linux_products = set(LINUX_PRODUCTS)
         for p in PRODUCTS:
             path = get_product_path(p)
             if p["sync_method"] == "pack":
@@ -75,10 +81,7 @@ class TestProducts:
         declared = {
             p["short"] for p in PRODUCTS if p.get("linux_path") is not None
         }
-        assert declared == {
-            "autoclaw2", "kimi", "minimax", "codebuddy", "comate", "qwencode",
-            "zcode",
-        }
+        assert declared == set(LINUX_PRODUCTS)
 
     def test_linux_platform_dispatch(self, monkeypatch):
         """get_product_path picks linux_path on Linux, incl. None products."""
