@@ -42,9 +42,9 @@
 
 **agent-skill-manager** 用「中央仓库 + 一键分发」解决这个问题：改一处，全同步。
 
-## 支持的产品（13 个）
+## 支持的产品（14 个）
 
-> 口径：13 = 声明式清单（`src/config/products.py`）里的产品数，`askill products` 可复现。
+> 口径：14 = 声明式清单（`src/config/products.py`）里的产品数，`askill products` 可复现。
 
 | 产品 | 公司 | macOS 目录 | Windows 目录 | Linux 目录 | 同步方式 |
 |------|------|-----------|-------------|-----------|----------|
@@ -59,10 +59,11 @@
 | Comate / 文心快码 | 百度 | `~/.comate/skills/` | `%USERPROFILE%\.comate\skills\` | 同 macOS | symlink/junction |
 | Qoder CN | 阿里 | `~/.qoder-cn/skills/`（IDE 与 CLI 形态共用） | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
 | QwenWork / 千问办公 | 阿里 | `~/.qwenworkcn/skills/` | `%USERPROFILE%\.qwenworkcn\skills\` | — | symlink/junction |
+| Qwen Code | 阿里 | `~/.qwen/skills/` | `%USERPROFILE%\.qwen\skills\` | 同 macOS | symlink/junction |
 | DoubaoWork / 豆包工作 | 字节跳动 | `~/.super_doubao/super-doubao-runtime/workspace/.user_skills/` | `%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\` | — | symlink/junction |
 | ZCode | ZCode | `~/.zcode/skills/` | `%USERPROFILE%\.zcode\skills\` | 同 macOS | symlink/junction |
 
-> **Linux 支持（v0.10.0）**：CLI 类产品（AutoClaw2、Kimi、MiniMax Code、CodeBuddy、Comate、ZCode）在 Linux 上走相同的 dotdir 约定 + 原生 symlink；DuMate 的 zip 打包全平台可用。暂无 Linux 版本的桌面/IDE 产品自动跳过（`askill products` 显示 N/A），产品发布 Linux 版后补充 `linux_path` 即可。
+> **Linux 支持（v0.10.0）**：CLI 类产品（AutoClaw2、Kimi Code CLI、MiniMax Code、CodeBuddy、Comate、Qwen Code、ZCode）在 Linux 上走相同的 dotdir 约定 + 原生 symlink；DuMate 的 zip 打包全平台可用。暂无 Linux 版本的桌面/IDE 产品自动跳过（`askill products` 显示 N/A），产品发布 Linux 版后补充 `linux_path` 即可。
 
 > **完整能力矩阵（v0.13.0）**：逐产品的路径 / 同步方式 / settings 开关 / frontmatter 要求 / 各命令支持状态盘点见 [docs/product-matrix.md](docs/product-matrix.md)。
 
@@ -86,7 +87,7 @@ PyPI 上另有名为 `agent-skill-manager` 的同类 CLI（命令 `sm`），面�
 
 | 维度 | askill（cn-skill-sync） |
 |------|------------------------|
-| 产品覆盖 | 13 个国产 agent（口径：`askill products`）：腾讯 CodeBuddy / WorkBuddy、百度 Comate / DuMate、阿里 QwenWork / Qoder CN、字节 DoubaoWork / Trae 中文系、MiniMax、Kimi、智谱 AutoClaw2、ZCode |
+| 产品覆盖 | 14 个国产 agent（口径：`askill products`）：腾讯 CodeBuddy / WorkBuddy、百度 Comate / DuMate、阿里 QwenWork / Qoder CN、字节 DoubaoWork / Trae 中文系、MiniMax、Kimi、智谱 AutoClaw2、ZCode |
 | 同步模型 | 中央仓库 `~/.agents/skills/` 是唯一权威源，各产品目录用 junction / symlink 指向它——磁盘上只有一份，改一处、全部产品生效 |
 | 常驻同步 | `askill watch` 挂在操作系统原生文件事件上，并定时对账把产品侧丢失的链接补回（v0.19.0） |
 | 网络依赖 | 离线优先：安装、同步、审计全程本地完成；只有从 GitHub 装新 skill 才触网 |
@@ -290,7 +291,7 @@ agent-skill-manager/
 │   └── product-matrix.md       # 产品能力矩阵盘点（v0.13.0 基线）
 ├── src/                        # 包根（映射为 agent_skill_manager 包）
 │   ├── __init__.py / __main__.py
-│   ├── config/products.py      # 13 个产品定义（路径/sync方式/settings/共享目录/
+│   ├── config/products.py      # 14 个产品定义（路径/sync方式/settings/共享目录/
 │   │                           # 产品级 frontmatter 要求，全部声明式）
 │   ├── controllers/cli.py      # CLI 命令（22 commands）
 │   ├── models/                 # TypedDict 数据模型

@@ -21,7 +21,7 @@ from agent_skill_manager.services import sync as core
 from agent_skill_manager.services.spec import product_frontmatter_issues
 
 # declarative facts the docs promise (docs/product-matrix.md §1)
-EXPECTED_TOTAL = 13
+EXPECTED_TOTAL = 14
 NO_LINUX = {
     "workbuddy", "trae", "traecn",
     "qodercn", "qwenwork", "doubaowork",

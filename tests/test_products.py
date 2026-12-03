@@ -70,12 +70,14 @@ class TestProducts:
                 assert isinstance(path, Path), p["short"]
 
     def test_linux_paths_declared(self):
-        """v0.10.0: exactly the CLI-based products support Linux."""
+        """Exactly the CLI-based products support Linux (v0.10.0 set plus
+        Qwen Code, added 2026-12)."""
         declared = {
             p["short"] for p in PRODUCTS if p.get("linux_path") is not None
         }
         assert declared == {
-            "autoclaw2", "kimi", "minimax", "codebuddy", "comate", "zcode",
+            "autoclaw2", "kimi", "minimax", "codebuddy", "comate", "qwencode",
+            "zcode",
         }
 
     def test_linux_platform_dispatch(self, monkeypatch):
@@ -161,10 +163,11 @@ class TestProducts:
         assert "doubaowork" in shorts
 
     def test_products_count(self):
-        """13 products since 2026-12-02: TRAE SOLO CN (merged into Trae's
+        """14 products since 2026-12-03: TRAE SOLO CN (merged into Trae's
         unified Agent) and Qoder CN IDE (pure alias of Qoder CN) were removed
-        from the v0.9.0-era list of 15."""
-        assert len(PRODUCTS) == 13
+        from the v0.9.0-era list of 15, and Qwen Code (Alibaba's open-source
+        CLI) was added."""
+        assert len(PRODUCTS) == 14
 
     def test_traecn_path(self):
         self._assert_platform_path("traecn", ".trae-cn")

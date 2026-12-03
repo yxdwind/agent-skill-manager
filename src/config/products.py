@@ -163,6 +163,18 @@ PRODUCTS: list[ProductSpec] = [
         "required_frontmatter": ["name", "version", "description", "description_zh"],
     },
     {
+        "name": "Qwen Code (Alibaba)",
+        "short": "qwencode",
+        "macos_path": HOME / ".qwen" / "skills",
+        "windows_path": HOME / ".qwen" / "skills",
+        "linux_path": HOME / ".qwen" / "skills",
+        "sync_method": "symlink",
+        "note": "Qwen Code (open-source CLI, npm @qwen-code/qwen-code) also scans ~/.agents/skills/ natively; do not confuse with QwenWork (千问办公)",
+        "extra_dirs_macos": [],
+        "extra_dirs_windows": [],
+        "extra_dirs_linux": [],
+    },
+    {
         "name": "DoubaoWork (ByteDance)",
         "short": "doubaowork",
         "macos_path": HOME / ".super_doubao" / "super-doubao-runtime" / "workspace" / ".user_skills",

@@ -60,12 +60,14 @@ def test_parse_agents_and_dsh_tables():
 
 
 def test_name_matching_is_conservative():
-    """`Qwen Code` upstream must not silently cover `QwenWork`."""
+    """`Qwen Code` upstream covers the qwencode entry but must not silently
+    cover `QwenWork` (a different Alibaba product)."""
     mod = load_script()
     entries = mod.parse_table(AGENTS_FIXTURE, "agents")
     by_short = {r["short"]: r for r in records()}
     assert mod.match_entries(by_short["minimax"], entries, helpers)
     assert mod.match_entries(by_short["codebuddy"], entries, helpers)
+    assert mod.match_entries(by_short["qwencode"], entries, helpers)
     assert not mod.match_entries(by_short["qwenwork"], entries, helpers)
     assert not mod.match_entries(by_short["workbuddy"], entries, helpers)
 
@@ -96,6 +98,7 @@ def test_comparison_finds_divergent_paths_only(tmp_path):
     assert "codebuddy" not in shorts
     assert "zcode" not in shorts
     assert "workbuddy" not in shorts
+    assert "qwencode" not in shorts      # declared path matches upstream ~/.qwen/skills
     assert report["date"] == "2026-11-15"
     markdown = mod.render_markdown(report)
     assert "路径分歧" in markdown

@@ -10,6 +10,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Added
+
+- **config**: Qwen Code (Alibaba's open-source CLI, `~/.qwen/skills/`, all three platforms) - already listed upstream by npx skills; also scans `~/.agents/skills/` natively like AutoClaw2/ZCode; do not confuse with QwenWork (千问办公), a different Alibaba product
+
 ## v0.30.0 (2026-12-03)
 
 ### Ci

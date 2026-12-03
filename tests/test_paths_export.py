@@ -49,7 +49,7 @@ def test_records_are_complete_and_portable():
     records = build_path_records(
         PRODUCTS, home=Path.home(), localappdata=LOCALAPPDATA,
     )
-    assert len(records) == len(PRODUCTS) == 13
+    assert len(records) == len(PRODUCTS) == 14
     expected = {
         "name", "short", "sync_method", "macos_path", "windows_path",
         "linux_path", "extra_dirs", "settings_file", "settings_mode",
@@ -94,6 +94,7 @@ def test_upstream_matching_is_conservative():
     assert match_upstream(by_short["traecn"], tokens) is not None
     assert match_upstream(by_short["kimi"], tokens) is not None  # kimi -> kimi-code-cli
     assert match_upstream(by_short["zcode"], tokens) is not None
+    assert match_upstream(by_short["qwencode"], tokens) is not None  # Qwen Code row
     # A similarly named but different product must NOT be marked covered.
     assert match_upstream(by_short["qwenwork"], tokens) is None
     assert match_upstream(by_short["workbuddy"], tokens) is None
@@ -154,7 +155,7 @@ def test_export_script_works_offline_with_input_and_upstream(tmp_path):
         capture_output=True, text=True, check=False,
     )
     assert result.returncode == 0, result.stderr
-    assert "13 products" in result.stdout
+    assert "14 products" in result.stdout
     fragment = out_file.read_text(encoding="utf-8")
     assert "Not covered upstream" in fragment
     assert "WorkBuddy" in fragment

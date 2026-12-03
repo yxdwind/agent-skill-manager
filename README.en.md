@@ -42,7 +42,7 @@ Every Chinese AI agent product keeps its skills in its own directory. Developing
 
 **agent-skill-manager** solves this with a central repository + one-command distribution: edit once, sync everywhere.
 
-## Supported Products (13)
+## Supported Products (14)
 
 | Product | Company | macOS Path | Windows Path | Linux Path | Sync Method |
 |---------|---------|-----------|--------------|------------|-------------|
@@ -57,10 +57,11 @@ Every Chinese AI agent product keeps its skills in its own directory. Developing
 | Comate / Wenxin Kuaima | Baidu | `~/.comate/skills/` | `%USERPROFILE%\.comate\skills\` | same as macOS | symlink/junction |
 | Qoder CN | Alibaba | `~/.qoder-cn/skills/` (IDE and CLI forms share it) | `%USERPROFILE%\.qoder-cn\skills\` | — | symlink/junction |
 | QwenWork / 千问办公 | Alibaba | `~/.qwenworkcn/skills/` | `%USERPROFILE%\.qwenworkcn\skills\` | — | symlink/junction |
+| Qwen Code | Alibaba | `~/.qwen/skills/` | `%USERPROFILE%\.qwen\skills\` | same as macOS | symlink/junction |
 | DoubaoWork | ByteDance | `~/.super_doubao/super-doubao-runtime/workspace/.user_skills/` | `%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills\` | — | symlink/junction |
 | ZCode | ZCode | `~/.zcode/skills/` | `%USERPROFILE%\.zcode\skills\` | same as macOS | symlink/junction |
 
-> **Linux support (v0.10.0)**: CLI-based products (AutoClaw2, Kimi, MiniMax Code, CodeBuddy, Comate, ZCode) use the same dotdir convention + native symlinks on Linux; DuMate's .zip pack works everywhere. Desktop/IDE apps without a Linux build are skipped automatically (`askill products` shows N/A) - add a `linux_path` when a build ships.
+> **Linux support (v0.10.0)**: CLI-based products (AutoClaw2, Kimi Code CLI, MiniMax Code, CodeBuddy, Comate, Qwen Code, ZCode) use the same dotdir convention + native symlinks on Linux; DuMate's .zip pack works everywhere. Desktop/IDE apps without a Linux build are skipped automatically (`askill products` shows N/A) - add a `linux_path` when a build ships.
 
 > **Full capability matrix (v0.13.0)**: the per-product audit of paths / sync methods / settings switches / frontmatter requirements / command support lives in [docs/product-matrix.md](docs/product-matrix.md).
 
@@ -84,7 +85,7 @@ Another CLI on PyPI named `agent-skill-manager` (command `sm`) targets internati
 
 | Dimension | askill (cn-skill-sync) |
 |-----------|------------------------|
-| Product coverage | 13 domestic Chinese agents (cohort: `askill products`): Tencent CodeBuddy / WorkBuddy, Baidu Comate / DuMate, Alibaba QwenWork / Qoder CN, ByteDance DoubaoWork / Trae (CN variants), MiniMax, Kimi, Zhipu AutoClaw2, ZCode |
+| Product coverage | 14 domestic Chinese agents (cohort: `askill products`): Tencent CodeBuddy / WorkBuddy, Baidu Comate / DuMate, Alibaba QwenWork / Qoder CN, ByteDance DoubaoWork / Trae (CN variants), MiniMax, Kimi, Zhipu AutoClaw2, ZCode |
 | Sync model | One central repository `~/.agents/skills/` as the single source of truth; product directories hold junctions / symlinks to it — one copy on disk, edit once and every product sees it |
 | Live sync | `askill watch` idles on native OS file events and periodically reconciles, re-creating product-side links that went missing (v0.19.0) |
 | Network | Offline-first: install, sync and audit all run locally; only fetching a new skill from GitHub touches the network |
@@ -302,7 +303,7 @@ agent-skill-manager/
 │   └── product-matrix.md       # product capability matrix (v0.13.0 baseline)
 ├── src/                        # package root (mapped as agent_skill_manager)
 │   ├── __init__.py / __main__.py
-│   ├── config/products.py      # 13 product definitions (paths / sync method /
+│   ├── config/products.py      # 14 product definitions (paths / sync method /
 │   │                           # settings / shared dirs / frontmatter needs, declarative)
 │   ├── controllers/cli.py      # CLI commands (22 commands)
 │   ├── models/                 # TypedDict data shapes
