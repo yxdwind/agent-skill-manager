@@ -85,8 +85,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.10", "3.13"]
+    # macOS is tested in ci-macos.yml (same matrix, separate workflow).
+    # It is NOT part of this gating run: the macOS runner pool kept
+    # cancelling queued jobs without ever starting them (steps=0, ~15 min
+    # wait, no test ever ran) and the cancellations turned the run red,
+    # which blocked every release through release.py's wait_for_ci. The
+    # macOS workflow still runs on every push, so a kqueue regression is
+    # visible - it just cannot block a release.
     steps:
       - uses: actions/checkout@v7
 
