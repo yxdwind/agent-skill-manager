@@ -1,5 +1,10 @@
 # Product Skill Paths Reference
 
+> ⚠️ **历史快照（2026-10）**：本文按当时的 15 产品注册表逐产品取证。
+> 2026-12-02 起 TRAE SOLO CN 与 Qoder CN IDE 已移除、2026-12-03 新增 Qwen Code，
+> 现注册表 14 产品（详见 CHANGELOG）；权威口径以 `src/config/products.py` 与
+> `askill products --json --paths` 为准，本文保留作路径取证方法的参考。
+
 > **权威来源**：以下路径以 `src/config/products.py` 的 `PRODUCTS` 声明为准（复现：`askill products --json`）；
 > 本文为人工说明，可能落后于产品改版。发现分歧请提 issue 并附真机路径。
 >
