@@ -1,6 +1,6 @@
 """Native filesystem event watchers - stdlib only.
 
-"fsnotify-grade" backends for ``askill watch``: instead of blindly polling,
+"fsnotify-grade" backends for ``skillshuttle watch``: instead of blindly polling,
 the watch loop sleeps on real OS file events and rescans only when something
 actually happened.  Three native backends, all built on the Python standard
 library so the zero-dependency guarantee holds:
@@ -487,7 +487,7 @@ class _WinDirChangeWatcher:
             _k32.CloseHandle(self._os_event)
             raise OSError(err, "ReadDirectoryChangesW failed", str(self._root))
         self._thread = threading.Thread(
-            target=self._read_loop, name="askill-watch", daemon=True,
+            target=self._read_loop, name="skillshuttle-watch", daemon=True,
         )
         self._thread.start()
 

@@ -35,7 +35,7 @@ DSH_FIXTURE = """## 产品路径
 
 
 def load_script():
-    spec = importlib.util.spec_from_file_location("askill_upstream_check", SCRIPT)
+    spec = importlib.util.spec_from_file_location("skillshuttle_upstream_check", SCRIPT)
     assert spec is not None and spec.loader is not None
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)

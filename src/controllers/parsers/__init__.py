@@ -1,4 +1,4 @@
-"""argparse command tree for ``askill`` (split out of the CLI in P2-12).
+"""argparse command tree for ``skillshuttle`` (split out of the CLI in P2-12).
 
 Every subcommand lives in one of three command-family modules; this package
 assembles them **in the original registration order** so ``--help`` output and
@@ -17,7 +17,7 @@ __all__ = ["build_parser"]
 
 def build_parser(product_count: int) -> argparse.ArgumentParser:
     # v1.0.0 rebrand: the usage line follows the entry point that actually ran
-    # (``skillshuttle`` primary, ``askill`` alias); anything else - tests,
+    # (``skillshuttle`` primary, ``skillshuttle`` alias); anything else - tests,
     # ``python -m agent_skill_manager``, direct script runs - shows the
     # primary brand instead of an interpreter/module name.
     import os
@@ -34,18 +34,18 @@ def build_parser(product_count: int) -> argparse.ArgumentParser:
         exit_on_error=False,   # raise ArgumentError instead of sys.exit (Py3.9+)
     )
     # Global ``--version`` (v0.18.0): coexist with the ``version``
-    # subcommand so users get the version whether they type ``askill
-    # --version`` or ``askill version``. It uses a distinct dest
+    # subcommand so users get the version whether they type ``skillshuttle
+    # --version`` or ``skillshuttle version``. It uses a distinct dest
     # (``show_version``) so it never collides with ``new --version`` (the
     # frontmatter "version" field, which shares the ``--version`` flag name
     # on a different parser and a different dest).
     parser.add_argument(
         "--version", action="store_true", dest="show_version",
-        help="Show the askill version and exit",
+        help="Show the skillshuttle version and exit",
     )
     # ``-q/--quiet`` is universal; ``--json`` only exists on subcommands
     # that actually emit JSON (status/list/products/audit/search/verify/
-    # update). Attaching it everywhere made ``askill sync --json`` silently
+    # update). Attaching it everywhere made ``skillshuttle sync --json`` silently
     # return human-readable text - a lying contract for scripts. Commands
     # without JSON support now fail the parse (SystemExit 2) instead.
     quiet = argparse.ArgumentParser(add_help=False)

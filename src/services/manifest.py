@@ -1,9 +1,9 @@
 """Team manifest sync: export the central skill list, align another machine.
 
-``askill bundle`` writes ``askill-manifest.json``: every central-repo skill
+``skillshuttle bundle`` writes ``askill-manifest.json``: every central-repo skill
 with its name, an explicit ``origin`` (``git`` for tracked sources, ``local``
 for hand-authored skills) and - when available - the origin needed to
-reinstall. ``askill install --manifest PATH`` aligns the local central repo
+reinstall. ``skillshuttle install --manifest PATH`` aligns the local central repo
 to that list: missing skills are installed from their recorded origin, present
 ones are reported, local skills are listed for manual handling.
 
@@ -65,7 +65,7 @@ def bundle_manifest(
 
     manifest = {
         "version": MANIFEST_VERSION,
-        "generated_by": "askill",
+        "generated_by": "skillshuttle",
         "skills": skills,
     }
     out = Path(output) if output is not None else base.parent / MANIFEST_NAME

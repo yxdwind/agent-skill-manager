@@ -108,13 +108,13 @@ def _post_install_checks(skill_name: str, full_report: bool = False, verbose: bo
     for issue in product_issues:
         print(f"  [product] {issue}")
     if product_issues:
-        print("      (add the fields to SKILL.md frontmatter; 'askill verify' re-checks)")
+        print("      (add the fields to SKILL.md frontmatter; 'skillshuttle verify' re-checks)")
 
     if risky:
         print(f"  !! SECURITY WARNING: '{skill_name}' scored {score}/100 ({verdict})")
         for f in report.get("findings", [])[:3]:
             print(f"     - [{f.get('severity', '?')}] {f.get('message', '?')} ({f.get('file', '?')})")
-        print(f"     Review with: askill audit {skill_name}")
+        print(f"     Review with: skillshuttle audit {skill_name}")
 
     if full_report and verbose:
         print()
@@ -140,13 +140,13 @@ def _install_from_local(source: str, verbose: bool = True) -> tuple[str | None, 
     if dest.exists():
         if verbose:
             print(f"Skill already exists: {dest}")
-            print(f"Remove it first: askill remove {src.name}")
+            print(f"Remove it first: skillshuttle remove {src.name}")
         return None, False
 
     shutil.copytree(src, dest)
     if verbose:
         print(f"Installed to central repo: {dest}")
-        print("  Run 'askill sync' to distribute to all products.")
+        print("  Run 'skillshuttle sync' to distribute to all products.")
     return src.name, True
 
 def _install_from_archive(
@@ -222,13 +222,13 @@ def _install_from_archive(
         if dest.exists():
             if verbose:
                 print(f"Skill already exists: {dest}")
-                print(f"Remove it first: askill remove {name}")
+                print(f"Remove it first: skillshuttle remove {name}")
             return None, False
 
         shutil.copytree(skill_dir, dest)
         if verbose:
             print(f"Installed to central repo: {dest}")
-            print("  Run 'askill sync' to distribute to all products.")
+            print("  Run 'skillshuttle sync' to distribute to all products.")
         return name, True
 
 def _clone_failure_hint(stderr: str) -> list[str]:
@@ -246,7 +246,7 @@ def _clone_failure_hint(stderr: str) -> list[str]:
             "  - Is your proxy client (Clash / v2rayN / ...) running? Start it, or",
             "    remove the git proxy: git config --global --unset http.proxy",
             "  - One-off bypass without touching git config (PowerShell):",
-            '    $env:GIT_CONFIG_GLOBAL = "$env:TEMP\\empty.cfg"; askill install <source>',
+            '    $env:GIT_CONFIG_GLOBAL = "$env:TEMP\\empty.cfg"; skillshuttle install <source>',
         ]
     if "could not resolve host" in s:
         return ["DNS could not resolve the host - check your network or VPN."]
@@ -350,7 +350,7 @@ def _install_from_url(
     if dest.exists():
         if verbose:
             print(f"Skill already exists: {dest}")
-            print(f"Remove it first: askill remove {skill_name}")
+            print(f"Remove it first: skillshuttle remove {skill_name}")
         return None, False
 
     if verbose:
@@ -378,7 +378,7 @@ def _install_from_url(
                         )
                         print(
                             "Try the full path instead: "
-                            f"askill install {repo_url}/tree/main/<path>"
+                            f"skillshuttle install {repo_url}/tree/main/<path>"
                         )
                     return None, False
                 src = found
@@ -394,7 +394,7 @@ def _install_from_url(
             shutil.copytree(src, dest)
             if verbose:
                 print(f"Installed: {dest}")
-            # v0.8.0: record origin so 'askill update' can track upgrades
+            # v0.8.0: record origin so 'skillshuttle update' can track upgrades
             try:
                 from ..sources import record_source
                 record_source(skill_name, repo_url, sub_path, branch)

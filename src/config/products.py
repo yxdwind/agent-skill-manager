@@ -20,7 +20,7 @@ CENTRAL_DIR = HOME / ".agents" / "skills"
 
 # Linux support: only products that actually ship a Linux build (or a
 # platform-independent CLI convention) carry a ``linux_path``.  Desktop/IDE
-# apps without a Linux build use ``None`` so askill skips them cleanly
+# apps without a Linux build use ``None`` so skillshuttle skips them cleanly
 # instead of creating dead directories - add the path (with evidence) when
 # a build ships.
 

@@ -11,7 +11,7 @@ def test_welcome_prints_once(tmp_path, capsys):
     assert welcome.maybe_print_welcome(central=tmp_path) is True
     out = capsys.readouterr().out
     assert "skillshuttle" in out
-    assert "askill status" in out
+    assert "skillshuttle status" in out
     assert "github.com/yxdwind/skillshuttle" in out
 
     assert welcome.maybe_print_welcome(central=tmp_path) is False

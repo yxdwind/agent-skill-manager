@@ -33,7 +33,7 @@ def _dead_junction(dst: Path) -> bool:
     """
     if sys.platform == "win32":
         r = subprocess.run(
-            ["cmd", "/c", "mklink", "/J", str(dst), r"C:\__askill_missing__\nope"],
+            ["cmd", "/c", "mklink", "/J", str(dst), r"C:\__skillshuttle_missing__\nope"],
             capture_output=True, text=True,
         )
         return r.returncode == 0 and is_symlink_or_junction(dst)
@@ -124,4 +124,4 @@ def test_doctor_human_output_names_dead_links(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "dead-one" in out
     detail = next(c["detail"] for c in report["checks"] if c["id"] == "broken-links")
-    assert "sync --gc" in detail and "askill sync" in detail
+    assert "sync --gc" in detail and "skillshuttle sync" in detail

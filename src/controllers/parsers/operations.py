@@ -91,9 +91,9 @@ def add_update(sub, *, quiet, common) -> None:
 
 
 def add_upgrade(sub, *, quiet, common) -> None:
-    """Register ``upgrade`` (self-upgrade of the askill CLI, v0.29.0)."""
+    """Register ``upgrade`` (self-upgrade of the skillshuttle CLI, v0.29.0)."""
     p_upgrade = sub.add_parser(
-        "upgrade", help="Upgrade the askill CLI itself from PyPI",
+        "upgrade", help="Upgrade the skillshuttle CLI itself from PyPI",
         parents=[common],
     )
     p_upgrade.add_argument(

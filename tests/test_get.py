@@ -1,4 +1,4 @@
-"""Tests for the reference tier (askill get) and clone failure hints."""
+"""Tests for the reference tier (skillshuttle get) and clone failure hints."""
 
 from pathlib import Path
 from subprocess import CalledProcessError

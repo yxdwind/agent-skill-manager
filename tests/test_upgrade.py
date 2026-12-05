@@ -1,4 +1,4 @@
-"""Tests for ``skillshuttle upgrade`` (self-upgrade from PyPI; ``askill`` alias).
+"""Tests for ``skillshuttle upgrade`` (self-upgrade from PyPI; ``skillshuttle`` alias).
 
 Network is never touched: PyPI responses and the install-mode probe are
 stubbed; the pip command is built, not run.

@@ -23,7 +23,7 @@ def is_symlink_or_junction(path: Path) -> bool:
     reparse-point attribute is therefore read from ``os.lstat()``, which opens
     the path itself rather than its target.
 
-    This matters for cleanup: ``askill watch`` and ``askill remove`` detect a
+    This matters for cleanup: ``skillshuttle watch`` and ``skillshuttle remove`` detect a
     deleted skill and must still recognise (and drop) the junctions left in
     every product, otherwise each product keeps a dead junction that surfaces
     as a broken skill entry in the IDE.
@@ -82,7 +82,7 @@ def create_link(src: Path, dst: Path, force: bool = False) -> tuple:
                     False,
                     "conflict",
                     (f"Real directory differs from central repo: {dst} "
-                    "(use --force to overwrite, or 'askill adopt' to keep a copy)"),
+                    "(use --force to overwrite, or 'skillshuttle adopt' to keep a copy)"),
                 )
             shutil.rmtree(dst)
         else:

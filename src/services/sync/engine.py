@@ -48,9 +48,9 @@ def list_skills() -> list[Path]:
 def print_onboarding() -> None:
     """3-step first-run guidance shown whenever the central repo is empty."""
     print("No skills yet. Get started in 3 steps:")
-    print("  1. askill search <keyword>            find skills on skills.sh")
-    print("  2. askill install owner/repo@skill    install into the central repo")
-    print("  3. askill watch                       auto-sync on every change")
+    print("  1. skillshuttle search <keyword>            find skills on skills.sh")
+    print("  2. skillshuttle install owner/repo@skill    install into the central repo")
+    print("  3. skillshuttle watch                       auto-sync on every change")
     print()
 
 def get_status(skill_name: str | None = None) -> list[StatusEntryDetail]:
@@ -93,7 +93,7 @@ def get_status(skill_name: str | None = None) -> list[StatusEntryDetail]:
                 target = _pkg.get_product_path(p)
                 if target is None:
                     # A2 (health check 2026-10-31): carry the reason so
-                    # `askill status --json` consumers can tell "not
+                    # `skillshuttle status --json` consumers can tell "not
                     # applicable" apart from "unexplained".
                     entry["status"] = "n/a"
                     entry["reason"] = f"no {_platform_key()} build"
@@ -208,7 +208,7 @@ def sync_skill(
         if unknown:
             if verbose:
                 print(f"Unknown product short name(s): {', '.join(unknown)}")
-                print("Valid shorts (askill products): " + ", ".join(sorted(configured)))
+                print("Valid shorts (skillshuttle products): " + ", ".join(sorted(configured)))
             return {}
         products = [q for q in _pkg.PRODUCTS if q["short"] in set(only)]
         if not products:
@@ -283,7 +283,7 @@ def sync_skill(
             print("     多半是对应的 IDE 正在运行并锁定了 settings.json（WinError 5）：")
             for name, path in locked:
                 print(f"       • {name}  ({path})")
-            print("     处理：关闭/重启对应 IDE 后重跑 `askill sync`，或在产品设置里手动开启该 skill。")
+            print("     处理：关闭/重启对应 IDE 后重跑 `skillshuttle sync`，或在产品设置里手动开启该 skill。")
         if failed:
             print("     其他写入失败：")
             for name, path in failed:
@@ -297,7 +297,7 @@ def gc_dead_links(verbose: bool = True) -> dict[str, list[str]]:
     A dead link is a junction/symlink whose target no longer exists AND
     whose name is not a skill currently in central - those get relinked by
     a normal sync instead.  Real directories are never touched: they are
-    drift/adopt territory (``askill drift`` / ``askill adopt``).
+    drift/adopt territory (``skillshuttle drift`` / ``skillshuttle adopt``).
 
     Returns: product_short -> list of removed link names.
     """
@@ -357,7 +357,7 @@ def _sync_one_product(
     if p["sync_method"] == "pack":
         with state_lock:
             if verbose:
-                print(f"  {p['short']:>10}: skip (pack mode - run 'askill pack {skill_dir.name}')")
+                print(f"  {p['short']:>10}: skip (pack mode - run 'skillshuttle pack {skill_dir.name}')")
         return (p["short"], False, "pack")
 
     target = _pkg.get_product_path(p)

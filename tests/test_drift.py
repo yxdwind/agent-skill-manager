@@ -139,7 +139,7 @@ class TestDriftCli:
             cli.main(["drift", "prod"])
         out = capsys.readouterr().out
         assert "fresh-skill" in out and "edited-skill" in out
-        assert "askill adopt" in out
+        assert "skillshuttle adopt" in out
 
     def test_unknown_product_exits_1(self, capsys):
         from agent_skill_manager.controllers import cli

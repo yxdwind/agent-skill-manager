@@ -161,11 +161,11 @@ def render_agents_md(
         return f"`{value}`" if value else "—"
 
     lines = [
-        f"# askill product paths (exported {day})",
+        f"# skillshuttle product paths (exported {day})",
         "",
-        "> Source of truth: `src/config/products.py`, exported via `askill products --json --paths`.",
+        "> Source of truth: `src/config/products.py`, exported via `skillshuttle products --json --paths`.",
         f"> Intended for upstream contributions such as [npx skills agents.md]({UPSTREAM_AGENTS_MD_URL}).",
-        "> Project Path is `—`: askill manages user-level directories only; project-level paths must be confirmed by the upstream maintainer.",
+        "> Project Path is `—`: skillshuttle manages user-level directories only; project-level paths must be confirmed by the upstream maintainer.",
         "",
         "| Agent | `--agent` | Project Path | Global Path (macOS) | Global Path (Windows) | Linux | sync | shared_with | note |",
         "|---|---|---|---|---|---|---|---|---|",

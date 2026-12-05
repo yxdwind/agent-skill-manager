@@ -1,4 +1,4 @@
-"""Tests for askill doctor (environment & repository health diagnostics)."""
+"""Tests for skillshuttle doctor (environment & repository health diagnostics)."""
 
 import json
 from pathlib import Path

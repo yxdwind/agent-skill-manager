@@ -1,8 +1,8 @@
-"""Reference tier: read a skill without installing it (``askill get``, v0.22.0).
+"""Reference tier: read a skill without installing it (``skillshuttle get``, v0.22.0).
 
 Borrowed from asm's ``get`` / ``borrow`` flow: a skill's SKILL.md body is
 only useful while it is loaded, so trying a skill should not require
-installing it into the central repo.  ``askill get <source>`` prints the
+installing it into the central repo.  ``skillshuttle get <source>`` prints the
 SKILL.md to stdout; ``--dir`` copies the full skill folder (supporting
 files, scripts, references) to a temp path for the caller to inspect and
 clean up; ``--list`` shows what a repo offers.  Nothing is installed,
@@ -74,7 +74,7 @@ def _get_local(src: Path, *, to_dir: bool, list_only: bool) -> int:
         return 1
 
     if to_dir:
-        out = Path(tempfile.gettempdir()) / "askill-get" / skill_dir.name
+        out = Path(tempfile.gettempdir()) / "skillshuttle-get" / skill_dir.name
         if out.exists():
             shutil.rmtree(out)
         out.parent.mkdir(parents=True, exist_ok=True)
@@ -124,14 +124,14 @@ def get_skill(
             for d in dirs:
                 label = "(repo root)" if d == root else str(d.relative_to(root))
                 print(f"  {d.name}  {label}")
-            print("\nPreview one: askill get <repo>@<skill>")
+            print("\nPreview one: skillshuttle get <repo>@<skill>")
             return 0
 
         if hint:
             match = next((d for d in dirs if d.name == hint), None)
             if match is None:
                 print(f"Skill '{hint}' not found in {repo_url}.")
-                print("List what exists: askill get <repo> --list")
+                print("List what exists: skillshuttle get <repo> --list")
                 return 1
             skill_dir = match
         elif dirs and dirs[0] == root:
@@ -142,11 +142,11 @@ def get_skill(
             print("No SKILL.md at repo root and multiple skill folders found:")
             for d in dirs:
                 print(f"  {d.name}")
-            print("Pick one: askill get <repo>@<skill>")
+            print("Pick one: skillshuttle get <repo>@<skill>")
             return 1
 
         if to_dir:
-            out = Path(tempfile.gettempdir()) / "askill-get" / skill_dir.name
+            out = Path(tempfile.gettempdir()) / "skillshuttle-get" / skill_dir.name
             if out.exists():
                 shutil.rmtree(out)
             out.parent.mkdir(parents=True, exist_ok=True)

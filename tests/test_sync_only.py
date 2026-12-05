@@ -110,7 +110,7 @@ def test_update_snapshots_and_rollback_restores(tmp_path):
         assert ok is True
         # new version live, old version snapshotted outside central
         assert "new body" in (central / "s1" / "SKILL.md").read_text(encoding="utf-8")
-        assert (central.parent / ".askill-versions" / "s1" / "last" / "old-file.txt").exists()
+        assert (central.parent / ".skillshuttle-versions" / "s1" / "last" / "old-file.txt").exists()
 
         snap_list = sources_mod.list_rollbackable()
         assert [n for n, _ in snap_list] == ["s1"]
@@ -119,7 +119,7 @@ def test_update_snapshots_and_rollback_restores(tmp_path):
         assert rolled is True
         # old content restored, snapshot consumed
         assert "old" in (central / "s1" / "old-file.txt").read_text(encoding="utf-8")
-        assert not (central.parent / ".askill-versions" / "s1").exists()
+        assert not (central.parent / ".skillshuttle-versions" / "s1").exists()
 
 
 def test_rollback_without_snapshot_fails(tmp_path, capsys):

@@ -89,9 +89,9 @@ def test_list_empty_shows_onboarding(tmp_path, capsys):
         cli._print_list()
     out = capsys.readouterr().out
     assert "Get started in 3 steps" in out
-    assert "askill search" in out
-    assert "askill install" in out
-    assert "askill watch" in out
+    assert "skillshuttle search" in out
+    assert "skillshuttle install" in out
+    assert "skillshuttle watch" in out
 
 
 def test_status_empty_shows_onboarding(tmp_path, capsys):
@@ -267,10 +267,10 @@ class TestStatusTableLayout:
 
 
 def test_search_install_flag(tmp_path, capsys):
-    """`askill search q --install 1` installs the numbered result."""
+    """`skillshuttle search q --install 1` installs the numbered result."""
     from agent_skill_manager.controllers import cli
     fake = [{"source": "a/skills", "skill_id": "pdf", "name": "pdf", "installs": 5}]
-    with patch("sys.argv", ["askill", "search", "pdf", "--install", "1"]), \
+    with patch("sys.argv", ["skillshuttle", "search", "pdf", "--install", "1"]), \
          patch("agent_skill_manager.services.registry.search_skills", return_value=fake), \
          patch("agent_skill_manager.controllers.cli.install_skill") as mock_install:
         cli.main()
@@ -283,7 +283,7 @@ def test_search_install_flag(tmp_path, capsys):
 def test_search_install_out_of_range(tmp_path, capsys):
     from agent_skill_manager.controllers import cli
     fake = [{"source": "a/skills", "skill_id": "pdf", "name": "pdf", "installs": 5}]
-    with patch("sys.argv", ["askill", "search", "pdf", "--install", "9"]), \
+    with patch("sys.argv", ["skillshuttle", "search", "pdf", "--install", "9"]), \
          patch("agent_skill_manager.services.registry.search_skills", return_value=fake), \
          patch("agent_skill_manager.controllers.cli.install_skill") as mock_install:
         with pytest.raises(SystemExit) as ei:

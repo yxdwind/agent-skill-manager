@@ -53,7 +53,7 @@ class StatusEntry(TypedDict):
 class StatusEntryDetail(StatusEntry, total=False):
     """Optional per-row detail keys (health check 2026-10-31, A2).
 
-    ``reason`` explains a degraded ``status`` so ``askill status --json``
+    ``reason`` explains a degraded ``status`` so ``skillshuttle status --json``
     consumers can tell "not applicable" apart from "unexplained". Set
     today only on ``n/a`` rows (the product ships no build for the
     current platform, e.g. ``"no linux build"``).

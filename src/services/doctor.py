@@ -1,6 +1,6 @@
-"""Environment and repository health diagnostics (``askill doctor``, v0.23.0).
+"""Environment and repository health diagnostics (``skillshuttle doctor``, v0.23.0).
 
-One command that answers "why is askill misbehaving on this machine":
+One command that answers "why is skillshuttle misbehaving on this machine":
 git availability, configured proxies (git config + env) with a live TCP
 reachability probe - the unreachable-local-proxy failure mode behind most
 "install from GitHub failed" reports - central repository state (skills,
@@ -145,7 +145,7 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
     """Run all diagnostics and return the report (also printed when verbose).
 
     ``ok`` is False only when at least one check has severity ``fail``
-    (things that make askill itself unable to work).  Warnings are
+    (things that make skillshuttle itself unable to work).  Warnings are
     machine/product states the user can heal with documented commands.
     """
     base = Path(central) if central is not None else None
@@ -162,7 +162,7 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
     else:
         checks.append({
             "id": "git", "severity": "fail",
-            "detail": "git not found - 'askill install' from GitHub needs it",
+            "detail": "git not found - 'skillshuttle install' from GitHub needs it",
         })
 
     # 2. proxies (configured but unreachable = the top install-failure cause)
@@ -176,7 +176,7 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
                 "id": f"proxy:{px['source']}", "severity": "fail",
                 "detail": (
                     f"{px['source']} -> {px['url']} is not reachable; "
-                    "git clone (askill install / get / update) will fail. "
+                    "git clone (skillshuttle install / get / update) will fail. "
                     "Start your proxy client, or: "
                     "git config --global --unset http.proxy"
                 ),
@@ -246,8 +246,8 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
             "id": "broken-links", "severity": "warn",
             "detail": (
                 f"{broken_total} broken link(s) across products - relink "
-                "central skills with `askill sync`, remove stale ones with "
-                "`askill sync --gc`"
+                "central skills with `skillshuttle sync`, remove stale ones with "
+                "`skillshuttle sync --gc`"
             ),
         })
     if real_dir_products:
@@ -256,8 +256,8 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
             "detail": (
                 "product dirs contain real folders shadowing central skills: "
                 + ", ".join(real_dir_products)
-                + " - inspect with: askill drift"
-                + " (auto-adopted? use: askill adopt --undo <skill>)"
+                + " - inspect with: skillshuttle drift"
+                + " (auto-adopted? use: skillshuttle adopt --undo <skill>)"
             ),
         })
 
@@ -280,14 +280,14 @@ def doctor_report(central: Path | None = None, verbose: bool = True) -> dict:
 
 def _print_report(report: dict) -> None:
     """Human-readable rendering (the --json dump is the report dict itself)."""
-    print("askill doctor - environment & repository health\n")
+    print("skillshuttle doctor - environment & repository health\n")
     icon = {"ok": "[ok]  ", "warn": "[warn]", "fail": "[FAIL]"}
     for c in report["checks"]:
         print(f"  {icon.get(c['severity'], '[?]   ')} {c['id']}: {c['detail']}")
     print(f"\n  products ({len(report['products'])}):")
     for row in report["products"]:
         if not row["dir_exists"]:
-            print(f"    {row['name']:<28} dir missing (run askill sync to create)")
+            print(f"    {row['name']:<28} dir missing (run skillshuttle sync to create)")
             continue
         parts = [f"{row.get('links', '?')} link(s)"]
         if row.get("broken_links"):

@@ -1,6 +1,6 @@
 """Agent Skills specification (agentskills.io) compliance checks (v0.11.0).
 
-``askill verify [skill]`` validates skills in the central repository
+``skillshuttle verify [skill]`` validates skills in the central repository
 against the published Agent Skills specification so they can be indexed by
 skills.sh and read by every spec-compliant agent.
 
@@ -155,7 +155,7 @@ def product_frontmatter_issues(
     products the skill is actually meant for.  A skill published only to
     WorkBuddy should not be blocked by QwenWork's ``description_zh``
     requirement.  ``targets=None`` (default) checks every declaring product,
-    preserving the behaviour ``askill verify`` relies on.
+    preserving the behaviour ``skillshuttle verify`` relies on.
 
     Returns:
         List of human-readable issues, e.g.

@@ -1,7 +1,7 @@
 """Source tracking: record where each skill came from, check for updates.
 
-``askill install <github-url>`` writes an entry into
-``~/.agents/skills/.askill-sources.json``; ``askill update [skill]`` then
+``skillshuttle install <github-url>`` writes an entry into
+``~/.agents/skills/.askill-sources.json``; ``skillshuttle update [skill]`` then
 compares the recorded repo's latest commit against the recorded one and
 reports / applies upgrades.
 """
@@ -141,7 +141,7 @@ def check_all_updates() -> list[dict]:
 
 def _versions_root() -> Path:
     """Snapshot root OUTSIDE the central repo (inventory/status never see it)."""
-    return CENTRAL_DIR.parent / ".askill-versions"
+    return CENTRAL_DIR.parent / ".skillshuttle-versions"
 
 
 def snapshot_skill(skill_name: str) -> Path | None:
@@ -192,7 +192,7 @@ def rollback_skill(skill_name: str, verbose: bool = True) -> bool:
     if not snap.exists():
         if verbose:
             print(f"No rollback snapshot for '{skill_name}'.")
-            print("Snapshots are taken automatically each time 'askill update' replaces a skill.")
+            print("Snapshots are taken automatically each time 'skillshuttle update' replaces a skill.")
         return False
 
     skill_dir = CENTRAL_DIR / skill_name

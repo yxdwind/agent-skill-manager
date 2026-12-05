@@ -1,14 +1,14 @@
 """skills.sh ecosystem integration (v0.11.0).
 
 skills.sh (by Vercel Labs) is the de-facto registry of the open Agent
-Skills ecosystem (agentskills.io).  This module gives askill first-class,
+Skills ecosystem (agentskills.io).  This module gives skillshuttle first-class,
 stdlib-only access to it:
 
 - :func:`search_skills` - query the public skills.sh search API
 - :func:`resolve_source` - normalize ecosystem shorthand sources to GitHub
 - :func:`find_skill_dir` - locate one skill's directory inside a cloned repo
 
-Shorthand source formats accepted by ``askill install`` (mirroring the
+Shorthand source formats accepted by ``skillshuttle install`` (mirroring the
 ``npx skills`` CLI so every command documented on skills.sh works verbatim):
 
     owner/repo                          -> https://github.com/owner/repo
@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 SKILLS_SH_API = "https://skills.sh/api/search"
-USER_AGENT = "askill (+https://github.com/yxdwind/skillshuttle)"
+USER_AGENT = "skillshuttle (+https://github.com/yxdwind/skillshuttle)"
 REQUEST_TIMEOUT_S = 15
 
 # owner/repo or owner/repo@skill - the drive-letter colon of Windows paths

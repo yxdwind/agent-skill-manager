@@ -1,4 +1,4 @@
-"""Tests for ``askill publish`` (v0.15.0, docs/v0.15.0-plan.md R2).
+"""Tests for ``skillshuttle publish`` (v0.15.0, docs/v0.15.0-plan.md R2).
 
 The whole flow runs against local bare repositories used as git remotes -
 no network, no credentials, real git. Skills are scaffolded via
@@ -55,7 +55,7 @@ class TestDryRun:
         assert r["published"] is None
         # no refs appeared on the remote, no bookkeeping written
         assert not (remote / "refs" / "heads" / "main").exists()
-        assert not (central / ".askill-published.json").exists()
+        assert not (central / ".skillshuttle-published.json").exists()
 
     def test_gates_run_in_dry_run(self, tmp_path):
         central = tmp_path / "central"; central.mkdir()

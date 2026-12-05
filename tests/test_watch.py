@@ -62,7 +62,7 @@ class TestSnapshot:
     def test_ignores_bookkeeping(self, fake_central):
         (fake_central / ".askill-sources.json").write_text("{}", encoding="utf-8")
         snap = watch_mod.snapshot_central()
-        assert all(not k.startswith(".askill") for k in snap)
+        assert all(not k.startswith(".skillshuttle") for k in snap)
 
 
 class TestDiff:
@@ -125,7 +125,7 @@ class TestClean:
     def test_clean_removes_dead_junction(self, fake_central, tmp_path, monkeypatch):
         """Deleting a skill must drop its links, not leave dead junctions.
 
-        Regression found by running ``askill watch`` on a real Windows box:
+        Regression found by running ``skillshuttle watch`` on a real Windows box:
         the skill was detected as deleted, but every product kept a junction
         pointing at a target that no longer existed, because
         ``is_symlink_or_junction()`` bailed out on ``path.exists()`` (which
@@ -143,7 +143,7 @@ class TestClean:
         }]
         monkeypatch.setattr(watch_mod, "PRODUCTS", fake_products)
 
-        # a real link into the central repo, as `askill sync` would leave it
+        # a real link into the central repo, as `skillshuttle sync` would leave it
         central_skill = _mk_skill(fake_central, "gone-skill")
         link = prod_dir / "gone-skill"
         ok, method, _ = create_link(central_skill, link)
@@ -240,7 +240,7 @@ class TestReconcileMissing:
         assert (prod / "s1" / "SKILL.md").exists()
 
     def test_relinks_skill_that_predates_the_watch_run(self, fake_central, tmp_path, monkeypatch):
-        """First run of `askill watch` must not strand pre-existing skills."""
+        """First run of `skillshuttle watch` must not strand pre-existing skills."""
         prod = tmp_path / "prod"
         prod.mkdir()
         self._patch(monkeypatch, self._products((prod, "fake")))
@@ -491,7 +491,7 @@ class TestSources:
 # ---------------------------------------------------------------- json events
 
 class TestJsonEvents:
-    """v0.15.0: ``askill watch --json`` emits one JSON object per line."""
+    """v0.15.0: ``skillshuttle watch --json`` emits one JSON object per line."""
 
     def test_change_cycle_emits_parseable_lines(self, fake_central, monkeypatch, capsys):
         import json as _json

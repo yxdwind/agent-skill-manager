@@ -481,7 +481,7 @@ class TestInstallChecks:
         out = capsys.readouterr().out
         assert "SECURITY WARNING" in out
         assert "dangerous" in out or "risky" in out
-        assert "askill audit" in out
+        assert "skillshuttle audit" in out
 
     def test_no_audit_skips_checks(self, tmp_path, capsys):
         """--no-audit skips checks entirely, even for dangerous content."""

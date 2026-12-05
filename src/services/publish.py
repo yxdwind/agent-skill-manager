@@ -1,7 +1,7 @@
-"""Skill publishing for ``askill publish`` (v0.15.0, docs/v0.15.0-plan.md R2).
+"""Skill publishing for ``skillshuttle publish`` (v0.15.0, docs/v0.15.0-plan.md R2).
 
 Takes one skill from the central repository to a GitHub repository so
-others can ``askill install owner/repo@skill`` (or ``npx skills add``).
+others can ``skillshuttle install owner/repo@skill`` (or ``npx skills add``).
 
 Design notes:
 
@@ -33,7 +33,7 @@ from ..config.products import CENTRAL_DIR
 from .audit import analyze_skill_dir
 from .spec import check_spec, product_frontmatter_issues
 
-PUBLISHED_FILE = ".askill-published.json"
+PUBLISHED_FILE = ".skillshuttle-published.json"
 
 _GIT_TIMEOUT_S = 120
 
@@ -190,7 +190,7 @@ def publish_skill(
     report["url"] = url
 
     # ------------------------------------------------------------ remote
-    workdir = Path(tempfile.mkdtemp(prefix="askill-publish-"))
+    workdir = Path(tempfile.mkdtemp(prefix="skillshuttle-publish-"))
     try:
         if _remote_exists(url):
             _git("clone", "--depth", "1", url, str(workdir))
@@ -251,7 +251,7 @@ def publish_skill(
         if not _git("status", "--porcelain", cwd=workdir).stdout.strip():
             report["error"] = "nothing to publish - remote already matches the skill"
             return report
-        commit_msg = f"publish {name} from askill"
+        commit_msg = f"publish {name} from skillshuttle"
         plan = [
             f"git add -A  ({'repo root' if root else name + '/'} layout)",
             f'git commit -m "{commit_msg}"',
@@ -267,8 +267,8 @@ def publish_skill(
             return report
 
         _git("add", "-A", cwd=workdir)
-        _git("-c", "user.name=askill-publish", "-c",
-             "user.email=askill@local", "commit", "-m", commit_msg, cwd=workdir)
+        _git("-c", "user.name=skillshuttle-publish", "-c",
+             "user.email=skillshuttle@local", "commit", "-m", commit_msg, cwd=workdir)
         _git("push", "origin", "HEAD", cwd=workdir)
         commit = _git("rev-parse", "--short", "HEAD", cwd=workdir).stdout.strip()
 
@@ -293,6 +293,6 @@ def publish_skill(
 
 
 def published_skills(central_dir: Path | None = None) -> dict:
-    """Load the publish bookkeeping (``.askill-published.json``)."""
+    """Load the publish bookkeeping (``.skillshuttle-published.json``)."""
     central = Path(central_dir) if central_dir is not None else CENTRAL_DIR
     return _load_published(central)

@@ -8,8 +8,8 @@ human. Execution lives in the CLI so the read-only guarantee of
 
 Classification of a dead link is the same rule ``gc_dead_links`` uses:
 a dead link whose name still exists in the central repo is re-linkable by a
-normal ``askill sync``; one whose name is gone is stale and belongs to
-``askill sync --gc``. Real directories are never repairable automatically -
+normal ``skillshuttle sync``; one whose name is gone is stale and belongs to
+``skillshuttle sync --gc``. Real directories are never repairable automatically -
 they are drift/adopt territory.
 """
 
@@ -40,7 +40,7 @@ def build_fix_plan(
     if relink:
         actions.append({
             "id": "relink",
-            "command": "askill sync",
+            "command": "skillshuttle sync",
             "auto": True,
             "reason": "dead link(s) still named after a central skill - a normal sync reconnects them",
             "items": sorted(relink),
@@ -48,7 +48,7 @@ def build_fix_plan(
     if stale:
         actions.append({
             "id": "gc",
-            "command": "askill sync --gc",
+            "command": "skillshuttle sync --gc",
             "auto": True,
             "reason": "dead link(s) with no matching central skill - safe to remove",
             "items": sorted(stale),
@@ -61,7 +61,7 @@ def build_fix_plan(
     if locked:
         manual.append({
             "id": "settings-locked",
-            "command": "close the running IDE, then re-run: askill sync",
+            "command": "close the running IDE, then re-run: skillshuttle sync",
             "reason": "settings.json is locked; sync can create links but cannot enable the skill",
             "items": ", ".join(sorted(locked)),
         })
@@ -82,7 +82,7 @@ def build_fix_plan(
     if drift:
         manual.append({
             "id": "drift-candidates",
-            "command": "askill drift (then askill adopt or askill sync --force)",
+            "command": "skillshuttle drift (then skillshuttle adopt or skillshuttle sync --force)",
             "reason": "real directories shadow central skills - never overwritten automatically",
             "items": ", ".join(sorted(drift)),
         })
@@ -90,7 +90,7 @@ def build_fix_plan(
     if not report.get("central", {}).get("exists", True):
         manual.append({
             "id": "missing-central",
-            "command": "askill install <source>",
+            "command": "skillshuttle install <source>",
             "reason": "central repository does not exist yet",
             "items": "",
         })
@@ -99,14 +99,14 @@ def build_fix_plan(
         if check.get("severity") == "fail":
             manual.append({
                 "id": f"env:{check.get('id', '?')}",
-                "command": "fix the environment, then re-run: askill doctor",
+                "command": "fix the environment, then re-run: skillshuttle doctor",
                 "reason": check.get("detail", ""),
                 "items": "",
             })
 
     manual.append({
         "id": "rollbacks",
-        "command": "askill rollback --list",
+        "command": "skillshuttle rollback --list",
         "reason": "snapshots taken before each update are available if a new version misbehaves",
         "items": "",
     })
@@ -123,7 +123,7 @@ def build_fix_plan(
 def render_plan(plan: dict[str, Any], *, applying: bool = False) -> str:
     """Human-readable plan. ``applying`` only changes the header wording."""
     mode = "applying repair plan" if applying else "repair plan (dry-run, no changes made)"
-    lines = [f"askill doctor --fix - {mode}", ""]
+    lines = [f"skillshuttle doctor --fix - {mode}", ""]
     if plan["noop"]:
         lines.append("  No automatic repairs needed: no stale or re-linkable dead links found.")
     for action in plan["actions"]:

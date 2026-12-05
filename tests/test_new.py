@@ -1,4 +1,4 @@
-"""Tests for ``askill new`` scaffolding (v0.15.0, docs/v0.15.0-plan.md R1)."""
+"""Tests for ``skillshuttle new`` scaffolding (v0.15.0, docs/v0.15.0-plan.md R1)."""
 from __future__ import annotations
 
 import json

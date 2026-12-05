@@ -415,7 +415,7 @@ def _print_adopt(
         return 0
     from ..config.products import get_product_by_short
     if platform_short is None:
-        print("Usage: askill adopt <platform|all> [skill] | askill adopt --undo <skill>")
+        print("Usage: skillshuttle adopt <platform|all> [skill] | skillshuttle adopt --undo <skill>")
         return 2
     if platform_short != "all" and get_product_by_short(platform_short) is None:
         print(f"Unknown platform: {platform_short}")
@@ -452,7 +452,7 @@ def _print_audit(
                 print(line)
         elif not quiet:
             summary = ", ".join(f"{r['skill']}={r['grade']}" for r in reports) or "(none)"
-            print(f"askill audit - {len(reports)} skill(s): {summary}")
+            print(f"skillshuttle audit - {len(reports)} skill(s): {summary}")
         if failed and not quiet:
             print("  gate failed for: " + ", ".join(failed))
         return 1 if failed else 0
@@ -482,36 +482,36 @@ Skillshuttle - Cross-platform skill management for domestic AI agent products.
 Supports {len(PRODUCTS)} products: {_SUPPORTED_NAMES}
 
 Usage:
-    askill status [skill-name]       Show installation status across products
-    askill sync [skill-name]         Sync skill(s) to all products
+    skillshuttle status [skill-name]       Show installation status across products
+    skillshuttle sync [skill-name]         Sync skill(s) to all products
         [--force]                    Overwrite differing real dirs (conflicts)
-    askill list                      List skills in central repository
-    askill install [--sync] <source> Install a skill, optionally sync to all
+    skillshuttle list                      List skills in central repository
+    skillshuttle install [--sync] <source> Install a skill, optionally sync to all
         [--audit] [--no-audit]       Sources: local path, GitHub URL, or
                                      skills.sh shorthand (owner/repo,
                                      owner/repo@skill, skills.sh URL).
                                      Spec + security checks run by default
-    askill search <query> [--install N]  Search skills.sh; N installs that result
-    askill new <name>                Scaffold a new skill (frontmatter
+    skillshuttle search <query> [--install N]  Search skills.sh; N installs that result
+    skillshuttle new <name>                Scaffold a new skill (frontmatter
         [--target short] [--minimal] prefilled from product requirements)
-    askill publish <skill> --repo owner/name   Publish to a git repo
+    skillshuttle publish <skill> --repo owner/name   Publish to a git repo
         [--push] [--root] [--create] (default: dry run, additive subdir)
-    askill verify [skill-name]       Check skills against the agentskills.io spec
+    skillshuttle verify [skill-name]       Check skills against the agentskills.io spec
                                      plus per-product frontmatter requirements
-    askill remove <skill-name>       Remove a skill from all products
-    askill pack <skill-name>         Package a skill as .zip for DuMate
-    askill adopt <platform|all> [skill]  Adopt skills from one platform (or
+    skillshuttle remove <skill-name>       Remove a skill from all products
+    skillshuttle pack <skill-name>         Package a skill as .zip for DuMate
+    skillshuttle adopt <platform|all> [skill]  Adopt skills from one platform (or
                                      every product) into the central repo
-    askill audit [skill-name]        Security audit of skill(s) in central repo
-    askill watch                     Watch central repo; auto-sync changes
+    skillshuttle audit [skill-name]        Security audit of skill(s) in central repo
+    skillshuttle watch                     Watch central repo; auto-sync changes
         [--interval N]               Poll/fallback seconds (native inotify /
                                      kqueue / ReadDirectoryChangesW events
                                      wake syncs instantly when available)
-    askill update [skill-name]       Check/apply updates for tracked skills
-    askill drift [product]           Report product-dir skills diverging
+    skillshuttle update [skill-name]       Check/apply updates for tracked skills
+    skillshuttle drift [product]           Report product-dir skills diverging
                                      from the central repo (new / differs)
-    askill products [--paths]        List products / export portable paths as JSON
-    askill version                   Show version
+    skillshuttle products [--paths]        List products / export portable paths as JSON
+    skillshuttle version                   Show version
 
 Exit codes: 0 success (incl. dry runs / empty results) · 1 operational
 failure (install/verify/publish/... could not do its job) · 2 usage error.
@@ -546,7 +546,7 @@ def main(argv=None):
         # For ``install`` we keep the project's usage block instead of
         # argparse's default error so users get the skills.sh shorthand
         # examples they expect. Usage errors must not exit 0 - scripts
-        # pipe askill output and rely on exit codes to detect failure.
+        # pipe skillshuttle output and rely on exit codes to detect failure.
         if argv and argv[0] == "install":
             print(_INSTALL_HELP)
         else:
@@ -608,7 +608,7 @@ def _build_parser() -> argparse.ArgumentParser:
 
 
 _INSTALL_HELP = """\
-Usage: askill install [--sync] [--audit] [--no-audit] <source>
+Usage: skillshuttle install [--sync] [--audit] [--no-audit] <source>
   Sources: local path, GitHub URL, or skills.sh shorthand:
     owner/repo                     e.g. anthropics/skills
     owner/repo@skill               e.g. anthropics/skills@pdf
@@ -620,7 +620,7 @@ Usage: askill install [--sync] [--audit] [--no-audit] <source>
 
 
 def _cmd_drift(product_short, *, quiet=False, json_mode=False):
-    """``askill drift [product]`` body (v0.16.0)."""
+    """``skillshuttle drift [product]`` body (v0.16.0)."""
     from ..services.drift import find_drift
     report = find_drift(product_short)
     if report["error"]:
@@ -643,11 +643,11 @@ def _cmd_drift(product_short, *, quiet=False, json_mode=False):
         if entry["differs"]:
             print(f"    differs: {', '.join(entry['differs'])}")
     print()
-    print("  new     -> askill adopt <product> [skill]   pull into central")
+    print("  new     -> skillshuttle adopt <product> [skill]   pull into central")
     print("  differs -> decide which side wins:")
-    print("            askill sync <skill> --force        keep central, overwrite product")
+    print("            skillshuttle sync <skill> --force        keep central, overwrite product")
     print("            (or copy the product version back into the central repo by hand)")
-    print("  auto    -> askill adopt --undo <skill>   revert an auto-adopted skill")
+    print("  auto    -> skillshuttle adopt --undo <skill>   revert an auto-adopted skill")
     print()
     return 0
 
@@ -658,7 +658,7 @@ def _platform_label() -> str:
 
 def _cmd_new(name, targets, description, description_zh, version, minimal,
              *, quiet=False, json_mode=False):
-    """``askill new <name>`` body (v0.15.0, docs/v0.15.0-plan.md R1)."""
+    """``skillshuttle new <name>`` body (v0.15.0, docs/v0.15.0-plan.md R1)."""
     report = create_skill(
         name,
         targets=targets,
@@ -685,13 +685,13 @@ def _cmd_new(name, targets, description, description_zh, version, minimal,
         print(f"  verify: {spec_part} (scaffold is compliant as generated)")
         print("Next steps:")
         print(f"  1. Edit SKILL.md in {path} - replace the TODO placeholders")
-        print("  2. askill sync            distribute to all products")
-        print(f"  3. askill verify {name}   re-check after your edits")
+        print("  2. skillshuttle sync            distribute to all products")
+        print(f"  3. skillshuttle verify {name}   re-check after your edits")
 
 
 def _cmd_publish(name, repo, *, root=False, force=False, https=False,
                  create=False, push=False, targets=None, quiet=False):
-    """``askill publish <skill> --repo owner/name`` body (v0.15.0 R2)."""
+    """``skillshuttle publish <skill> --repo owner/name`` body (v0.15.0 R2)."""
     report = publish_skill(
         name, repo,
         root=root, force=force, https=https, create=create, push=push,
@@ -714,23 +714,23 @@ def _cmd_publish(name, repo, *, root=False, force=False, https=False,
     skill, repo_name = entry["skill"], entry["repo"]
     print(f"Published: {skill} -> {entry['url']} ({entry['layout']} layout, {entry['commit']})")
     if entry["layout"] == "root":
-        print(f"Install with:   askill install {repo_name}")
+        print(f"Install with:   skillshuttle install {repo_name}")
         print(f"          or:   npx skills add {repo_name}")
     else:
-        print(f"Install with:   askill install {repo_name}@{skill}")
+        print(f"Install with:   skillshuttle install {repo_name}@{skill}")
         print(f"          or:   npx skills add {repo_name} --skill {skill}")
     print("skills.sh lists repos automatically once installs happen (no publish API).")
 
 
 def _cmd_search(query_parts, install_idx, *, quiet=False, json_mode=False):
-    """``askill search`` body; extracted from main() so it stays readable."""
+    """``skillshuttle search`` body; extracted from main() so it stays readable."""
     from ..services.registry import RegistryError, search_skills
     if not query_parts:
         if json_mode:
             print(json.dumps({"error": "missing query"}))
         elif not quiet:
-            print("Usage: askill search <query> [--install N]")
-            print("  e.g. askill search pdf --install 1")
+            print("Usage: skillshuttle search <query> [--install N]")
+            print("  e.g. skillshuttle search pdf --install 1")
         return
     query = " ".join(query_parts)
     try:
@@ -777,8 +777,8 @@ def _cmd_search(query_parts, install_idx, *, quiet=False, json_mode=False):
             print(f"     {r['name'][:70]}")
     print()
     top = results[0]
-    print(f"Install one:  askill install {top['source']}@{top['skill_id']}")
-    print(f"         or:  askill search {query} --install 1")
+    print(f"Install one:  skillshuttle install {top['source']}@{top['skill_id']}")
+    print(f"         or:  skillshuttle search {query} --install 1")
     print()
     if install_idx is None:
         return 0
@@ -788,11 +788,11 @@ def _cmd_search(query_parts, install_idx, *, quiet=False, json_mode=False):
     pick = results[install_idx - 1]
     print(f"Installing result #{install_idx}: {pick['source']}@{pick['skill_id']}")
     install_skill(f"{pick['source']}@{pick['skill_id']}", verbose=not quiet)
-    print("\nRun 'askill sync' to distribute, or 'askill watch' to auto-sync.")
+    print("\nRun 'skillshuttle sync' to distribute, or 'skillshuttle watch' to auto-sync.")
 
 
 def _cmd_verify(skill_name, *, quiet=False, json_mode=False, fmt="table"):
-    """``askill verify [skill-name]`` body."""
+    """``skillshuttle verify [skill-name]`` body."""
     from ..services.spec import (
         check_all_specs,
         check_spec,
@@ -870,7 +870,7 @@ def _cmd_verify(skill_name, *, quiet=False, json_mode=False, fmt="table"):
 
 
 def _cmd_update(skill_name, check_only, *, quiet=False, json_mode=False):
-    """``askill update [skill-name] [--check]`` body."""
+    """``skillshuttle update [skill-name] [--check]`` body."""
     from ..services.sources import (
         check_all_updates,
         check_update,
@@ -905,7 +905,7 @@ def _cmd_update(skill_name, check_only, *, quiet=False, json_mode=False):
             print(json.dumps(results, ensure_ascii=False, indent=2))
             return
         if not quiet:
-            print("Update check (askill update --check)\n")
+            print("Update check (skillshuttle update --check)\n")
             print("  status legend:")
             print("    up-to-date       local matches the tracked remote")
             print("    update-available newer commit available on the remote")
@@ -1052,7 +1052,7 @@ def _cmd_doctor_fix(args: argparse.Namespace, apply_repairs: bool) -> int:
     print(render_plan(plan, applying=apply_repairs))
     if not apply_repairs:
         if not plan["noop"]:
-            print("\n  dry-run only - re-run with `askill doctor --fix --apply` to execute.")
+            print("\n  dry-run only - re-run with `skillshuttle doctor --fix --apply` to execute.")
         return 0
 
     try:
@@ -1070,10 +1070,10 @@ def _apply_fix_plan(plan: dict, *, quiet: bool) -> list[str]:
     executed: list[str] = []
     if "relink" in ids:
         sync_skill(verbose=not quiet)
-        executed.append("askill sync")
+        executed.append("skillshuttle sync")
     if "gc" in ids:
         gc_dead_links(verbose=not quiet)
-        executed.append("askill sync --gc")
+        executed.append("skillshuttle sync --gc")
     return executed
 
 
@@ -1083,14 +1083,14 @@ def _cmd_rollback(args: argparse.Namespace) -> int:
     if args.list:
         items = list_rollbackable()
         if not items:
-            print("No rollback snapshots (taken automatically before each 'askill update').")
+            print("No rollback snapshots (taken automatically before each 'skillshuttle update').")
             return 0
         print("Rollback snapshot(s) - one per skill, from its last update:")
         for n, when in items:
             print(f"  {n}  (snapshot taken {when})")
         return 0
     if not args.skill_name:
-        print("Usage: askill rollback <skill> | askill rollback --list")
+        print("Usage: skillshuttle rollback <skill> | skillshuttle rollback --list")
         return 2
     return 0 if rollback_skill(args.skill_name, verbose=not args.quiet) else 1
 
@@ -1173,7 +1173,7 @@ def _dispatch_watch(args: argparse.Namespace) -> None:
 
 
 def _cmd_upgrade(args: argparse.Namespace) -> int:
-    """``skillshuttle upgrade`` body (v0.29.0; ``askill`` alias): self-upgrade from PyPI."""
+    """``skillshuttle upgrade`` body (v0.29.0; ``skillshuttle`` alias): self-upgrade from PyPI."""
     from ..services import upgrade as up
 
     quiet = bool(getattr(args, "quiet", False))

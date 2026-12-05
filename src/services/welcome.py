@@ -1,11 +1,11 @@
 """First-run welcome banner (P3 growth loop).
 
 Printed once per machine, on the first successful non-quiet/non-json
-invocation of any askill command. One line, no nagging: version, the
+invocation of any skillshuttle command. One line, no nagging: version, the
 project URL, and the single most useful next command.
 
 The marker lives in the central repo dir (``~/.agents/skills/``) next to
-the other askill bookkeeping files, so removing the central repo resets
+the other skillshuttle bookkeeping files, so removing the central repo resets
 the welcome naturally.
 """
 from __future__ import annotations
@@ -14,7 +14,7 @@ from pathlib import Path
 
 from ..config.products import CENTRAL_DIR
 
-WELCOME_FILE = ".askill-welcome"
+WELCOME_FILE = ".skillshuttle-welcome"
 
 
 def maybe_print_welcome(quiet: bool = False, json_mode: bool = False,
@@ -40,7 +40,7 @@ def maybe_print_welcome(quiet: bool = False, json_mode: bool = False,
         print(
             f"skillshuttle v{__version__} - one repo, synced to "
             "14 domestic AI agent products. "
-            "Start with: askill status   (github.com/yxdwind/skillshuttle)"
+            "Start with: skillshuttle status   (github.com/yxdwind/skillshuttle)"
         )
         base.mkdir(parents=True, exist_ok=True)
         marker.write_text("", encoding="utf-8")

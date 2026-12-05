@@ -190,7 +190,7 @@ def _fake_repo(tmp_path, monkeypatch):
     (tmp_path / "README.md").write_text(
         "![Tests](https://img.shields.io/badge/Tests-362%20passed)](tests/)\n"
         "## 支持的产品（15 个）\n"
-        "| 产品覆盖 | 15 个国产 agent（口径：`askill products`） |\n"
+        "| 产品覆盖 | 15 个国产 agent（口径：`skillshuttle products`） |\n"
         "│   ├── controllers/cli.py      # CLI 命令（22 commands）\n"
         "│   ├── config/products.py      # 15 个产品定义\n"
         "└── tests/                      # 362 个测试（25 个文件，下方为节选）\n",
@@ -198,7 +198,7 @@ def _fake_repo(tmp_path, monkeypatch):
     (tmp_path / "README.en.md").write_text(
         "![Tests](https://img.shields.io/badge/Tests-362%20passed)](tests/)\n"
         "## Supported Products (15)\n"
-        "| Product coverage | 15 domestic Chinese agents (cohort: `askill products`) |\n"
+        "| Product coverage | 15 domestic Chinese agents (cohort: `skillshuttle products`) |\n"
         "│   ├── controllers/cli.py      # CLI commands (22 commands)\n"
         "│   ├── config/products.py      # 15 product definitions\n"
         "└── tests/                      # 362 tests (25 files, excerpt below)\n",

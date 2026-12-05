@@ -5,16 +5,16 @@ v0.16.0, first slice of the bidirectional-sync direction
 read-only foundation for it).
 
 What counts as drift - a skill directory inside a product's skills dir
-that is a **real directory** (not a junction/symlink askill created):
+that is a **real directory** (not a junction/symlink skillshuttle created):
 
-- ``new``      no same-named skill in the central repo -> ``askill adopt``
+- ``new``      no same-named skill in the central repo -> ``skillshuttle adopt``
                can pull it in
 - ``differs``  same-named skill exists in central but the product's real
                copy has different content -> a decision is needed:
-               ``askill sync <skill> --force`` overwrites the product copy
+               ``skillshuttle sync <skill> --force`` overwrites the product copy
                with central, or the product version should be pulled in
 
-Linked/copied-by-askill directories are never drift: junctions and
+Linked/copied-by-skillshuttle directories are never drift: junctions and
 symlinks ARE the central repo by construction, and copy-mode results are
 kept in sync by every sync/watch run.
 """

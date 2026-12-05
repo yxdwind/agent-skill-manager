@@ -25,7 +25,7 @@ def add_sync(sub, *, quiet, common) -> None:
     )
     p_sync.add_argument(
         "--only", nargs="+", default=None, metavar="SHORT",
-        help="Sync only these products (short names from `askill products`, e.g. autoclaw2 kimi)",
+        help="Sync only these products (short names from `skillshuttle products`, e.g. autoclaw2 kimi)",
     )
     p_sync.add_argument(
         "--gc", action="store_true",

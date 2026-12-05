@@ -1,4 +1,4 @@
-"""Skill scaffolding for ``askill new`` (v0.15.0, docs/v0.15.0-plan.md R1).
+"""Skill scaffolding for ``skillshuttle new`` (v0.15.0, docs/v0.15.0-plan.md R1).
 
 Creates a spec-compliant skill skeleton in the central repository.  The
 SKILL.md frontmatter is generated from the declarative product registry
@@ -51,7 +51,7 @@ disclosure recommendation of the Agent Skills spec.
 def validate_skill_name(name: str) -> str | None:
     """Return an error message for an invalid skill name, else None.
 
-    Mirrors the agentskills.io rules that ``askill verify`` enforces, so a
+    Mirrors the agentskills.io rules that ``skillshuttle verify`` enforces, so a
     name accepted here is never rejected there.
     """
     if not name:
@@ -148,7 +148,7 @@ def create_skill(
     if skill_dir.exists():
         report["error"] = (
             f"Skill already exists: {skill_dir} "
-            f"(remove first with 'askill remove {name}', or pick another name)"
+            f"(remove first with 'skillshuttle remove {name}', or pick another name)"
         )
         return report
 

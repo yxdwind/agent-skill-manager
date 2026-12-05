@@ -1,7 +1,7 @@
 """Automatic adoption of product-side skills into the central repo (v0.27).
 
 See ``docs/auto-adopt-design.md`` for the fifteen settled design decisions.
-This module is only called from ``askill watch --auto-adopt``; without the flag
+This module is only called from ``skillshuttle watch --auto-adopt``; without the flag
 there is no behavioural change at all.
 
 Hard rules encoded here:

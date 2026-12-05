@@ -1,4 +1,4 @@
-"""Deterministic description-overlap audit (``askill audit --overlap``, P1-9).
+"""Deterministic description-overlap audit (``skillshuttle audit --overlap``, P1-9).
 
 Every installed skill's ``description`` sits in the agent's context whether
 or not the skill is used. Two skills with near-identical descriptions both
@@ -88,7 +88,7 @@ def overlap_rows(central: Path, threshold: float = 0.6) -> list[dict]:
 def render_overlap(rows: list[dict], threshold: float) -> str:
     """Human-readable, bounded-width report."""
     lines = [
-        f"askill audit --overlap - deterministic description overlap (Jaccard >= {threshold})",
+        f"skillshuttle audit --overlap - deterministic description overlap (Jaccard >= {threshold})",
         "",
         "Lexical similarity only (word tokens + CJK bigrams); verify each pair by reading the SKILL.md files. Not a semantic judgement.",
         "",

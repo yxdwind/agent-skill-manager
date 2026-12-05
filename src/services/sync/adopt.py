@@ -25,7 +25,7 @@ def adopt_from_platform(
     Reverse of sync: pull from one product to everywhere else.
 
     ``platform_short="all"`` scans every product directory at once - the
-    bridge for skills installed outside askill (e.g. via ``npx skills add``
+    bridge for skills installed outside skillshuttle (e.g. via ``npx skills add``
     from the skills.sh ecosystem, or a product's own UI).
 
     Args:
@@ -122,7 +122,7 @@ def adopt_from_platform(
             else:
                 if verbose:
                     print(f"  [{name}] already exists (different source)")
-                    print(f"    Remove first: askill remove {name}")
+                    print(f"    Remove first: skillshuttle remove {name}")
                 adopted.append((name, False, "conflict"))
                 continue
 

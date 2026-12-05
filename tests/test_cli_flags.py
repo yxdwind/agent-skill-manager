@@ -26,10 +26,10 @@ def _ok_skill(tmp_path: Path, name: str = "demo-skill"):
 class TestQuietFlag:
     """``--quiet / -q`` suppresses non-essential text. Errors always print."""
 
-    def test_quiet_in_askill_help(self, capsys):
+    def test_quiet_in_skillshuttle_help(self, capsys):
         """The flag is registered on every subparser (smoke check via status)."""
         from agent_skill_manager.controllers import cli
-        with patch("sys.argv", ["askill", "status", "--quiet"]), \
+        with patch("sys.argv", ["skillshuttle", "status", "--quiet"]), \
              patch.object(cli, "_print_status", return_value=0) as mock_status:
             cli.main()
         # ``--quiet`` should have been delivered to ``_print_status``.
@@ -38,7 +38,7 @@ class TestQuietFlag:
 
     def test_short_flag_alias(self, capsys):
         from agent_skill_manager.controllers import cli
-        with patch("sys.argv", ["askill", "status", "-q"]), \
+        with patch("sys.argv", ["skillshuttle", "status", "-q"]), \
              patch.object(cli, "_print_status", return_value=0) as mock_status:
             cli.main()
         _, kwargs = mock_status.call_args
@@ -122,7 +122,7 @@ class TestJsonFlag:
 
     def test_search_json_no_query(self, capsys):
         from agent_skill_manager.controllers import cli
-        with patch("sys.argv", ["askill", "search", "--json"]):
+        with patch("sys.argv", ["skillshuttle", "search", "--json"]):
             cli.main()
         parsed = json.loads(capsys.readouterr().out)
         assert parsed["error"] == "missing query"
@@ -130,7 +130,7 @@ class TestJsonFlag:
     def test_json_flag_dispatches_to_helper(self, capsys):
         """Sanity: --json is routed to the helper that supports it."""
         from agent_skill_manager.controllers import cli
-        with patch("sys.argv", ["askill", "status", "--json"]), \
+        with patch("sys.argv", ["skillshuttle", "status", "--json"]), \
              patch.object(cli, "_print_status", return_value=0) as mock_status:
             cli.main()
         _, kwargs = mock_status.call_args
@@ -155,7 +155,7 @@ class TestAuditRegressions:
     """Regressions from the v0.14.0 audit (docs/audit-v0.14.0.md).
 
     P1: _print_sync ran sync_skill twice (double work, quiet defeated);
-        ``askill install`` without <source> crashed in resolve_source(None).
+        ``skillshuttle install`` without <source> crashed in resolve_source(None).
     P2: ``status -q`` printed an orphan header; usage errors exited 0;
         --json was silently ignored on commands without JSON support;
         search --json --install out-of-range emitted two JSON documents.
@@ -178,7 +178,7 @@ class TestAuditRegressions:
             cli.main(["install"])
         assert ei.value.code == 2
         out = capsys.readouterr().out
-        assert "Usage: askill install" in out
+        assert "Usage: skillshuttle install" in out
         assert "owner/repo@skill" in out
 
     def test_status_quiet_prints_rows_without_header(self, capsys):

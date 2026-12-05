@@ -1,6 +1,6 @@
 """Watch service: event-driven change detection + auto sync/clean/audit.
 
-Provides the ``askill watch`` long-running mode:
+Provides the ``skillshuttle watch`` long-running mode:
 
 - Sleeps on native OS file events (Linux inotify / macOS kqueue / Windows
   ReadDirectoryChangesW - see utils/watcher.py), falling back to snapshot
@@ -122,7 +122,7 @@ def reconcile_missing(verbose: bool = True) -> dict[str, list[str]]:
     Only "central has it, the product lacks it" is repaired. A product path
     that already holds *anything* - a real directory (the user's own copy),
     a live link, or a dead junction - is left alone; real directories are
-    conflict territory owned by ``askill sync --force``. Product directories
+    conflict territory owned by ``skillshuttle sync --force``. Product directories
     that do not exist are skipped: the product is simply not set up here.
 
     Returns:
@@ -439,13 +439,13 @@ def watch_loop(
                         if pack_skipped:
                             print(
                                 f"  [watch] pack-mode product(s) not auto-updated - "
-                                f"run 'askill pack {name}' to refresh the zip"
+                                f"run 'skillshuttle pack {name}' to refresh the zip"
                             )
                         conflicts = [s for s, ok, m in sync_results if m == "conflict"]
                         if conflicts:
                             print(
                                 f"  [watch] conflicts kept local: {', '.join(conflicts)} "
-                                f"(resolve them or run 'askill sync {name} --force')"
+                                f"(resolve them or run 'skillshuttle sync {name} --force')"
                             )
                     if on_change:
                         on_change(name)

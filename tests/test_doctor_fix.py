@@ -1,4 +1,4 @@
-"""Tests for `askill doctor --fix` (P1-7)."""
+"""Tests for `skillshuttle doctor --fix` (P1-7)."""
 
 import json
 from unittest.mock import patch
@@ -43,9 +43,9 @@ def test_dead_links_split_into_relink_and_gc():
     plan = build_fix_plan(report, {"alpha"})
     actions = {a["id"]: a for a in plan["actions"]}
     assert actions["relink"]["items"] == ["proda/alpha"]
-    assert actions["relink"]["command"] == "askill sync"
+    assert actions["relink"]["command"] == "skillshuttle sync"
     assert actions["gc"]["items"] == ["proda/gone-skill"]
-    assert actions["gc"]["command"] == "askill sync --gc"
+    assert actions["gc"]["command"] == "skillshuttle sync --gc"
     assert plan["auto_count"] == 2
 
 
@@ -94,7 +94,7 @@ def test_cli_apply_executes_both_auto_actions(tmp_path, capsys):
          patch.object(cli, "gc_dead_links") as gc:
         cli.main(["doctor", "--fix", "--apply", "--quiet"])
     out = capsys.readouterr().out
-    assert "executed: askill sync, askill sync --gc" in out
+    assert "executed: skillshuttle sync, skillshuttle sync --gc" in out
     sync.assert_called_once()
     gc.assert_called_once()
 
