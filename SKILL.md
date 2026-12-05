@@ -33,7 +33,7 @@ skillshuttle sync
 
 ## Naming
 
-All names are unified as **skillshuttle** since v0.32.0 (the `askill` CLI
+All names are unified as **skillshuttle** since v1.0.0 (the `askill` CLI
 entry point remains as a permanent alias):
 
 | Concept | Value |

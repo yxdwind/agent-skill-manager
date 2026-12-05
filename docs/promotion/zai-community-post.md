@@ -24,7 +24,7 @@
 安装：
 
 ```bash
-pip install skillshuttle        # v0.32.0 起包名/仓库/命令统一（askill 为别名）
+pip install skillshuttle        # v1.0.0 起包名/仓库/命令统一（askill 为别名）
 # 或者装开发版：
 git clone https://github.com/yxdwind/skillshuttle && cd skillshuttle && pip install -e .
 ```

@@ -283,7 +283,7 @@ def test_cli_silent_when_up_to_date_and_quiet(monkeypatch, capsys):
     assert capsys.readouterr().out == ""
 
 
-# ------------------------------------------------------- rename (v0.32.0)
+# ------------------------------------------------------- rename (v1.0.0)
 
 def test_installed_dist_name_prefers_canonical(monkeypatch):
     _patch_dist(monkeypatch, _FakeDist())

@@ -1,11 +1,11 @@
-"""Self-upgrade for the skillshuttle CLI (v0.29.0; dual-name since v0.32.0).
+"""Self-upgrade for the skillshuttle CLI (v0.29.0; dual-name since v1.0.0).
 
 ``skillshuttle upgrade`` upgrades the installed ``skillshuttle`` distribution:
 compare the running version against PyPI, then let pip do the actual file
 replacement in the same interpreter (``sys.executable -m pip``) - the tool
 never replaces its own files, pip does.
 
-The package was renamed in v0.32.0 (``cn-skill-sync`` -> ``skillshuttle``);
+The package was renamed in v1.0.0 (``cn-skill-sync`` -> ``skillshuttle``);
 ``askill`` stays as a legacy alias entry point.  Machines still running the
 old distribution get a rename-migration hint instead of an in-place upgrade,
 which would leave the two distributions fighting over the same console
@@ -40,13 +40,13 @@ import urllib.error
 import urllib.request
 
 DIST_NAME = "skillshuttle"
-LEGACY_DIST_NAME = "cn-skill-sync"  # package name before the v0.32.0 rename
+LEGACY_DIST_NAME = "cn-skill-sync"  # package name before the v1.0.0 rename
 PYPI_JSON_URL = f"https://pypi.org/pypi/{DIST_NAME}/json"
 USER_AGENT = "skillshuttle (+https://github.com/yxdwind/skillshuttle)"
 REQUEST_TIMEOUT_S = 8.0
 CHANGELOG_URL = "https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md"
 MIGRATION_HINT = (
-    f"{LEGACY_DIST_NAME} was renamed to {DIST_NAME} (v0.32.0) - migrate with "
+    f"{LEGACY_DIST_NAME} was renamed to {DIST_NAME} (v1.0.0) - migrate with "
     f"`pip uninstall {LEGACY_DIST_NAME}` then `pip install {DIST_NAME}`; "
     "the `askill` command keeps working as an alias"
 )

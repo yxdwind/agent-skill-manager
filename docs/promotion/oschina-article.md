@@ -32,7 +32,7 @@ Agent Skills 正在成为 AI 编程工具的标配扩展机制（一个文件夹
 
 ### 三名统一为 skillshuttle
 
-v0.32.0 起，PyPI 包名、GitHub 仓库名、CLI 命令统一为 **`skillshuttle`**（`askill` 保留为别名入口）——此前包名 `cn-skill-sync`、仓库 `agent-skill-manager`、命令 `askill` 三名分离，正是这个项目最容易被搜索不到的原因。导入名仍是 `agent_skill_manager`，项目按 src 布局 + `package-dir` 映射组织（config / controllers / models / services / utils 分层）。
+v1.0.0 起，PyPI 包名、GitHub 仓库名、CLI 命令统一为 **`skillshuttle`**（`askill` 保留为别名入口）——此前包名 `cn-skill-sync`、仓库 `agent-skill-manager`、命令 `askill` 三名分离，正是这个项目最容易被搜索不到的原因。导入名仍是 `agent_skill_manager`，项目按 src 布局 + `package-dir` 映射组织（config / controllers / models / services / utils 分层）。
 
 ### 附带产物：零依赖安全评测引擎
 

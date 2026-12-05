@@ -6,7 +6,7 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-> **v0.32.0 起三名统一为 skillshuttle**：PyPI 包、GitHub 仓库、CLI 命令同名（`askill` 保留为永久别名）。此前包名为 `cn-skill-sync`（v0.31.0 及更早，已冻结）、仓库为 `agent-skill-manager`（旧链接自动 301 重定向）。
+> **v1.0.0 起三名统一为 skillshuttle**：PyPI 包、GitHub 仓库、CLI 命令同名（`askill` 保留为永久别名）。此前包名为 `cn-skill-sync`（v0.31.0 及更早，已冻结）、仓库为 `agent-skill-manager`（旧链接自动 301 重定向）。
 >
 > ⚠️ **不要 `pip install askill`**——PyPI 上的 `askill` 是另一个不相关的项目。本项目安装用 `pip install skillshuttle`，装完的命令叫 `skillshuttle`（`askill` 别名同时可用）。
 
@@ -106,7 +106,7 @@ PyPI 上另有名为 `agent-skill-manager` 的同类 CLI（命令 `sm`），面�
 | 概念 | 值 | 说明 |
 |------|-----|------|
 | GitHub 仓库 | `yxdwind/skillshuttle` | 源码 |
-| PyPI 包 | `skillshuttle`（v0.32.0 起；v0.31.0 及更早为 `cn-skill-sync`） | `pip install skillshuttle` |
+| PyPI 包 | `skillshuttle`（v1.0.0 起；v0.31.0 及更早为 `cn-skill-sync`） | `pip install skillshuttle` |
 | Python 包 | `agent_skill_manager` | 映射到 `src/`，`import` 用 |
 | CLI 命令 | `skillshuttle`（别名 `askill`，两个入口都装） | 装完才有；**PyPI 上另有同名 `askill` 包，与本项目无关** |
 | 同名 PyPI 包 | `agent-skill-manager`（`sm`） | 另一个国际项目，已停更，勿混淆 |

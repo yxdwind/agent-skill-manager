@@ -6,7 +6,7 @@
 
 [English](README.en.md) | [简体中文](README.md)
 
-> **Three names unified as skillshuttle since v0.32.0**: the PyPI package, the GitHub repo and the CLI command now share one name (`askill` stays as a permanent alias). The package was `cn-skill-sync` before (frozen at v0.31.0) and the repo was `agent-skill-manager` (old links 301-redirect).
+> **Three names unified as skillshuttle since v1.0.0**: the PyPI package, the GitHub repo and the CLI command now share one name (`askill` stays as a permanent alias). The package was `cn-skill-sync` before (frozen at v0.31.0) and the repo was `agent-skill-manager` (old links 301-redirect).
 >
 > ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install skillshuttle`; the command is `skillshuttle` (the `askill` alias also works).
 
@@ -104,7 +104,7 @@ In one sentence: the other tool's main scenario is **discovering, downloading an
 | Concept | Value | Note |
 |---------|-------|------|
 | GitHub repo | `yxdwind/skillshuttle` | source |
-| PyPI package | `skillshuttle` (since v0.32.0; `cn-skill-sync` before) | `pip install skillshuttle` |
+| PyPI package | `skillshuttle` (since v1.0.0; `cn-skill-sync` before) | `pip install skillshuttle` |
 | Python package | `agent_skill_manager` | maps to `src/`, used for imports |
 | CLI command | `skillshuttle` (alias: `askill`, both entry points install) | available after install; **an unrelated package named `askill` also exists on PyPI** |
 | Same-name PyPI package | `agent-skill-manager` (`sm`) | a different, dormant international project |

@@ -1236,7 +1236,7 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
         return 0
 
     if legacy and info["mode"] != "editable":
-        # Renamed in v0.32.0: upgrading in place would install skillshuttle
+        # Renamed in v1.0.0: upgrading in place would install skillshuttle
         # alongside cn-skill-sync, both registering the same console scripts
         # - hand the user the explicit two-step migration instead.
         if json_mode:

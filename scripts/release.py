@@ -68,7 +68,7 @@ from datetime import date
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
-PKG_NAME = "skillshuttle"  # renamed from cn-skill-sync in v0.32.0
+PKG_NAME = "skillshuttle"  # renamed from cn-skill-sync in v1.0.0
 PYPI_JSON = f"https://pypi.org/pypi/{PKG_NAME}/json"
 PYPI_SIMPLE = f"https://pypi.org/simple/{PKG_NAME}/"
 

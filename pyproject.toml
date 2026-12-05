@@ -14,7 +14,7 @@ authors = [
 ]
 keywords = ["skillshuttle", "askill", "agent", "agent-skills", "skill", "sync", "autoclaw", "kimi", "minimax", "workbuddy", "trae", "dumate", "codebuddy", "comate", "qoder", "qwenwork", "qwencode", "doubaowork", "zcode", "cli", "security-audit", "skills-sh", "linux", "inotify", "fs-events"]
 classifiers = [
-    "Development Status :: 3 - Alpha",
+    "Development Status :: 4 - Beta",
     "Intended Audience :: Developers",
     "License :: OSI Approved :: MIT License",
     "Operating System :: Microsoft :: Windows",
@@ -30,7 +30,7 @@ classifiers = [
 ]
 
 [project.scripts]
-# v0.32.0 rename: ``skillshuttle`` is the primary command; ``askill`` stays
+# v1.0.0 rename: ``skillshuttle`` is the primary command; ``askill`` stays
 # as a legacy alias (same entry point) so old docs, skills.sh listings and
 # muscle memory keep working.
 skillshuttle = "agent_skill_manager.controllers.cli:main"
