@@ -1,6 +1,6 @@
 ---
 name: Audit false positive
-about: askill audit / install check flagged a skill that is actually safe
+about: skillshuttle audit / install check flagged a skill that is actually safe
 labels: audit-rules
 ---
 

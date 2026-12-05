@@ -1,12 +1,12 @@
 name: 新产品支持请求
-description: 你用的国产 AI Agent 产品不在 askill 支持列表里？提这里，目标一周内支持
+description: 你用的国产 AI Agent 产品不在 skillshuttle 支持列表里？提这里，目标一周内支持
 title: "[新产品] "
 labels: ["new-product"]
 body:
   - type: markdown
     attributes:
       value: |
-        感谢提供一线信息——这类 issue 是 askill 覆盖面扩张最主要的输入。
+        感谢提供一线信息——这类 issue 是 skillshuttle 覆盖面扩张最主要的输入。
         填得越全，适配越快；不确定的字段留空即可，我们会跟进。
 
   - type: input

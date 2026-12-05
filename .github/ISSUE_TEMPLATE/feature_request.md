@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest an idea or a new capability for askill
+about: Suggest an idea or a new capability for skillshuttle
 labels: enhancement
 ---
 
@@ -13,7 +13,7 @@ What are you trying to do, and what gets in the way today?
 The command / output you would like, e.g.:
 
 ```text
-askill <your idea>
+skillshuttle <your idea>
 ```
 
 **Alternatives considered**

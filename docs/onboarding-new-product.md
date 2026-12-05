@@ -1,6 +1,6 @@
 # 新产品适配 SOP（适配 SLA：发布后 1 周内支持）
 
-> 目标：任何新的国产 AI Agent 产品发布后，**7 天内**进入 askill 支持列表并官宣。
+> 目标：任何新的国产 AI Agent 产品发布后，**7 天内**进入 skillshuttle 支持列表并官宣。
 > 本文档是把适配时间压到一周的流程资产。按步骤走，不需要重新发明。
 
 ## 为什么 SLA 值得投入
@@ -48,7 +48,7 @@
 
 ## Day 3–4：实测与文档
 
-1. **至少一台真机实测**（Windows 优先——junction 行为最特殊）：`askill sync` / `status` / `remove` 各跑一遍，确认链接生效、产品能加载技能
+1. **至少一台真机实测**（Windows 优先——junction 行为最特殊）：`skillshuttle sync` / `status` / `remove` 各跑一遍，确认链接生效、产品能加载技能
 2. 更新三处文档：
    - `README.md` / `README.en.md` 支持矩阵加行（徽章数 15→16 记得同步，grep 旧数字）
    - `docs/product-paths.md` 加路径参考
@@ -79,5 +79,5 @@
 | 共享技能目录重复建链 | Trae CN/SOLO、Qoder CN/IDE | sync 按目标路径去重，输出单行 |
 | 产品目录已有同名真实目录 | v0.13 冲突保护 | 跳过+警告，绝不静默覆盖 |
 | frontmatter 缺中文字段装完加载不出 | QwenWork `description_zh` | 声明 `required_frontmatter`，装前拦截 |
-| 无文件系统的产品 | DuMate | `sync_method: pack`，提示 `askill pack` |
+| 无文件系统的产品 | DuMate | `sync_method: pack`，提示 `skillshuttle pack` |
 | 深层路径带空格 | 豆包工作 7 级路径 | 声明完整路径即可，filesystem.py 已处理 |

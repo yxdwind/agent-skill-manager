@@ -26,7 +26,7 @@
 ## 使用说明
 
 - **发布/更新技能**：先改 `skills-staging/`，再
-  `askill publish <skill> --repo yxdwind/skills --push`；
+  `skillshuttle publish <skill> --repo yxdwind/skills --push`；
   推送后确认与线上仓库对应文件一致（blob 哈希相同即一致）。
 - **发布新产品适配官宣**：用 `templates/new-product-adapted.md`，替换 `{{ }}` 占位符。
 - **发布节奏建议**：长文周二发（掘金首发 → 同日即刻转发 → 知乎分题回答），

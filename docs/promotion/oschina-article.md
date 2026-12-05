@@ -3,7 +3,7 @@
 > 基于 Vibe Work 参赛文章适配：OSCHINA 读者更看重技术实现与工程实践，弱化比赛语境，强化架构与代码。
 > 标题候选：①《用 Python 标准库管理 15 个国产 AI Agent 的技能同步》②《junction + 中央仓库：解决国产 AI Agent 的 skill 割裂问题》
 >
-> **发文前实查**：产品数、测试数、中央仓库 skill 数随时间变化，发布前用 `askill status` / `askill list` 重新核对。
+> **发文前实查**：产品数、测试数、中央仓库 skill 数随时间变化，发布前用 `skillshuttle status` / `skillshuttle list` 重新核对。
 
 ---
 
@@ -13,7 +13,7 @@
 
 Agent Skills 正在成为 AI 编程工具的标配扩展机制（一个文件夹 + 一份 SKILL.md）。国产工具新增 skill 支持的速度很快，但**目录各自为政**：AutoClaw 在 `~/.openclaw/skills/`，Kimi 在 `~/.config/agents/skills/`，Qoder 在 `~/.qoderwork/skills/`……同一个 skill 想跨工具复用，只能手工复制。
 
-本文介绍我开源的 agent-skill-manager（`askill`）：用"中央仓库 + 文件系统链接"解决这个问题，全程只用 Python 标准库。
+本文介绍我开源的 agent-skill-manager（`skillshuttle`）：用"中央仓库 + 文件系统链接"解决这个问题，全程只用 Python 标准库。
 
 ### 核心设计：junction/symlink 而非复制
 
@@ -32,11 +32,11 @@ Agent Skills 正在成为 AI 编程工具的标配扩展机制（一个文件夹
 
 ### 三名统一为 skillshuttle
 
-v1.0.0 起，PyPI 包名、GitHub 仓库名、CLI 命令统一为 **`skillshuttle`**（`askill` 保留为别名入口）——此前包名 `cn-skill-sync`、仓库 `agent-skill-manager`、命令 `askill` 三名分离，正是这个项目最容易被搜索不到的原因。导入名仍是 `agent_skill_manager`，项目按 src 布局 + `package-dir` 映射组织（config / controllers / models / services / utils 分层）。
+v1.0.0 起，PyPI 包名、GitHub 仓库名、CLI 命令统一为 **`skillshuttle`**（`skillshuttle` 保留为别名入口）——此前包名 `cn-skill-sync`、仓库 `agent-skill-manager`、命令 `skillshuttle` 三名分离，正是这个项目最容易被搜索不到的原因。导入名仍是 `agent_skill_manager`，项目按 src 布局 + `package-dir` 映射组织（config / controllers / models / services / utils 分层）。
 
 ### 附带产物：零依赖安全评测引擎
 
-skill 本质是"给 AI 的提示词 + 可执行脚本"，跨工具复用放大了供应链风险。工具内置 `askill audit`：纯静态分析、零第三方依赖，检测提示注入（instruction override）、危险代码（`curl | sh`、`exec`、`shell=True`）、敏感信息（读 `~/.ssh`、webhook 外发）、二进制混入四个维度，A-F 评分并在 `askill status` / `list` 中展示。开发/测试路径下的命中会被降权，避免良性噪声拉低评分。
+skill 本质是"给 AI 的提示词 + 可执行脚本"，跨工具复用放大了供应链风险。工具内置 `skillshuttle audit`：纯静态分析、零第三方依赖，检测提示注入（instruction override）、危险代码（`curl | sh`、`exec`、`shell=True`）、敏感信息（读 `~/.ssh`、webhook 外发）、二进制混入四个维度，A-F 评分并在 `skillshuttle status` / `list` 中展示。开发/测试路径下的命中会被降权，避免良性噪声拉低评分。
 
 实测对我自己中央仓库的 29 个 skill 打分：最高 100/A，最低 42/F——那个 F 级 skill 里有一个读取 `~/.ssh/id_rsa` 的脚本。
 

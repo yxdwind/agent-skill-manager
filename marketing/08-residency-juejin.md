@@ -1,7 +1,7 @@
 # 我给 30 个 agent 技能算了笔账：每条消息都在交房租
 
 > 首发：掘金 · agent-skill-manager 系列 第 4 篇 · 计划周二发布
-> 数据口径：本机中央仓库实跑 `askill audit --residency`，2026-11-13 快照；token 数是启发式估算，用于排行不做计费。
+> 数据口径：本机中央仓库实跑 `skillshuttle audit --residency`，2026-11-13 快照；token 数是启发式估算，用于排行不做计费。
 
 ## 一、一条消息的隐藏成本
 
@@ -11,7 +11,7 @@
 
 这个概念的出处是 [luongnv89/asm](https://github.com/luongnv89/asm) 的 README，它管这叫 attention budget（注意力预算）：磁盘便宜，上下文不便宜。每个技能的 frontmatter description 都会进 agent 的系统提示词，每条消息、每次对话、不管用不用。装技能的时候人人爽快，装完没人再看过一眼成本。
 
-我在[上一篇对标文](https://github.com/yxdwind/skillshuttle)里把这个机制借了过来，做成了 `askill audit --residency`。
+我在[上一篇对标文](https://github.com/yxdwind/skillshuttle)里把这个机制借了过来，做成了 `skillshuttle audit --residency`。
 
 ## 二、中文技能更贵，这是个被忽视的事实
 
@@ -28,7 +28,7 @@
 
 ## 三、排行榜长什么样
 
-`askill audit --residency` 的输出（本机 30 技能，截取头部）：
+`skillshuttle audit --residency` 的输出（本机 30 技能，截取头部）：
 
 ```
 skill              desc   ~tok  lines    kb  suggestion
@@ -58,11 +58,11 @@ daily-speak         212    161    114     7.9  ok
 一条命令，零配置，纯静态读取不联网：
 
 ```bash
-askill audit --residency          # 人读的排行表
-askill audit --residency --json   # 喂给脚本或 agent
+skillshuttle audit --residency          # 人读的排行表
+skillshuttle audit --residency --json   # 喂给脚本或 agent
 ```
 
-处置路径：偏长的精简 description（中文尤其值得）；太短的补触发词；装了不用的直接 `askill remove`。精简前后可以各跑一次对比总量变化。
+处置路径：偏长的精简 description（中文尤其值得）；太短的补触发词；装了不用的直接 `skillshuttle remove`。精简前后可以各跑一次对比总量变化。
 
 ## 六、诚实备注
 

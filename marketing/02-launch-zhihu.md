@@ -25,15 +25,15 @@
 把这个思路做成了开源工具 **skillshuttle**（`pip install skillshuttle`），两个月迭代下来：
 
 - 15 个国产产品全量支持，AutoClaw / Kimi / MiniMax / WorkBuddy / Trae / DuMate / CodeBuddy / Comate / Qoder / QwenWork / 豆包工作 / ZCode 都在
-- `askill watch` 事件驱动监听，保存后约 0.4 秒全端同步（Windows 用 junction 不需要管理员权限，链接失败自动降级复制）
+- `skillshuttle watch` 事件驱动监听，保存后约 0.4 秒全端同步（Windows 用 junction 不需要管理员权限，链接失败自动降级复制）
 - 装别人的 skill 前自动跑安全评测：提示注入、危险代码、硬编码密钥都能扫出来
-- 从 GitHub / skills.sh 一条命令装：`askill install owner/repo@skill`
+- 从 GitHub / skills.sh 一条命令装：`skillshuttle install owner/repo@skill`
 
 ## 两个印象深的坑
 
 **豆包工作的技能目录藏在 7 级目录深处**：`%LOCALAPPDATA%\DoubaoWork\User Data\Default\.doubaowork\agent_mode\workspace\.user_skills`。顺着官方文档找到的那一刻，像完成了限时寻宝。
 
-**DuMate 没有 skills 目录**，技能只能 App 内 zip 导入。对这种产品只能换模式：`askill pack` 打包。一个工具支持 15 个产品，注定不是 15 次复制粘贴的逻辑，而是 15 种适配模式的编排。
+**DuMate 没有 skills 目录**，技能只能 App 内 zip 导入。对这种产品只能换模式：`skillshuttle pack` 打包。一个工具支持 15 个产品，注定不是 15 次复制粘贴的逻辑，而是 15 种适配模式的编排。
 
 ## 值不值
 

@@ -15,10 +15,10 @@
 加入微信群，直接向作者提问题、报故障、聊技能生态：
 
 <p align="center">
-  <img src="docs/wechat-group-qr.png" alt="askill 中文用户群二维码" width="280">
+  <img src="docs/wechat-group-qr.png" alt="skillshuttle 中文用户群二维码" width="280">
 </p>
 
-> 群规一句话：提问请带上 `askill doctor --json` 的输出（脱敏后），
+> 群规一句话：提问请带上 `skillshuttle doctor --json` 的输出（脱敏后），
 > 90% 的"装不上"是代理问题，`doctor` 一查便知。
 ```
 
@@ -32,7 +32,7 @@
 一条命令把 ~/.agents/skills 变成唯一事实源。
 
 中文用户群：扫码加入（二维码见 GitHub README），报故障请带
-`askill doctor --json` 输出。
+`skillshuttle doctor --json` 输出。
 ```
 
 ---
@@ -40,7 +40,7 @@
 ## 3. 即刻建群官宣（发即刻用，⚠️ 数字按发布当天口径改）
 
 ```
-给 askill（跨 15 个国产 AI Agent 的技能同步 CLI）建了个中文群。
+给 skillshuttle（跨 15 个国产 AI Agent 的技能同步 CLI）建了个中文群。
 
 坦白说：项目现在 2 stars，是个小到不能再小的东西。但功能是完整的——
 42 个仓库测试数是实的、PyPI 每个版本都过了 CI 门禁才打 tag、

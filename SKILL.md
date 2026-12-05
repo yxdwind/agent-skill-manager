@@ -4,7 +4,7 @@ description: >
   Cross-platform skill manager for 15 domestic Chinese AI agent products
   (AutoClaw2, Kimi, MiniMax Code, WorkBuddy, Trae, Trae CN, TRAE SOLO CN,
   DuMate, CodeBuddy, Comate, Qoder CN, Qoder CN IDE, QwenWork, DoubaoWork,
-  ZCode). Installs as the `askill` CLI — sync your skills to all products
+  ZCode). Installs as the `skillshuttle` CLI — sync your skills to all products
   with one command. Use when the user wants to manage, install, sync, or
   remove Agent Skills across multiple AI coding tools and platforms.
 license: MIT
@@ -52,34 +52,34 @@ package `agent-skill-manager` (`sm`) is another, dormant project.
 - User asks "sync skills between products" or "install skill to all agents"
 - User wants to check which products have which skills
 - User asks to remove a skill from all products
-- User wants to update/reinstall an installed skill from its source (`askill update`)
-- User asks whether a skill is safe to install or keep (`askill audit`, `askill verify`)
-- User wants to find skills in the skills.sh registry (`askill search`)
-- User installed skills via `npx skills add` or a product UI and wants them everywhere (`askill adopt all`)
+- User wants to update/reinstall an installed skill from its source (`skillshuttle update`)
+- User asks whether a skill is safe to install or keep (`skillshuttle audit`, `skillshuttle verify`)
+- User wants to find skills in the skills.sh registry (`skillshuttle search`)
+- User installed skills via `npx skills add` or a product UI and wants them everywhere (`skillshuttle adopt all`)
 
 ## When NOT to Use
 
 - Managing skills for one product only - the product's own UI is fine
-- Prompts, MCP servers, or plugins - askill only manages SKILL.md skill directories
+- Prompts, MCP servers, or plugins - skillshuttle only manages SKILL.md skill directories
 
 ## Commands
 
 | Command | Description |
 |---------|-------------|
-| `askill status [name]` | Show installation status across all 15 products |
-| `askill sync [name]` | Sync skill(s) from central repo to all products |
-| `askill list` | List all skills in central repository (with audit scores) |
-| `askill install <path\|url\|owner/repo@skill>` | Install a skill (spec + security checks run by default; `--no-audit` skips, `--audit` prints the full report) |
-| `askill search <query> [--install N]` | Search the skills.sh registry; `--install N` installs that result |
-| `askill verify [name]` | Check skills against the agentskills.io spec |
-| `askill audit [name]` | Full security audit report (prompt injection / dangerous code / secrets) |
-| `askill adopt <platform\|all> [name]` | Adopt skills from one product (or every product) into the central repo |
-| `askill remove <name>` | Remove a skill from central repo and all products |
-| `askill update [name]` | Check/apply updates for skills installed from GitHub |
-| `askill watch` | Auto-sync on every change (native fs events, Ctrl+C to stop) |
-| `askill pack <name>` | Package a skill as .zip for DuMate upload |
-| `askill products` | List all supported products |
-| `askill version` | Show version |
+| `skillshuttle status [name]` | Show installation status across all 15 products |
+| `skillshuttle sync [name]` | Sync skill(s) from central repo to all products |
+| `skillshuttle list` | List all skills in central repository (with audit scores) |
+| `skillshuttle install <path\|url\|owner/repo@skill>` | Install a skill (spec + security checks run by default; `--no-audit` skips, `--audit` prints the full report) |
+| `skillshuttle search <query> [--install N]` | Search the skills.sh registry; `--install N` installs that result |
+| `skillshuttle verify [name]` | Check skills against the agentskills.io spec |
+| `skillshuttle audit [name]` | Full security audit report (prompt injection / dangerous code / secrets) |
+| `skillshuttle adopt <platform\|all> [name]` | Adopt skills from one product (or every product) into the central repo |
+| `skillshuttle remove <name>` | Remove a skill from central repo and all products |
+| `skillshuttle update [name]` | Check/apply updates for skills installed from GitHub |
+| `skillshuttle watch` | Auto-sync on every change (native fs events, Ctrl+C to stop) |
+| `skillshuttle pack <name>` | Package a skill as .zip for DuMate upload |
+| `skillshuttle products` | List all supported products |
+| `skillshuttle version` | Show version |
 
 ## Supported Products
 
@@ -123,7 +123,7 @@ Edit `src/config/products.py` and add to the `PRODUCTS` list:
 ## Architecture
 
 All skills live in `~/.agents/skills/` (the emerging universal standard). 
-The `askill sync` command creates symlinks (macOS/Linux) or junctions 
+The `skillshuttle sync` command creates symlinks (macOS/Linux) or junctions 
 (Windows, no admin rights needed) to each product's skill directory. 
 Desktop/IDE products without a Linux build are skipped on Linux.
 

@@ -5,7 +5,7 @@
 
 ## 掘金短文（600–900 字）
 
-# {{产品名}} 用户的 skill 管理方案来了：askill 已支持（第 {{N}} 端）
+# {{产品名}} 用户的 skill 管理方案来了：skillshuttle 已支持（第 {{N}} 端）
 
 [一两句产品背景：谁家的、什么形态、什么时候发布。]
 
@@ -15,8 +15,8 @@
 
 ```bash
 pip install skillshuttle   # 升级到 v{{版本}}
-askill sync                 # {{产品名}} 的技能一次性收拢并分发
-askill watch                # 以后改完保存，全端自动同步
+skillshuttle sync                 # {{产品名}} 的技能一次性收拢并分发
+skillshuttle watch                # 以后改完保存，全端自动同步
 ```
 
 {{如有特殊适配点，写一段：frontmatter 要求 / 共享目录 / settings 开关等，这是搜索流量的关键词位}}
@@ -33,7 +33,7 @@ GitHub：yxdwind/skillshuttle ｜ MIT ｜ 零依赖 ｜ 三平台 CI
 
 {{产品名}} 用户看过来👀
 
-askill 现在支持 {{产品名}} 了，第 {{N}} 端。
+skillshuttle 现在支持 {{产品名}} 了，第 {{N}} 端。
 
 装一次 cn-skill-sync，所有国产 AI Agent 的 skill 一起管：改一处，全端同步。
 

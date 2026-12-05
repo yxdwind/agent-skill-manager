@@ -30,7 +30,7 @@ jobs:
         run: pip install -e .
 
       - name: Export declared paths
-        run: askill products --json --paths > upstream-paths.json
+        run: skillshuttle products --json --paths > upstream-paths.json
 
       - name: Run read-only drift check
         # Exits 0 on findings and on unreachable upstreams; an "unknown"

@@ -11,7 +11,7 @@
 
 ## 一、先交代背景：我的项目现在 2 个星
 
-不装。我做了一个管理 AI agent 技能的命令行工具，[agent-skill-manager](https://github.com/yxdwind/skillshuttle)（PyPI 名 `cn-skill-sync`，命令 `askill`），到写这篇文章时 **2 个 star，1 个 fork**。
+不装。我做了一个管理 AI agent 技能的命令行工具，[agent-skill-manager](https://github.com/yxdwind/skillshuttle)（PyPI 名 `cn-skill-sync`，命令 `skillshuttle`），到写这篇文章时 **2 个 star，1 个 fork**。
 
 这不妨碍它是我今年投入最认真的开源项目：15 个国产 AI agent 产品（AutoClaw2、Kimi、MiniMax、Trae、CodeBuddy、Comate、Qoder、QwenWork、DoubaoWork、ZCode 等）的技能目录，用中央仓库加链接的方式一处维护、全部同步；Windows 上用 junction，不需要管理员权限；改动实时监听自动同步；装技能先跑安全审计；300 多个自动化测试（准确数字以 README 的 badge 为准）。
 
@@ -41,24 +41,24 @@ GitHub 搜索 "agent skills manager"，相关仓库一千多个。按星数排�
 
 **学了四个，全部进了 v0.21.0 和 v0.22.0：**
 
-1. **团队 manifest 同步**（学 skillfish）。`askill bundle` 把本机技能清单导出成一个可提交进代码仓库的 JSON，队友一条 `askill install --manifest` 对齐。多机、小团队场景最轻的同步方案，零服务端。
-2. **注意力预算审计**（学 asm）。一个洞察让我后背发凉：你装的每个技能，它的 description 都常驻在 agent 的系统提示词里，每条消息都在烧 token，用不用都烧。`askill audit --residency` 按上下文成本给全部技能排序，超长的给出精简建议。第一次跑就抓出我自己一个 1014 字符的 description。
-3. **先看后装**（学 asm 的 get/borrow）。`askill get` 把 SKILL.md 打到 stdout 预览，`--dir` 借用完整目录到临时路径，`--list` 看仓库里有什么。试用成本归零。
-4. **agent 自管理**（学 xingkongliang 的 manage-skills）。他们往 agent 里装一个教会 agent 自己管理技能的技能，两个月 7 千星里这个分发飞轮功不可没。我做了 [askill-ops](https://github.com/yxdwind/skills) 发布到技能仓库，装一条命令：`askill install yxdwind/skills@askill-ops`。
+1. **团队 manifest 同步**（学 skillfish）。`skillshuttle bundle` 把本机技能清单导出成一个可提交进代码仓库的 JSON，队友一条 `skillshuttle install --manifest` 对齐。多机、小团队场景最轻的同步方案，零服务端。
+2. **注意力预算审计**（学 asm）。一个洞察让我后背发凉：你装的每个技能，它的 description 都常驻在 agent 的系统提示词里，每条消息都在烧 token，用不用都烧。`skillshuttle audit --residency` 按上下文成本给全部技能排序，超长的给出精简建议。第一次跑就抓出我自己一个 1014 字符的 description。
+3. **先看后装**（学 asm 的 get/borrow）。`skillshuttle get` 把 SKILL.md 打到 stdout 预览，`--dir` 借用完整目录到临时路径，`--list` 看仓库里有什么。试用成本归零。
+4. **agent 自管理**（学 xingkongliang 的 manage-skills）。他们往 agent 里装一个教会 agent 自己管理技能的技能，两个月 7 千星里这个分发飞轮功不可没。我做了 [askill-ops](https://github.com/yxdwind/skills) 发布到技能仓库，装一条命令：`skillshuttle install yxdwind/skills@askill-ops`。
 
 另外顺手修了一个国内用户天天会撞的坑：全局 git 代理（Clash 那类）没开的时候，装技能报一屏看不懂的错。现在错误信息会点名代理问题并给出绕过命令。
 
 **拒绝了三个，写进了决策记录：**
 
-- **桌面 GUI**：双雄的战场，Tauri + Rust 两套技术栈我养不起，而且会稀释 askill 的定位（脚本化、可被 agent 驱动）。
+- **桌面 GUI**：双雄的战场，Tauri + Rust 两套技术栈我养不起，而且会稀释 skillshuttle 的定位（脚本化、可被 agent 驱动）。
 - **企业私有注册表**：讯飞用一整个平台做这个。我的零依赖 CLI 做服务端产品是自我背叛。
-- **56 个 agent 覆盖竞赛**：国际产品覆盖是对手的主场。askill 的差异化恰恰是**只做国产纵深**：每家产品的目录在哪、哪些产品共享目录、哪些要传 zip、哪些直接扫中央仓库，这些脏活国际项目永远不会为你做。
+- **56 个 agent 覆盖竞赛**：国际产品覆盖是对手的主场。skillshuttle 的差异化恰恰是**只做国产纵深**：每家产品的目录在哪、哪些产品共享目录、哪些要传 zip、哪些直接扫中央仓库，这些脏活国际项目永远不会为你做。
 
 ## 四、为什么 2 个星还要继续
 
 对标报告里最扎心的一行是我自己写的：竞品每一家都比我有流量。但拆完发现，**没有任何一家的机制覆盖国产产品的目录矩阵**〔此句已于 2026-11-15 更正，见文首更正块：路径清单已非独占，未被复刻的是机制组合〕。junction 免管理员、事件驱动 watch 加产品侧链接自愈、按产品 frontmatter 的门禁校验，这些是从国产产品的真实目录结构里长出来的，不是从国际生态翻译过来的。
 
-红海证明需求，空白证明定位。这轮对标让 askill 的边界第一次变得清晰：不做桌面应用，不做注册表，不做国际覆盖；做国产 agent 技能层的基础设施。
+红海证明需求，空白证明定位。这轮对标让 skillshuttle 的边界第一次变得清晰：不做桌面应用，不做注册表，不做国际覆盖；做国产 agent 技能层的基础设施。
 
 止损规则我也提前写好了：如果单篇内容平均阅读低于 1000，就换选题角度，而不是继续堆功能。
 

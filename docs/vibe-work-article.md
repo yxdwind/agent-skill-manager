@@ -28,7 +28,7 @@ Agent Skills 正在成为 AI 编程工具的标准扩展方式：一个文件夹
 **agent-skill-manager** 的思路很简单：`~/.agents/skills/` 作为唯一权威源，一条命令分发到所有产品。
 
 ```bash
-askill sync my-skill
+skillshuttle sync my-skill
 ```
 
 同步不是复制，是 **symlink（macOS）/ junction（Windows，无需管理员权限）**：编辑中央仓库里的 SKILL.md，所有产品立刻看到最新版。链接创建失败时自动降级为复制。零第三方依赖，纯 Python 标准库。
@@ -36,13 +36,13 @@ askill sync my-skill
 ## 它现在长这样
 
 - **11 个产品**：AutoClaw、Kimi、MiniMax Code、WorkBuddy、Trae、DuMate、CodeBuddy、Comate、Qoder、QwenWork（千问办公）、DoubaoWork（豆包工作）
-- **一键安装**：`askill install --sync <github-url>`，支持仓库根目录 / `/tree/` / `/blob/` 三种 GitHub 链接，默认分支自动识别，装完直接同步
-- **跨平台采纳**：`askill adopt autoclaw my-skill` 把 AutoClaw 里调好的 skill 采纳进中央仓库，同步给其他 10 个产品
-- **DuMate 特殊照顾**：百度 DuMate 不暴露文件系统，`askill pack` 打包 .zip 上传
+- **一键安装**：`skillshuttle install --sync <github-url>`，支持仓库根目录 / `/tree/` / `/blob/` 三种 GitHub 链接，默认分支自动识别，装完直接同步
+- **跨平台采纳**：`skillshuttle adopt autoclaw my-skill` 把 AutoClaw 里调好的 skill 采纳进中央仓库，同步给其他 10 个产品
+- **DuMate 特殊照顾**：百度 DuMate 不暴露文件系统，`skillshuttle pack` 打包 .zip 上传
 
 ## 顺手做了一个安全评测引擎
 
-skill 本质上是"给 AI 的指令 + 可执行脚本"，装一个来路不明的 skill 就像装一个来路不明的软件包。所以工具内置了 `askill audit`——**零依赖静态分析**，从 100 分起扣：
+skill 本质上是"给 AI 的指令 + 可执行脚本"，装一个来路不明的 skill 就像装一个来路不明的软件包。所以工具内置了 `skillshuttle audit`——**零依赖静态分析**，从 100 分起扣：
 
 | 检测维度 | 级别 | 例子 |
 |---------|------|------|
@@ -51,7 +51,7 @@ skill 本质上是"给 AI 的指令 + 可执行脚本"，装一个来路不明�
 | 敏感信息 | high/medium | 读 `~/.ssh`、硬编码 API key、webhook 外发 |
 | 二进制文件 | high | `.exe`/`.dll` 混进 skill 目录 |
 
-评分直接出现在 `askill list` / `askill status` 里。我对自己中央仓库跑了一遍：33 个 skill，最高 100/A，最低 42/F（一个读取 `~/.ssh/id_rsa` 的）——**这个功能第一次让我看清了我在给 AI 喂什么**。
+评分直接出现在 `skillshuttle list` / `skillshuttle status` 里。我对自己中央仓库跑了一遍：33 个 skill，最高 100/A，最低 42/F（一个读取 `~/.ssh/id_rsa` 的）——**这个功能第一次让我看清了我在给 AI 喂什么**。
 
 ## Vibe Coding 过程：GLM-5.2 是怎么跟我协作的
 
@@ -71,9 +71,9 @@ git clone https://github.com/yxdwind/skillshuttle
 cd agent-skill-manager
 pip install -e .
 
-askill status        # 查看各产品安装状态（带评分）
-askill audit         # 对全部 skill 做安全评测
-askill sync          # 一键同步
+skillshuttle status        # 查看各产品安装状态（带评分）
+skillshuttle audit         # 对全部 skill 做安全评测
+skillshuttle sync          # 一键同步
 ```
 
 支持中文（默认）和英文 README。欢迎 star、提 issue、提 PR。

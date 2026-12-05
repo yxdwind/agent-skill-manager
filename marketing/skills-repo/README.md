@@ -11,8 +11,8 @@ With [agent-skill-manager](https://github.com/yxdwind/skillshuttle)
 Chinese AI agent products in one step:
 
 ```bash
-askill install yxdwind/skills@skill-doctor
-askill install yxdwind/skills@sync-troubleshoot
+skillshuttle install yxdwind/skills@skill-doctor
+skillshuttle install yxdwind/skills@sync-troubleshoot
 ```
 
 With the skills CLI (no extra tooling needed afterwards):
@@ -41,7 +41,7 @@ Ends with a `PASS / PASS WITH WARNINGS / FAIL` verdict and an ordered fix list.
 ### sync-troubleshoot
 
 Diagnose "this skill loads in product A but not in product B" on a
-central-repo + symlink setup (askill or manual `~/.agents/skills` layout):
+central-repo + symlink setup (skillshuttle or manual `~/.agents/skills` layout):
 
 - Ordered checklist: central presence -> link health (dangling / degraded to
   copy / stale) -> per-product frontmatter (e.g. QwenWork `description_zh`)

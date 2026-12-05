@@ -148,11 +148,11 @@ must have one authoritative source and a reproduce command. Before tagging:
 
 | Claim | Source of truth | Reproduce | Also appears in |
 |-------|-----------------|-----------|-----------------|
-| version | `pyproject.toml` `[project].version` | `askill version` | `[tool.commitizen].version`, `src/__init__.py`, `package.json`, `CHANGELOG.md` |
+| version | `pyproject.toml` `[project].version` | `skillshuttle version` | `[tool.commitizen].version`, `src/__init__.py`, `package.json`, `CHANGELOG.md` |
 | Python floor | `pyproject.toml` `requires-python` | — | both README Python badges |
 | test count | collected test count | `python scripts/release.py --check` | both README Tests badges, project-structure trees, `docs/promotion/` drafts |
 | command count | `add_parser` calls in `controllers/parsers/` | `grep -rh "add_parser(" src/controllers/parsers/*.py \| wc -l` | both README project-structure trees |
-| product count | `len(PRODUCTS)` | `askill products` | both README tables / badges, this file |
+| product count | `len(PRODUCTS)` | `skillshuttle products` | both README tables / badges, this file |
 
 The test count is the **collected** count, not the passed count: the suite
 has a Windows-only test, so "452 passed on Linux" vs "453 passed on Windows"

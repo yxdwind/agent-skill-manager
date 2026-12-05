@@ -8,7 +8,7 @@
 
 做了个排行命令（借鉴 asm 的 attention budget 概念）：30 个技能里 2 个超长要精简、12 个太短会失灵——贵的在烧钱，短的在失灵，两头都得修。
 
-长文已发掘金（链接见评论），命令一行：askill audit --residency
+长文已发掘金（链接见评论），命令一行：skillshuttle audit --residency
 
 ## 短碎片（跟评用）
 
@@ -18,5 +18,5 @@
 
 - 长文：掘金《我给 30 个 agent 技能算了笔账：每条消息都在交房租》
 - 本机实跑数据：30 技能 / 2166 token / 2 超长 / 12 过短
-- 命令：askill audit --residency（--json 给脚本用）
+- 命令：skillshuttle audit --residency（--json 给脚本用）
 - 上篇对标文 + 仓库：github.com/yxdwind/skillshuttle

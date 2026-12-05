@@ -3,12 +3,12 @@
 > ⚠️ **历史快照（2026-10）**：本文按当时的 15 产品注册表逐产品取证。
 > 2026-12-02 起 TRAE SOLO CN 与 Qoder CN IDE 已移除、2026-12-03 新增 Qwen Code，
 > 现注册表 14 产品（详见 CHANGELOG）；权威口径以 `src/config/products.py` 与
-> `askill products --json --paths` 为准，本文保留作路径取证方法的参考。
+> `skillshuttle products --json --paths` 为准，本文保留作路径取证方法的参考。
 
-> **权威来源**：以下路径以 `src/config/products.py` 的 `PRODUCTS` 声明为准（复现：`askill products --json`）；
+> **权威来源**：以下路径以 `src/config/products.py` 的 `PRODUCTS` 声明为准（复现：`skillshuttle products --json`）；
 > 本文为人工说明，可能落后于产品改版。发现分歧请提 issue 并附真机路径。
 >
-> **命名对照**：仓库 `yxdwind/skillshuttle` · PyPI 包 `skillshuttle` · Python 包 `agent_skill_manager` · CLI `askill`。
+> **命名对照**：仓库 `yxdwind/skillshuttle` · PyPI 包 `skillshuttle` · Python 包 `agent_skill_manager` · CLI `skillshuttle`。
 > **不要 `pip install askill`**（PyPI 上是另一个无关项目）；PyPI 上的 `agent-skill-manager`（`sm`）是另一个已停更项目。
 
 ## 各产品 Skill 目录路径详细说明
@@ -211,7 +211,7 @@ ZCode 同时扫描 `~/.zcode/skills/` 与 `~/.agents/skills/`（经本机实测�
 | ZCode | `~/.zcode/skills/` | CLI 跨平台 |
 | DuMate | —（`pack` 命令的 .zip 打包全平台可用） | App 内管理 |
 
-其余产品（Trae / Trae CN / TRAE SOLO CN、WorkBuddy、Qoder CN / Qoder CN IDE、QwenWork、DoubaoWork）暂无 Linux 版本：Linux 上 `linux_path` 为 `None`，askill 自动跳过，`askill products` 显示 N/A。产品发布 Linux 版后，在 `src/config/products.py` 补充 `linux_path`（附实证来源）即可。
+其余产品（Trae / Trae CN / TRAE SOLO CN、WorkBuddy、Qoder CN / Qoder CN IDE、QwenWork、DoubaoWork）暂无 Linux 版本：Linux 上 `linux_path` 为 `None`，skillshuttle 自动跳过，`skillshuttle products` 显示 N/A。产品发布 Linux 版后，在 `src/config/products.py` 补充 `linux_path`（附实证来源）即可。
 
 ## 交叉参考
 ### manage-my-skills

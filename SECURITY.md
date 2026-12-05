@@ -36,8 +36,8 @@ agent-skill-manager 是一个小型的 GitHub 开源项目。安全修复只针�
 
 ## 用户安全指引
 
-- 只从可信来源安装与运行 skill；安装前建议使用 `askill audit` 对 skill 进行安全评测（提示注入 / 危险代码 / 敏感信息 / 二进制文件四维检测）；
-- 定期查看 `askill audit` 输出，关注评分与 critical/high 级别发现项；
+- 只从可信来源安装与运行 skill；安装前建议使用 `skillshuttle audit` 对 skill 进行安全评测（提示注入 / 危险代码 / 敏感信息 / 二进制文件四维检测）；
+- 定期查看 `skillshuttle audit` 输出，关注评分与 critical/high 级别发现项；
 - 不要执行来源不明的 skill 脚本，尤其是包含"下载后执行"模式（`curl | sh`、`irm | iex`）的 skill；
 - 不要将生产环境的 API 密钥、令牌放入 skill 或配置文件；
 - 如设备、仓库或截图泄露了凭据，请立即吊销相关密钥。

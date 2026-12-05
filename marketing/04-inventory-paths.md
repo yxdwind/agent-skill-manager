@@ -40,9 +40,9 @@ Linux 说明：带 Linux 路径的只有 6 家（AutoClaw2、Kimi、MiniMax Code
 
 **原生扫描（1 家）**：MiniMax Code 扫的就是 `~/.agents/skills/`，对它什么都不用做。
 
-**zip 打包（1 家）**：DuMate 没有 skills 目录，技能只能在 App 内通过 zip 包导入。对它的正确姿势是 `askill pack` 打包后上传，同步输出里永远看不到它——这是预期行为不是 bug。
+**zip 打包（1 家）**：DuMate 没有 skills 目录，技能只能在 App 内通过 zip 包导入。对它的正确姿势是 `skillshuttle pack` 打包后上传，同步输出里永远看不到它——这是预期行为不是 bug。
 
-**辐射面**：除了 MiniMax，AutoClaw2、ZCode、CodeBuddy CLI 除了自己的目录，还额外扫描 `~/.agents/skills/`。也就是说 Agent Skills 开放规范的通用目录约定，事实上已经被国产阵营的 4 家接受了——把技能装进这个目录，四家同时生效，这也是 askill 选它做中央仓库的原因。
+**辐射面**：除了 MiniMax，AutoClaw2、ZCode、CodeBuddy CLI 除了自己的目录，还额外扫描 `~/.agents/skills/`。也就是说 Agent Skills 开放规范的通用目录约定，事实上已经被国产阵营的 4 家接受了——把技能装进这个目录，四家同时生效，这也是 skillshuttle 选它做中央仓库的原因。
 
 ## 五个值得单独记的坑
 
@@ -78,7 +78,7 @@ Kimi 的主目录是 `~/.config/agents/skills/`，但它还会扫描 `~/.kimi-co
 
 ## 这张表是怎么保持不过时的
 
-老实说，手维护一张表必死——产品一改名就烂。所以这张表在 askill 里不是文档，是代码：`products.py` 里 250 行声明式定义（路径、平台矩阵、frontmatter 要求、共享目录、settings 开关），外加 400 多行一致性测试锁，每次 CI 都会验证声明完整、行为和声明一致。新增产品只改一个文件，测试自动覆盖。
+老实说，手维护一张表必死——产品一改名就烂。所以这张表在 skillshuttle 里不是文档，是代码：`products.py` 里 250 行声明式定义（路径、平台矩阵、frontmatter 要求、共享目录、settings 开关），外加 400 多行一致性测试锁，每次 CI 都会验证声明完整、行为和声明一致。新增产品只改一个文件，测试自动覆盖。
 
 发现表里哪条和你的机器对不上了？两个入口：直接提 [issue](https://github.com/yxdwind/skillshuttle/issues/new?template=new-product-support.md)（有现成模板，填产品名和路径就行），或者自己顺手改了提 PR——路径这种事，一线用户的实测比我的推断值钱。
 
@@ -88,8 +88,8 @@ Kimi 的主目录是 `~/.config/agents/skills/`，但它还会扫描 `~/.kimi-co
 
 ```bash
 pip install skillshuttle
-askill status    # 看你的技能散落在几端
-askill sync      # 收拢到 ~/.agents/skills 并分发
+skillshuttle status    # 看你的技能散落在几端
+skillshuttle sync      # 收拢到 ~/.agents/skills 并分发
 ```
 
 GitHub：**yxdwind/skillshuttle**（MIT，零依赖，300 多个测试三平台 CI，具体数字以仓库 badge 为准）。

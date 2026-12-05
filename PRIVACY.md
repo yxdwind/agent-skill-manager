@@ -10,13 +10,13 @@ skillshuttle 是一个**本地运行**的开源命令行工具（CLI）。它没
 
 - **skill 文件**：`SKILL.md` 及其辅助文件（脚本、参考文档、资源文件）；
 - **路径配置**：各 AI Agent 产品的 skill 目录路径（如 `~/.openclaw/skills/`）；
-- **安全评测结果**：`askill audit` 生成的静态分析报告（评分、发现项）；
-- **同步状态**：`askill status` / `askill sync` 产生的链接与状态信息。
+- **安全评测结果**：`skillshuttle audit` 生成的静态分析报告（评分、发现项）；
+- **同步状态**：`skillshuttle status` / `skillshuttle sync` 产生的链接与状态信息。
 
 ## 数据去向
 
 - **完全本地处理**：所有操作均在你的设备上完成，skill 文件存储在你的中央仓库 `~/.agents/skills/` 及各产品的本地目录；
-- **安全评测不联网**：`askill audit` 是纯静态分析（零依赖），不会上传任何文件内容或评测结果；
+- **安全评测不联网**：`skillshuttle audit` 是纯静态分析（零依赖），不会上传任何文件内容或评测结果；
 - **无远程调用**：本工具不会主动向任何服务器发送数据；仅在你自己执行 `git push` 等操作时，才会与你配置的代码仓库（如 GitHub）交互；
 - **不收集个人信息**：本工具不收集使用统计、遥测数据、设备信息或任何个人身份信息。
 
@@ -24,7 +24,7 @@ skillshuttle 是一个**本地运行**的开源命令行工具（CLI）。它没
 
 - **中央仓库**：`~/.agents/skills/` 是唯一权威存储位置；
 - **同步方式**：通过文件系统链接（macOS symlink / Windows junction）或复制分发到各产品目录；
-- **删除**：`askill remove` 会移除中央仓库的 skill 及各产品的链接/副本。
+- **删除**：`skillshuttle remove` 会移除中央仓库的 skill 及各产品的链接/副本。
 
 ## 无出售、无广告
 

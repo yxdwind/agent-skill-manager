@@ -6,7 +6,7 @@
 ## 1. 目标与一句话定义
 
 **目标**：用户通过任何途径（产品 UI、`npx skills add`、手工复制）在某产品目录里安装了 skill，
-askill 能把它自动收进中央仓库 `~/.agents/skills/`，从此进入统一的同步 / 审计 / 回滚链路。
+skillshuttle 能把它自动收进中央仓库 `~/.agents/skills/`，从此进入统一的同步 / 审计 / 回滚链路。
 
 **一句话定义**：开启 `--auto-adopt` 后，watch 发现**产品侧新出现的、中央没有同名的真实技能目录**时，
 复制一份进中央并记账；不碰链接、不碰冲突、不碰用户已有目录。
@@ -19,14 +19,14 @@ askill 能把它自动收进中央仓库 `~/.agents/skills/`，从此进入统�
 | Q2 | 纳管动作 | `shutil.copytree` 复制到中央，与 `adopt` 一致；**不做**反向 junction |
 | Q3 | 冲突边界 | 仅「中央无同名 + 产品侧真实目录」自动纳管；同名、链接、drift `differs`、settings 锁 → 人工 |
 | Q4 | 产品范围 | 仅 symlink 产品；跳过 `native`（MiniMax Code）/ `pack`（DuMate） |
-| Q5 | 挂载点 | 并入 `askill watch --auto-adopt`，**默认关闭**（opt-in） |
+| Q5 | 挂载点 | 并入 `skillshuttle watch --auto-adopt`，**默认关闭**（opt-in） |
 | Q6 | 来源产品 | 保留其真实目录、不替换为链接；由现有冲突保护自然跳过，输出提示 |
 | Q7 | 来源证据 | 写 `~/.agents/skills/.askill-adoptions.json`；**不写** `.askill-sources.json` |
 | Q8 | 多份同名副本 | 只纳管第一个，其余保留为 `drift` 并提示一次；不自动合并 |
 | Q9 | 设计纪律 | 正式修订 `v0.15.0-plan.md` non-goal 与 `reliability-model.md` 单向链路 |
 | Q10 | 存量扫描 | 开启时先全量扫一次存量，之后事件驱动 + 30s 兜底 |
 | Q11 | 目录范围 | `primary + extra_dirs`，沿用 `get_all_product_dirs()` 枚举 |
-| Q12 | 撤销 | `askill adopt --undo <skill>`：确认清单 → 删中央副本与分发链接 → **保留来源真实目录**；`--json` 为 dry-run |
+| Q12 | 撤销 | `skillshuttle adopt --undo <skill>`：确认清单 → 删中央副本与分发链接 → **保留来源真实目录**；`--json` 为 dry-run |
 | Q13 | 与修复路径交互 | 不改 `sync --gc` / `doctor --fix` 判定，只在提示文案补「可用 adopt --undo 撤销」 |
 | Q14 | 验收 | 单测矩阵 + 真机冒烟 + 全量门禁 + wheel 冒烟（见 §6） |
 | Q15 | 限流方式 | 不按个数限量；一次循环持续纳管，累计耗时 **2 秒**（`time.monotonic()`）即停，剩余候选下一轮继续，30 秒兜底保证最终一致 |
@@ -78,7 +78,7 @@ adopt_one(candidate) -> dict
 
 ### 3.5 提示文案（Q13）
 
-- `drift` / `doctor --fix` 的 `drift-candidates` 文案补一句：若该目录来自 auto-adopt，用 `askill adopt --undo <skill>` 撤销
+- `drift` / `doctor --fix` 的 `drift-candidates` 文案补一句：若该目录来自 auto-adopt，用 `skillshuttle adopt --undo <skill>` 撤销
 - 判定逻辑本身不变：`drift.find_drift()` 仍把中央缺失的真实目录标为 `new`，`doctor --fix` 仍只提示
 
 ## 4. 不变量（铁律，不得因本功能松动）

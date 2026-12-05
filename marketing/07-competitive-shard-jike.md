@@ -20,7 +20,7 @@
 
 - 对标全文：仓库 docs/competitive-research-2026-11.md
 - 本文长版：掘金《两个月内这个赛道挤进了 7 个千星项目，我还是开源了一个"没人做"的》
-- agent 自管理技能：askill install yxdwind/skills@askill-ops
+- agent 自管理技能：skillshuttle install yxdwind/skills@askill-ops
 
 ---
 
