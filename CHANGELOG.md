@@ -11,6 +11,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## v1.0.2 (2026-12-05)
+
 ### Fix
 
 - **scripts**: the product count was published by hand, so it drifted - the README badge said 15 while `skillshuttle products` printed 14. `release.py` now rewrites the products badge, `SKILL.md`, `package.json`, `pyproject.toml` and the promo drafts from `len(PRODUCTS)` like every other public number, so the `release.py --check` gate (a CI job) fails on the next drift instead of letting it ship
