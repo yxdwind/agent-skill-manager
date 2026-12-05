@@ -10,7 +10,7 @@
 
 我的项目现在 2 个星。止损规则提前写好：内容平均阅读不过千就换角度，不堆功能。
 
-完整拆解文档开源在仓库 docs/ 里。 pip install cn-skill-sync
+完整拆解文档开源在仓库 docs/ 里。 pip install skillshuttle
 
 ## 短碎片（跟评/转发用，约 80 字）
 

@@ -30,9 +30,9 @@ Agent Skills 正在成为 AI 编程工具的标配扩展机制（一个文件夹
 2. `subprocess` 调用 `mklink` 时中文输出在 GBK 控制台会触发 `UnicodeDecodeError`，需要显式 `encoding="utf-8", errors="replace"`
 3. `Path.exists()` 会**跟随链接**判断目标在不在，所以"链接是否存在"和"链接的目标是否存在"是两个问题——清理死链接时必须用前者
 
-### 包名与仓库名分离
+### 三名统一为 skillshuttle
 
-CLI 命令是 `askill`，但 PyPI 包名是 **`cn-skill-sync`**（`pip install cn-skill-sync`），导入名是 `agent_skill_manager`。三者分离是因为 PyPI 上 `askill` 这个名字早已被占用——这也是这个项目最容易被搜索不到的原因，所以 README 顶部、PyPI 描述、GitHub About 三处都放了互相的指向。项目本身按 src 布局 + `package-dir` 映射组织（config / controllers / models / services / utils 分层）。
+v0.32.0 起，PyPI 包名、GitHub 仓库名、CLI 命令统一为 **`skillshuttle`**（`askill` 保留为别名入口）——此前包名 `cn-skill-sync`、仓库 `agent-skill-manager`、命令 `askill` 三名分离，正是这个项目最容易被搜索不到的原因。导入名仍是 `agent_skill_manager`，项目按 src 布局 + `package-dir` 映射组织（config / controllers / models / services / utils 分层）。
 
 ### 附带产物：零依赖安全评测引擎
 
@@ -42,13 +42,13 @@ skill 本质是"给 AI 的提示词 + 可执行脚本"，跨工具复用放大�
 
 ### 工程实践
 
-- GitHub Actions 三平台矩阵（ubuntu/windows/macOS × Python 3.10/3.13），489 个测试
-- PyPI：`pip install cn-skill-sync`
+- GitHub Actions 三平台矩阵（ubuntu/windows/macOS × Python 3.10/3.13），497 个测试
+- PyPI：`pip install skillshuttle`
 - 与智谱 GLM-5.2 结对开发：AI 负责实现与测试用例生成，人负责需求收敛、跨文档一致性（架构图/README/代码三方同步是 AI 最容易漏的）与验收
 
 ### 链接
 
-- 仓库：https://github.com/yxdwind/agent-skill-manager （MIT，求 star）
+- 仓库：https://github.com/yxdwind/skillshuttle （MIT，求 star）
 - 架构图与产品路径表见仓库 docs/
 
 ---

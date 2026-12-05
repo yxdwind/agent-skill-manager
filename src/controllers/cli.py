@@ -1173,7 +1173,7 @@ def _dispatch_watch(args: argparse.Namespace) -> None:
 
 
 def _cmd_upgrade(args: argparse.Namespace) -> int:
-    """``askill upgrade`` body (v0.29.0): self-upgrade from PyPI."""
+    """``skillshuttle upgrade`` body (v0.29.0; ``askill`` alias): self-upgrade from PyPI."""
     from ..services import upgrade as up
 
     quiet = bool(getattr(args, "quiet", False))
@@ -1188,7 +1188,7 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
         else:
             print(
                 f"Error: the {up.DIST_NAME} distribution is not installed - "
-                "reinstall with `pip install cn-skill-sync`."
+                f"reinstall with `pip install {up.DIST_NAME}`."
             )
         return 1
 
@@ -1200,12 +1200,13 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
         else:
             print(f"Error: {exc}")
             print(
-                "If a proxy is configured, `askill doctor --json` diagnoses "
+                "If a proxy is configured, `skillshuttle doctor --json` diagnoses "
                 "reachability - PyPI must be reachable to check versions."
             )
         return 1
 
     newer = up.is_newer(latest, current)
+    legacy = info["dist"] == up.LEGACY_DIST_NAME
 
     def _json_payload(action: str, ok: bool, message: str) -> str:
         return json.dumps({
@@ -1219,17 +1220,30 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
             print(_json_payload("none", True, "check only"))
             return 0
         if newer:
-            print(f"update available: {current} -> {latest} (run `askill upgrade`)")
+            if legacy:
+                print(f"update available: {current} -> {latest} - {up.MIGRATION_HINT}")
+            else:
+                print(f"update available: {current} -> {latest} (run `skillshuttle upgrade`)")
         else:
-            print(f"askill is up to date ({current})")
+            print(f"skillshuttle is up to date ({current})")
         return 0
 
     if not newer:
         if json_mode:
             print(_json_payload("none", True, "already up to date"))
         elif not quiet:
-            print(f"askill is up to date ({current})")
+            print(f"skillshuttle is up to date ({current})")
         return 0
+
+    if legacy and info["mode"] != "editable":
+        # Renamed in v0.32.0: upgrading in place would install skillshuttle
+        # alongside cn-skill-sync, both registering the same console scripts
+        # - hand the user the explicit two-step migration instead.
+        if json_mode:
+            print(_json_payload("rename-migrate", False, up.MIGRATION_HINT))
+        else:
+            print(f"Package renamed: {up.MIGRATION_HINT}")
+        return 1
 
     if info["mode"] == "editable":
         message = (
@@ -1244,11 +1258,11 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
 
     if info["mode"] == "no-pip":
         if up.uv_on_path():
-            message = "environment has no pip - run `uv tool upgrade cn-skill-sync`"
+            message = "environment has no pip - run `uv tool upgrade skillshuttle`"
         else:
             message = (
                 "environment has no pip - reinstall via your original "
-                "installer (e.g. `uv tool install --force cn-skill-sync`)"
+                "installer (e.g. `uv tool install --force skillshuttle`)"
             )
         if json_mode:
             print(_json_payload("hint-uv", False, message))
@@ -1258,7 +1272,7 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
 
     # mode == "pip": let pip do the replacement.
     if not quiet:
-        print(f"upgrading cn-skill-sync {current} -> {latest} via pip ...")
+        print(f"upgrading {up.DIST_NAME} {current} -> {latest} via pip ...")
     result = up.run_pip_upgrade()
     if result.returncode != 0:
         tail = (result.stderr or result.stdout or "").strip()[-800:]
@@ -1268,8 +1282,8 @@ def _cmd_upgrade(args: argparse.Namespace) -> int:
             print("upgrade failed:")
             print(tail)
             print(
-                "If this mentions a locked askill.exe, close other askill "
-                "processes (and this terminal) and retry."
+                "If this mentions a locked skillshuttle.exe (or askill.exe), "
+                "close other running processes (and this terminal) and retry."
             )
         return 1
     if json_mode:

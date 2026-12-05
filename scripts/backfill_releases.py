@@ -24,7 +24,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 NOTES_FILE = REPO_ROOT / "marketing" / "release-notes-github.md"
-SLUG = "yxdwind/agent-skill-manager"
+SLUG = "yxdwind/skillshuttle"
 
 
 @dataclass(frozen=True)

@@ -11,10 +11,10 @@
 
 {{产品名}} 的技能存放在 `{{路径}}`，{{一句话机制说明：symlink 直链 / 原生扫描 central / zip 导入}}。
 
-现在 agent-skill-manager（`pip install cn-skill-sync`）已完整支持：中央仓库改一处，{{产品名}} 自动同步，和其余 {{N-1}} 个国产 AI Agent 一起管理。
+现在 agent-skill-manager（`pip install skillshuttle`）已完整支持：中央仓库改一处，{{产品名}} 自动同步，和其余 {{N-1}} 个国产 AI Agent 一起管理。
 
 ```bash
-pip install cn-skill-sync   # 升级到 v{{版本}}
+pip install skillshuttle   # 升级到 v{{版本}}
 askill sync                 # {{产品名}} 的技能一次性收拢并分发
 askill watch                # 以后改完保存，全端自动同步
 ```
@@ -23,11 +23,11 @@ askill watch                # 以后改完保存，全端自动同步
 
 适配清单已到 {{N}} 个产品：{{追加的产品名高亮，其余列 short 名}}。
 
-你的产品不在列表里？[提个 issue](https://github.com/yxdwind/agent-skill-manager/issues/new?template=new-product-support.md)，目标一周内支持。
+你的产品不在列表里？[提个 issue](https://github.com/yxdwind/skillshuttle/issues/new?template=new-product-support.md)，目标一周内支持。
 
 ---
 
-GitHub：yxdwind/agent-skill-manager ｜ MIT ｜ 零依赖 ｜ 三平台 CI
+GitHub：yxdwind/skillshuttle ｜ MIT ｜ 零依赖 ｜ 三平台 CI
 
 ## 即刻帖（120 字内）
 

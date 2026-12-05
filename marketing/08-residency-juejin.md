@@ -11,7 +11,7 @@
 
 这个概念的出处是 [luongnv89/asm](https://github.com/luongnv89/asm) 的 README，它管这叫 attention budget（注意力预算）：磁盘便宜，上下文不便宜。每个技能的 frontmatter description 都会进 agent 的系统提示词，每条消息、每次对话、不管用不用。装技能的时候人人爽快，装完没人再看过一眼成本。
 
-我在[上一篇对标文](https://github.com/yxdwind/agent-skill-manager)里把这个机制借了过来，做成了 `askill audit --residency`。
+我在[上一篇对标文](https://github.com/yxdwind/skillshuttle)里把这个机制借了过来，做成了 `askill audit --residency`。
 
 ## 二、中文技能更贵，这是个被忽视的事实
 
@@ -70,6 +70,6 @@ token 估算是启发式（CJK 1:1、其他 1:4），不同模型的 tokenizer �
 
 ---
 
-仓库：https://github.com/yxdwind/agent-skill-manager （`pip install cn-skill-sync`）
+仓库：https://github.com/yxdwind/skillshuttle （`pip install skillshuttle`）
 上篇：对标拆解文（marketing/06，已发掘金与知乎）
 对标来源：https://github.com/luongnv89/asm

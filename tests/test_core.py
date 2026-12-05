@@ -426,7 +426,7 @@ class TestInstallSync:
             mock_tmp.return_value.__enter__.return_value = str(repo_root)
 
             name, ok = core._install_from_url(
-                "https://github.com/yxdwind/agent-skill-manager",
+                "https://github.com/yxdwind/skillshuttle",
                 verbose=False
             )
             assert name == "agent-skill-manager"

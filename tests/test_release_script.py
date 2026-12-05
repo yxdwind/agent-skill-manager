@@ -125,7 +125,7 @@ def test_unreleased_body_is_empty_without_the_section():
 
 def test_bump_pyproject_updates_both_version_fields():
     text = (
-        "[project]\nversion = \"0.27.0\"\nname = \"cn-skill-sync\"\n\n"
+        "[project]\nversion = \"0.27.0\"\nname = \"skillshuttle\"\n\n"
         "[tool.commitizen]\nname = \"cz\"\nversion = \"0.27.0\"\n"
     )
     out = rel.bump_pyproject(text, "0.28.0")

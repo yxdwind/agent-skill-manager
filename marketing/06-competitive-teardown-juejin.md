@@ -11,7 +11,7 @@
 
 ## 一、先交代背景：我的项目现在 2 个星
 
-不装。我做了一个管理 AI agent 技能的命令行工具，[agent-skill-manager](https://github.com/yxdwind/agent-skill-manager)（PyPI 名 `cn-skill-sync`，命令 `askill`），到写这篇文章时 **2 个 star，1 个 fork**。
+不装。我做了一个管理 AI agent 技能的命令行工具，[agent-skill-manager](https://github.com/yxdwind/skillshuttle)（PyPI 名 `cn-skill-sync`，命令 `askill`），到写这篇文章时 **2 个 star，1 个 fork**。
 
 这不妨碍它是我今年投入最认真的开源项目：15 个国产 AI agent 产品（AutoClaw2、Kimi、MiniMax、Trae、CodeBuddy、Comate、Qoder、QwenWork、DoubaoWork、ZCode 等）的技能目录，用中央仓库加链接的方式一处维护、全部同步；Windows 上用 junction，不需要管理员权限；改动实时监听自动同步；装技能先跑安全审计；300 多个自动化测试（准确数字以 README 的 badge 为准）。
 
@@ -75,8 +75,8 @@ GitHub 搜索 "agent skills manager"，相关仓库一千多个。按星数排�
 
 ---
 
-仓库：https://github.com/yxdwind/agent-skill-manager
-安装：`pip install cn-skill-sync`
+仓库：https://github.com/yxdwind/skillshuttle
+安装：`pip install skillshuttle`
 上一篇与上上篇：launch 系列长文（仓库 marketing/01、marketing/02，已发掘金与知乎）
 
 *本文所有星数为 2026-11 上旬快照，会过时；机制描述以各项目当前 README 为准。*

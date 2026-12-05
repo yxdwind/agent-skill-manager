@@ -1,20 +1,20 @@
 <div align="center">
 
-<img src="docs/logo.png" alt="Agent Skill Manager logo" width="140"/>
+<img src="docs/logo.png" alt="Skillshuttle logo" width="140"/>
 
-# Agent Skill Manager
+# Skillshuttle
 
 [English](README.en.md) | [简体中文](README.md)
 
-> **包名 ≠ 仓库名（有意为之）**：PyPI 安装包名为 **`cn-skill-sync`**，GitHub 仓库名为 **`agent-skill-manager`**。即「装 `cn-skill-sync`，源码在 `agent-skill-manager`」。PyPI 上的 `agent-skill-manager` 已被另一个同类项目占用，且 PyPI 项目名不可转移，故包名维持 `cn-skill-sync` 不变。下方所有 `pip install` 均用 `cn-skill-sync`。
+> **v0.32.0 起三名统一为 skillshuttle**：PyPI 包、GitHub 仓库、CLI 命令同名（`askill` 保留为永久别名）。此前包名为 `cn-skill-sync`（v0.31.0 及更早，已冻结）、仓库为 `agent-skill-manager`（旧链接自动 301 重定向）。
 >
-> ⚠️ **不要 `pip install askill`**——PyPI 上的 `askill` 是另一个不相关的项目。本项目安装用 `pip install cn-skill-sync`，装完的命令才叫 `askill`。
+> ⚠️ **不要 `pip install askill`**——PyPI 上的 `askill` 是另一个不相关的项目。本项目安装用 `pip install skillshuttle`，装完的命令叫 `skillshuttle`（`askill` 别名同时可用）。
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/agent-skill-manager)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/skillshuttle)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-489-22c55e)](tests/)
-[![skills.sh](https://skills.sh/b/yxdwind/agent-skill-manager)](https://skills.sh/yxdwind/agent-skill-manager)
+[![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-497-22c55e)](tests/)
+[![skills.sh](https://skills.sh/b/yxdwind/skillshuttle)](https://skills.sh/yxdwind/skillshuttle)
 [![Products](https://img.shields.io/badge/Products-15%20supported-8b5cf6)](#支持的产品)
 
 **一次开发，十五端同步** — 跨平台统一管理国内 AI Agent 产品的 Skill 安装与同步
@@ -105,18 +105,18 @@ PyPI 上另有名为 `agent-skill-manager` 的同类 CLI（命令 `sm`），面�
 
 | 概念 | 值 | 说明 |
 |------|-----|------|
-| GitHub 仓库 | `yxdwind/agent-skill-manager` | 源码 |
-| PyPI 包 | `cn-skill-sync` | `pip install cn-skill-sync` |
+| GitHub 仓库 | `yxdwind/skillshuttle` | 源码 |
+| PyPI 包 | `skillshuttle`（v0.32.0 起；v0.31.0 及更早为 `cn-skill-sync`） | `pip install skillshuttle` |
 | Python 包 | `agent_skill_manager` | 映射到 `src/`，`import` 用 |
-| CLI 命令 | `askill` | 装完才有；**PyPI 上另有同名 `askill` 包，与本项目无关** |
+| CLI 命令 | `skillshuttle`（别名 `askill`，两个入口都装） | 装完才有；**PyPI 上另有同名 `askill` 包，与本项目无关** |
 | 同名 PyPI 包 | `agent-skill-manager`（`sm`） | 另一个国际项目，已停更，勿混淆 |
 
 ```bash
 # 从 PyPI 安装（推荐）
-pip install cn-skill-sync
+pip install skillshuttle
 
 # 开发模式安装
-cd agent-skill-manager
+cd skillshuttle
 pip install -e .
 
 # 如果 pip 遇到 TLS 证书问题
@@ -133,7 +133,7 @@ npx skills add yxdwind/skills@skill-doctor
 npx skills add yxdwind/skills@sync-troubleshoot
 ```
 
-> `yxdwind/agent-skill-manager` 仓库根的 `SKILL.md` 是本工具的**自述元技能**（告诉 agent 有这个工具），
+> `yxdwind/skillshuttle` 仓库根的 `SKILL.md` 是本工具的**自述元技能**（告诉 agent 有这个工具），
 > 不是日常要用的能力型技能。想让 agent 自己管理技能，装 [`askill-ops`](https://github.com/yxdwind/skills)：
 > `askill install yxdwind/skills@askill-ops`。
 
@@ -300,7 +300,7 @@ agent-skill-manager/
 │   └── utils/                  # filesystem.py（跨平台文件操作）
 │                               # watcher.py（原生文件事件：inotify/kqueue/ReadDirectoryChangesW）
 ├── .github/ISSUE_TEMPLATE/     # 新产品支持请求模板（用户填报 → 一周内适配）
-└── tests/                      # 489 个测试（36 个文件，下方为节选）
+└── tests/                      # 497 个测试（36 个文件，下方为节选）
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py
@@ -360,7 +360,7 @@ askill upgrade --json     # 机器可读（current / latest / upgrade_available 
 
 - **pip 安装**：直接升级；升级后**新开终端**生效（当前进程仍是旧代码）
 - **editable 开发装**：拒绝执行并提示 `git pull`（源码 checkout 就是运行代码；`--check` 仍可用）
-- **无 pip 的环境**（uv tool venv）：提示 `uv tool upgrade cn-skill-sync`
+- **无 pip 的环境**（uv tool venv）：提示 `uv tool upgrade skillshuttle`
 
 Windows 说明：运行中的 askill.exe 由 pip 的重命名机制替换（pip ≥ 21.1）；万一报文件锁，关闭其他 askill 进程后重试。
 
@@ -446,7 +446,7 @@ askill install --no-audit https://github.com/user/repo/tree/main/my-skill       
 
 声明到位后，sync/status/watch 的行为、frontmatter 校验和 `tests/test_matrix.py` 的一致性断言都会自动覆盖新产品，无需改其他代码。
 
-完整适配流程（含各平台实测清单与发布步骤）见 [docs/onboarding-new-product.md](docs/onboarding-new-product.md) —— 目标：新产品发布后一周内支持。用户也可以直接提 [新产品支持请求](https://github.com/yxdwind/agent-skill-manager/issues/new?template=new-product-support.md)。
+完整适配流程（含各平台实测清单与发布步骤）见 [docs/onboarding-new-product.md](docs/onboarding-new-product.md) —— 目标：新产品发布后一周内支持。用户也可以直接提 [新产品支持请求](https://github.com/yxdwind/skillshuttle/issues/new?template=new-product-support.md)。
 
 ### 运行测试
 
@@ -492,7 +492,7 @@ pytest tests/ -v
 - [manage-my-skills](https://github.com/hchcx/manage-my-skills) — 跨平台 Skills 管理工具，支持 20+ 国际产品
 - [awesome-agent-skills](https://github.com/libukai/awesome-agent-skills) — Agent Skills 终极指南
 - [skills CLI](https://www.npmjs.com/package/skills) — npm 上的 agent skills 包管理器
-- [skill-creator](https://github.com/yxdwind/agent-skill-manager) — Skill 编写规范参考
+- [skill-creator](https://github.com/yxdwind/skillshuttle) — Skill 编写规范参考
 
 ## 贡献者
 

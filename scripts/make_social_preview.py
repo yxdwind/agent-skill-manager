@@ -98,7 +98,7 @@ for name in rows:
 d.text((tx + 20, ly + 6), "15/15 synced", font=mono(21), fill=ACCENT2)
 
 # --- repo url under terminal, fills bottom-right void (right-aligned to terminal edge) ---
-_url = "github.com/yxdwind/agent-skill-manager"
+_url = "github.com/yxdwind/skillshuttle"
 _urlw = d.textlength(_url, font=mono(20, bold=False))
 d.text((tx + tw_ - _urlw, ty + th + 28), _url, font=mono(20, bold=False), fill=(125, 137, 150))
 

@@ -12,36 +12,36 @@ license: MIT
 
 # Agent Skill Manager
 
-Cross-platform (macOS / Windows / Linux) skill sync for 15 domestic AI agent products.
+Cross-platform (macOS / Windows / Linux) skill sync for 14 domestic AI agent products.
 
 ## Quick Start
 
 ```bash
 # Install (from PyPI; use `pip install -e .` for development)
-pip install cn-skill-sync
+pip install skillshuttle
 
 # Check status across all products
-askill status
+skillshuttle status
 
 # Sync all skills to all products
-askill sync
+skillshuttle sync
 
 # Install a new skill (local path, GitHub URL, or skills.sh shorthand)
-askill install anthropics/skills@pdf
-askill sync
+skillshuttle install anthropics/skills@pdf
+skillshuttle sync
 ```
 
 ## Naming
 
-Install with `pip install cn-skill-sync`. The names below are deliberately
-different — do not guess an install command from the repo name.
+All names are unified as **skillshuttle** since v0.32.0 (the `askill` CLI
+entry point remains as a permanent alias):
 
 | Concept | Value |
 |---------|-------|
-| GitHub repo | `yxdwind/agent-skill-manager` |
-| PyPI package | `cn-skill-sync` |
+| GitHub repo | `yxdwind/skillshuttle` |
+| PyPI package | `skillshuttle` |
 | Python package | `agent_skill_manager` |
-| CLI command | `askill` |
+| CLI command | `skillshuttle` (alias: `askill`) |
 
 Do **not** run `pip install askill` (an unrelated PyPI package). The PyPI
 package `agent-skill-manager` (`sm`) is another, dormant project.

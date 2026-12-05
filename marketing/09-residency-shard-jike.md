@@ -19,4 +19,4 @@
 - 长文：掘金《我给 30 个 agent 技能算了笔账：每条消息都在交房租》
 - 本机实跑数据：30 技能 / 2166 token / 2 超长 / 12 过短
 - 命令：askill audit --residency（--json 给脚本用）
-- 上篇对标文 + 仓库：github.com/yxdwind/agent-skill-manager
+- 上篇对标文 + 仓库：github.com/yxdwind/skillshuttle

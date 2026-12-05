@@ -27,7 +27,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install askill
-        run: pip install cn-skill-sync
+        run: pip install skillshuttle
 
       - name: Load skills into the central repo
         # askill reads ~/.agents/skills/ - point this at your skills directory.

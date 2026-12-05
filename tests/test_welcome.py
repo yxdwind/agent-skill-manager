@@ -12,7 +12,7 @@ def test_welcome_prints_once(tmp_path, capsys):
     out = capsys.readouterr().out
     assert "agent-skill-manager" in out
     assert "askill status" in out
-    assert "github.com/yxdwind/agent-skill-manager" in out
+    assert "github.com/yxdwind/skillshuttle" in out
 
     assert welcome.maybe_print_welcome(central=tmp_path) is False
     assert capsys.readouterr().out == ""
@@ -59,12 +59,12 @@ def test_cli_main_shows_welcome_once(tmp_path, capsys):
          patch.object(cli, "_print_products", _fake_products):
         cli.main(["products"])
         first = capsys.readouterr().out
-        assert "github.com/yxdwind/agent-skill-manager" in first
+        assert "github.com/yxdwind/skillshuttle" in first
 
         cli.main(["products"])
         second = capsys.readouterr().out
-        assert "github.com/yxdwind/agent-skill-manager" not in second
+        assert "github.com/yxdwind/skillshuttle" not in second
 
         cli.main(["products", "--quiet"])
         third = capsys.readouterr().out
-        assert "github.com/yxdwind/agent-skill-manager" not in third
+        assert "github.com/yxdwind/skillshuttle" not in third

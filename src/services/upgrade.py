@@ -1,25 +1,32 @@
-"""Self-upgrade for the askill CLI itself (v0.29.0).
+"""Self-upgrade for the skillshuttle CLI (v0.29.0; dual-name since v0.32.0).
 
-``askill upgrade`` upgrades the installed ``cn-skill-sync`` distribution:
+``skillshuttle upgrade`` upgrades the installed ``skillshuttle`` distribution:
 compare the running version against PyPI, then let pip do the actual file
 replacement in the same interpreter (``sys.executable -m pip``) - the tool
 never replaces its own files, pip does.
 
+The package was renamed in v0.32.0 (``cn-skill-sync`` -> ``skillshuttle``);
+``askill`` stays as a legacy alias entry point.  Machines still running the
+old distribution get a rename-migration hint instead of an in-place upgrade,
+which would leave the two distributions fighting over the same console
+scripts.
+
 Install modes and how the command reacts (PEP 610 ``direct_url.json``):
 
 - **pip** (normal venv/system install): ``sys.executable -m pip install
-  --upgrade cn-skill-sync`` runs as a subprocess and streams its result.
+  --upgrade skillshuttle`` runs as a subprocess and streams its result.
 - **editable** (``dir_info.editable``): refused - the source checkout *is*
   the running code, so ``git pull`` is the upgrade.  ``--check`` still
   compares against PyPI.
 - **no pip in the environment** (uv tool venvs ship without pip): reported
-  with the matching command (``uv tool upgrade cn-skill-sync``) when uv is
+  with the matching command (``uv tool upgrade skillshuttle``) when uv is
   on PATH, otherwise a reinstall hint.
 
-Windows note: the running ``askill.exe`` launcher is file-locked while pip
-replaces it; pip >= 21.1 renames in-use executables so the upgrade goes
-through.  Should it still fail, close other askill processes and retry.
-The running process keeps the old code until it exits either way.
+Windows note: the running ``skillshuttle.exe`` / ``askill.exe`` launcher is
+file-locked while pip replaces it; pip >= 21.1 renames in-use executables
+so the upgrade goes through.  Should it still fail, close other running
+processes and retry.  The running process keeps the old code until it
+exits either way.
 """
 from __future__ import annotations
 
@@ -32,11 +39,17 @@ import sys
 import urllib.error
 import urllib.request
 
-DIST_NAME = "cn-skill-sync"
+DIST_NAME = "skillshuttle"
+LEGACY_DIST_NAME = "cn-skill-sync"  # package name before the v0.32.0 rename
 PYPI_JSON_URL = f"https://pypi.org/pypi/{DIST_NAME}/json"
-USER_AGENT = "askill (+https://github.com/yxdwind/agent-skill-manager)"
+USER_AGENT = "skillshuttle (+https://github.com/yxdwind/skillshuttle)"
 REQUEST_TIMEOUT_S = 8.0
-CHANGELOG_URL = "https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md"
+CHANGELOG_URL = "https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md"
+MIGRATION_HINT = (
+    f"{LEGACY_DIST_NAME} was renamed to {DIST_NAME} (v0.32.0) - migrate with "
+    f"`pip uninstall {LEGACY_DIST_NAME}` then `pip install {DIST_NAME}`; "
+    "the `askill` command keeps working as an alias"
+)
 
 
 class UpgradeError(RuntimeError):
@@ -73,11 +86,28 @@ def is_newer(latest: str, current: str) -> bool:
 # ---------------------------------------------------------------- install mode
 
 def installed_version() -> str | None:
-    """Version of the installed distribution; ``None`` when not installed."""
-    try:
-        return importlib.metadata.version(DIST_NAME)
-    except importlib.metadata.PackageNotFoundError:
-        return None
+    """Version of the installed distribution; ``None`` when not installed.
+
+    Looks for the canonical ``skillshuttle`` first, then the pre-rename
+    legacy ``cn-skill-sync``.
+    """
+    for candidate in (DIST_NAME, LEGACY_DIST_NAME):
+        try:
+            return importlib.metadata.version(candidate)
+        except importlib.metadata.PackageNotFoundError:
+            continue
+    return None
+
+
+def installed_dist_name() -> str | None:
+    """Which distribution provides the running code, canonical or legacy."""
+    for candidate in (DIST_NAME, LEGACY_DIST_NAME):
+        try:
+            importlib.metadata.distribution(candidate)
+            return candidate
+        except importlib.metadata.PackageNotFoundError:
+            continue
+    return None
 
 
 def _pkg_version() -> str | None:
@@ -95,19 +125,22 @@ def _pkg_version() -> str | None:
 
 
 def detect_install_mode() -> dict:
-    """Classify how the running askill was installed.
+    """Classify how the running skillshuttle was installed.
 
-    Returns ``{"mode", "version"}`` with ``mode`` one of:
+    Returns ``{"mode", "version", "dist"}`` with ``mode`` one of:
 
     - ``"editable"`` - PEP 660 editable install (source checkout)
     - ``"pip"``      - normal pip install; ``python -m pip`` is available
     - ``"no-pip"``   - environment without the pip module (uv tool venvs)
-    - ``"missing"``  - the distribution is not installed
+    - ``"missing"``  - neither distribution is installed
+
+    ``dist`` carries the distribution name that was found (``skillshuttle``
+    or the legacy ``cn-skill-sync``), or ``None``.
     """
-    try:
-        dist = importlib.metadata.distribution(DIST_NAME)
-    except importlib.metadata.PackageNotFoundError:
-        return {"mode": "missing", "version": None}
+    dist_name = installed_dist_name()
+    if dist_name is None:
+        return {"mode": "missing", "version": None, "dist": None}
+    dist = importlib.metadata.distribution(dist_name)
 
     raw = dist.read_text("direct_url.json")
     direct: dict = {}
@@ -120,10 +153,10 @@ def detect_install_mode() -> dict:
             pass
     version: str = dist.version
     if direct.get("dir_info", {}).get("editable"):
-        return {"mode": "editable", "version": _pkg_version() or version}
+        return {"mode": "editable", "version": _pkg_version() or version, "dist": dist_name}
     if importlib.util.find_spec("pip") is None:
-        return {"mode": "no-pip", "version": version}
-    return {"mode": "pip", "version": version}
+        return {"mode": "no-pip", "version": version, "dist": dist_name}
+    return {"mode": "pip", "version": version, "dist": dist_name}
 
 
 # ---------------------------------------------------------------- PyPI

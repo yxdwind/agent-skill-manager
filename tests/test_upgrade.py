@@ -1,4 +1,4 @@
-"""Tests for ``askill upgrade`` (self-upgrade from PyPI).
+"""Tests for ``skillshuttle upgrade`` (self-upgrade from PyPI; ``askill`` alias).
 
 Network is never touched: PyPI responses and the install-mode probe are
 stubbed; the pip command is built, not run.
@@ -52,11 +52,20 @@ def _patch_dist(monkeypatch, dist):
     monkeypatch.setattr(importlib.metadata, "distribution", lambda _name: dist)
 
 
+def _patch_dist_legacy(monkeypatch, dist):
+    """Only the legacy ``cn-skill-sync`` distribution is installed."""
+    def _lookup(name):
+        if name == up.DIST_NAME:
+            raise importlib.metadata.PackageNotFoundError
+        return dist
+    monkeypatch.setattr(importlib.metadata, "distribution", _lookup)
+
+
 def test_detect_mode_missing(monkeypatch):
     def _raise(_name):
         raise importlib.metadata.PackageNotFoundError
     monkeypatch.setattr(importlib.metadata, "distribution", _raise)
-    assert up.detect_install_mode() == {"mode": "missing", "version": None}
+    assert up.detect_install_mode() == {"mode": "missing", "version": None, "dist": None}
 
 
 def test_detect_mode_editable(monkeypatch):
@@ -139,7 +148,7 @@ def test_fetch_latest_version_bad_payload_raises(monkeypatch):
 
 def test_build_pip_command_exact_argv():
     assert up.build_pip_command("/some/python") == [
-        "/some/python", "-m", "pip", "install", "--upgrade", "cn-skill-sync",
+        "/some/python", "-m", "pip", "install", "--upgrade", "skillshuttle",
     ]
 
 
@@ -166,7 +175,7 @@ def _ns(**kwargs):
 def test_cli_check_reports_update_available(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "9.9.9")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     rc = cli._cmd_upgrade(_ns(check=True))
     out = capsys.readouterr().out
     assert rc == 0
@@ -176,7 +185,7 @@ def test_cli_check_reports_update_available(monkeypatch, capsys):
 def test_cli_check_up_to_date(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.28.0")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     rc = cli._cmd_upgrade(_ns(check=True))
     out = capsys.readouterr().out
     assert rc == 0
@@ -186,7 +195,7 @@ def test_cli_check_up_to_date(monkeypatch, capsys):
 def test_cli_json_check(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "9.9.9")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     rc = cli._cmd_upgrade(_ns(check=True, json_mode=True))
     payload = json.loads(capsys.readouterr().out)
     assert rc == 0
@@ -200,7 +209,7 @@ def test_cli_json_check(monkeypatch, capsys):
 def test_cli_refuses_editable(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "9.9.9")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "editable", "version": "0.28.0"})
+                        lambda: {"mode": "editable", "version": "0.28.0", "dist": up.DIST_NAME})
     rc = cli._cmd_upgrade(_ns())
     out = capsys.readouterr().out
     assert rc == 1
@@ -210,17 +219,17 @@ def test_cli_refuses_editable(monkeypatch, capsys):
 def test_cli_no_pip_hints_uv(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "9.9.9")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "no-pip", "version": "0.28.0"})
+                        lambda: {"mode": "no-pip", "version": "0.28.0", "dist": up.DIST_NAME})
     monkeypatch.setattr(up, "uv_on_path", lambda: True)
     rc = cli._cmd_upgrade(_ns())
     out = capsys.readouterr().out
     assert rc == 1
-    assert "uv tool upgrade cn-skill-sync" in out
+    assert "uv tool upgrade skillshuttle" in out
 
 
 def test_cli_not_installed(monkeypatch, capsys):
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "missing", "version": None})
+                        lambda: {"mode": "missing", "version": None, "dist": None})
     rc = cli._cmd_upgrade(_ns())
     out = capsys.readouterr().out
     assert rc == 1
@@ -230,7 +239,7 @@ def test_cli_not_installed(monkeypatch, capsys):
 def test_cli_pip_upgrade_success(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "9.9.9")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     monkeypatch.setattr(up, "run_pip_upgrade", lambda: subprocess.CompletedProcess(
         [], 0, stdout="", stderr=""))
     rc = cli._cmd_upgrade(_ns(quiet=True))
@@ -242,14 +251,14 @@ def test_cli_pip_upgrade_success(monkeypatch, capsys):
 def test_cli_pip_upgrade_failure_prints_tail(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "9.9.9")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     monkeypatch.setattr(up, "run_pip_upgrade", lambda: subprocess.CompletedProcess(
         [], 1, stdout="", stderr="ERROR: locked askill.exe"))
     rc = cli._cmd_upgrade(_ns())
     out = capsys.readouterr().out
     assert rc == 1
     assert "locked askill.exe" in out
-    assert "close other askill processes" in out
+    assert "close other running processes" in out
 
 
 def test_cli_network_failure_hints_doctor(monkeypatch, capsys):
@@ -257,18 +266,94 @@ def test_cli_network_failure_hints_doctor(monkeypatch, capsys):
         raise up.UpgradeError("PyPI unreachable: boom")
     monkeypatch.setattr(up, "fetch_latest_version", _raise)
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     rc = cli._cmd_upgrade(_ns())
     out = capsys.readouterr().out
     assert rc == 1
     assert "PyPI unreachable" in out
-    assert "askill doctor" in out
+    assert "skillshuttle doctor" in out
 
 
 def test_cli_silent_when_up_to_date_and_quiet(monkeypatch, capsys):
     monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.28.0")
     monkeypatch.setattr(up, "detect_install_mode",
-                        lambda: {"mode": "pip", "version": "0.28.0"})
+                        lambda: {"mode": "pip", "version": "0.28.0", "dist": up.DIST_NAME})
     rc = cli._cmd_upgrade(_ns(quiet=True))
     assert rc == 0
     assert capsys.readouterr().out == ""
+
+
+# ------------------------------------------------------- rename (v0.32.0)
+
+def test_installed_dist_name_prefers_canonical(monkeypatch):
+    _patch_dist(monkeypatch, _FakeDist())
+    assert up.installed_dist_name() == up.DIST_NAME
+
+
+def test_installed_dist_name_falls_back_to_legacy(monkeypatch):
+    _patch_dist_legacy(monkeypatch, _FakeDist(version="0.31.0"))
+    assert up.installed_dist_name() == up.LEGACY_DIST_NAME
+
+
+def test_detect_mode_reports_legacy_dist(monkeypatch):
+    _patch_dist_legacy(monkeypatch, _FakeDist(version="0.31.0"))
+    monkeypatch.setattr(
+        importlib.util, "find_spec",
+        lambda name: object() if name == "pip" else None)
+    info = up.detect_install_mode()
+    assert info["mode"] == "pip"
+    assert info["dist"] == up.LEGACY_DIST_NAME
+
+
+def test_cli_legacy_install_gets_migration_hint(monkeypatch, capsys):
+    """Legacy cn-skill-sync installs must not pip-upgrade in place."""
+    monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.32.0")
+    monkeypatch.setattr(up, "detect_install_mode", lambda: {
+        "mode": "pip", "version": "0.31.0", "dist": up.LEGACY_DIST_NAME})
+    monkeypatch.setattr(up, "run_pip_upgrade", lambda: subprocess.CompletedProcess(
+        [], 0, stdout="", stderr=""))  # must never be reached
+    rc = cli._cmd_upgrade(_ns())
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "cn-skill-sync was renamed to skillshuttle" in out
+    assert "pip uninstall cn-skill-sync" in out
+
+
+def test_cli_legacy_json_payload_action(monkeypatch, capsys):
+    monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.32.0")
+    monkeypatch.setattr(up, "detect_install_mode", lambda: {
+        "mode": "pip", "version": "0.31.0", "dist": up.LEGACY_DIST_NAME})
+    rc = cli._cmd_upgrade(_ns(json_mode=True))
+    payload = json.loads(capsys.readouterr().out)
+    assert rc == 1
+    assert payload["action"] == "rename-migrate"
+
+
+def test_cli_legacy_check_mentions_rename(monkeypatch, capsys):
+    monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.32.0")
+    monkeypatch.setattr(up, "detect_install_mode", lambda: {
+        "mode": "pip", "version": "0.31.0", "dist": up.LEGACY_DIST_NAME})
+    rc = cli._cmd_upgrade(_ns(check=True))
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "renamed" in out
+
+
+def test_cli_legacy_up_to_date_still_reports_clean(monkeypatch, capsys):
+    monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.31.0")
+    monkeypatch.setattr(up, "detect_install_mode", lambda: {
+        "mode": "pip", "version": "0.31.0", "dist": up.LEGACY_DIST_NAME})
+    rc = cli._cmd_upgrade(_ns())
+    out = capsys.readouterr().out
+    assert rc == 0
+    assert "up to date" in out
+
+
+def test_cli_legacy_editable_still_gets_git_pull(monkeypatch, capsys):
+    monkeypatch.setattr(up, "fetch_latest_version", lambda timeout=8.0: "0.32.0")
+    monkeypatch.setattr(up, "detect_install_mode", lambda: {
+        "mode": "editable", "version": "0.31.0", "dist": up.LEGACY_DIST_NAME})
+    rc = cli._cmd_upgrade(_ns())
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "git pull" in out

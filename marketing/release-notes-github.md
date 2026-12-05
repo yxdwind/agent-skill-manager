@@ -24,7 +24,7 @@
 - `askill watch` (Windows): the backend is rewritten as OVERLAPPED ReadDirectoryChangesW. The old blocking design could silently drop a change twice: between opening the directory and the reader thread's first read (a startup window that widens under load), and inside the post-wait debounce absorb (a change landing there was cleared). A 60-round stress loop measured 11 lost events -> 0 after the rewrite.
 - Mechanically: the async read is issued synchronously at creation (the watch is armed before the constructor returns), wait() blocks on the kernel manual-reset event set by IO completion (no Python set/clear race), and a monotonic counter keeps the consume semantics.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---
@@ -37,7 +37,7 @@ Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANG
 ### Fix
 - `askill status`: when the product matrix no longer fits the terminal (15 products squeezed the status column into unreadable 6-character cells), the table now switches to a grouped vertical layout — one block per skill, products grouped by state (ok / manual / n-a / conflict / missing), full names never truncated, wrapped to the terminal width. Wide terminals keep the classic matrix; `--json` output is unchanged.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---
@@ -52,7 +52,7 @@ Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANG
 - `askill doctor` now names the dead links per product, and its broken-links check points at both escape hatches (relink via `askill sync`, remove stale via `askill sync --gc`).
 - `askill get` accepts a local skill directory (stdout / `--dir` / `--list`), same read-only semantics as the repo flow.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---
@@ -67,7 +67,7 @@ Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANG
 - `askill rollback <skill> [--list]`: every `askill update` now snapshots the outgoing version to `~/.agents/.askill-versions/` (outside central, invisible to inventory) before replacing it — a failed update no longer loses the skill. Rollback restores and re-syncs, consuming the snapshot.
 - README numbers now carry their cohort/reproduce command.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---
@@ -81,7 +81,7 @@ Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANG
 - One command answering "why is askill misbehaving here": git availability, configured proxies (git config + env) with a live TCP reachability probe (the unreachable-local-proxy failure behind most install-from-GitHub reports), central repo state including orphan tracking entries, per-product link health (broken links, real dirs shadowing central skills), and settings.json lock detection.
 - Strictly read-only. `--json` for bug reports (the bug template now asks for it). Exit 1 only on FAIL-severity findings.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---
@@ -97,7 +97,7 @@ Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANG
 - Git clone failures now name the cause: a configured-but-down local proxy (Clash/v2rayN global gitconfig — a daily reality for domestic users) prints targeted hints with the escape hatch instead of raw stderr.
 - Trust infrastructure: Dependabot, CodeQL (weekly), Contributor Covenant, bug/feature/audit-false-positive issue templates.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---
@@ -113,7 +113,7 @@ Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANG
 - `askill-ops`: a skill that teaches agents to drive askill end to end, published at yxdwind/skills (install: `askill install yxdwind/skills@askill-ops`).
 - Competitive teardown of 8 peer projects: docs/competitive-research-2026-11.md.
 
-Full changelog: https://github.com/yxdwind/agent-skill-manager/blob/master/CHANGELOG.md
+Full changelog: https://github.com/yxdwind/skillshuttle/blob/master/CHANGELOG.md
 ```
 
 ---

@@ -48,7 +48,7 @@ remind you if you forget the type prefix.
 
 ```sh
 # clone + editable install with dev tooling (ruff, mypy, commitizen)
-git clone git@github.com:yxdwind/agent-skill-manager.git
+git clone git@github.com:yxdwind/skillshuttle.git
 cd agent-skill-manager
 pip install -e ".[dev]"
 

@@ -1,7 +1,7 @@
 from setuptools import setup, find_packages
 
 setup(
-    name="cn-skill-sync",
+    name="skillshuttle",
     version="0.8.0",
     description="Cross-platform skill management for domestic AI agent products",
     long_description=open("README.md", encoding="utf-8").read(),
@@ -19,6 +19,7 @@ setup(
     ],
     entry_points={
         "console_scripts": [
+            "skillshuttle=agent_skill_manager.controllers.cli:main",
             "askill=agent_skill_manager.controllers.cli:main",
         ],
     },

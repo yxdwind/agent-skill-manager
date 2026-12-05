@@ -24,14 +24,14 @@
 安装：
 
 ```bash
-pip install cn-skill-sync        # PyPI 已上线（包名是 cn-skill-sync，命令是 askill）
+pip install skillshuttle        # v0.32.0 起包名/仓库/命令统一（askill 为别名）
 # 或者装开发版：
-git clone https://github.com/yxdwind/agent-skill-manager && cd agent-skill-manager && pip install -e .
+git clone https://github.com/yxdwind/skillshuttle && cd skillshuttle && pip install -e .
 ```
 
-项目与智谱 GLM-5.2 结对开发，GitHub Actions 三平台 CI，489 个测试，MIT 开源。
+项目与智谱 GLM-5.2 结对开发，GitHub Actions 三平台 CI，497 个测试，MIT 开源。
 
-仓库：**https://github.com/yxdwind/agent-skill-manager**
+仓库：**https://github.com/yxdwind/skillshuttle**
 
 特别想听 AutoClaw 用户的反馈：你们的 skill 目录里现在躺了几个 skill？sync 的时候有没有遇到异常情况？有产品想让我优先适配的也可以提。
 
@@ -39,7 +39,7 @@ git clone https://github.com/yxdwind/agent-skill-manager && cd agent-skill-manag
 
 ## 版本 B：群聊短版（100 字内）
 
-分享个自研开源小工具：写 AutoClaw skill 的朋友如果同时用 Kimi/Trae/Qoder 这些，可以试试 agent-skill-manager（`askill`）——`~/.agents/skills/` 当中央仓库，`askill sync` 一条命令 junction 同步到 15 个国产 AI Agent，改一处全端生效。还带个 skill 安全评测（防止装到提示注入/危险脚本的坏 skill）。开源 MIT：https://github.com/yxdwind/agent-skill-manager 求反馈+star 🙏
+分享个自研开源小工具：写 AutoClaw skill 的朋友如果同时用 Kimi/Trae/Qoder 这些，可以试试 agent-skill-manager（`askill`）——`~/.agents/skills/` 当中央仓库，`askill sync` 一条命令 junction 同步到 15 个国产 AI Agent，改一处全端生效。还带个 skill 安全评测（防止装到提示注入/危险脚本的坏 skill）。开源 MIT：https://github.com/yxdwind/skillshuttle 求反馈+star 🙏
 
 ---
 

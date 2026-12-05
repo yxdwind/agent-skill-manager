@@ -1,6 +1,6 @@
 # 我和 GLM-5.2 做了一个管住 11 个国产 AI Agent 技能的同步工具
 
-> 本文是我在稀土掘金 **Vibe Work** 的参赛作品说明。项目完全开源：**[yxdwind/agent-skill-manager](https://github.com/yxdwind/agent-skill-manager)**，MIT 协议，由我与智谱 **GLM-5.2** 结对开发。
+> 本文是我在稀土掘金 **Vibe Work** 的参赛作品说明。项目完全开源：**[yxdwind/skillshuttle](https://github.com/yxdwind/skillshuttle)**，MIT 协议，由我与智谱 **GLM-5.2** 结对开发。
 
 ![Demo](./demo.svg)
 
@@ -67,7 +67,7 @@ skill 本质上是"给 AI 的指令 + 可执行脚本"，装一个来路不明�
 ## 体验方式
 
 ```bash
-git clone https://github.com/yxdwind/agent-skill-manager
+git clone https://github.com/yxdwind/skillshuttle
 cd agent-skill-manager
 pip install -e .
 
@@ -82,4 +82,4 @@ askill sync          # 一键同步
 
 Vibe Coding 的争论常常停留在"AI 能不能写代码"。这个项目给我的答案是：**AI 能写代码，但分发、安全、跨产品一致性这些"工程脏活"，恰恰是 AI 协作最出彩的地方**——前提是你把需求说清楚，把验收标准（测试 + CI）搭好。
 
-工具地址：**[github.com/yxdwind/agent-skill-manager](https://github.com/yxdwind/agent-skill-manager)** ，觉得有用请给个 star ⭐
+工具地址：**[github.com/yxdwind/skillshuttle](https://github.com/yxdwind/skillshuttle)** ，觉得有用请给个 star ⭐

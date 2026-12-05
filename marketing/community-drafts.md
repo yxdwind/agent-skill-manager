@@ -28,7 +28,7 @@
 
 ```markdown
 ---
-如果你也在多个国产 AI Agent 产品之间同步技能，`pip install cn-skill-sync`
+如果你也在多个国产 AI Agent 产品之间同步技能，`pip install skillshuttle`
 一条命令把 ~/.agents/skills 变成唯一事实源。
 
 中文用户群：扫码加入（二维码见 GitHub README），报故障请带

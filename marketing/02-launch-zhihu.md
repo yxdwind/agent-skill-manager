@@ -22,7 +22,7 @@
 
 我的第一反应是工程上的老思路：中央仓库 + 分发。`~/.agents/skills/` 放一份真身，其他全是链接，改一处全生效。
 
-把这个思路做成了开源工具 **agent-skill-manager**（`pip install cn-skill-sync`），两个月迭代下来：
+把这个思路做成了开源工具 **skillshuttle**（`pip install skillshuttle`），两个月迭代下来：
 
 - 15 个国产产品全量支持，AutoClaw / Kimi / MiniMax / WorkBuddy / Trae / DuMate / CodeBuddy / Comate / Qoder / QwenWork / 豆包工作 / ZCode 都在
 - `askill watch` 事件驱动监听，保存后约 0.4 秒全端同步（Windows 用 junction 不需要管理员权限，链接失败自动降级复制）
@@ -39,7 +39,7 @@
 
 现在我改 skill 就是：改文件 → 保存 → 0.4 秒后 15 个产品同时是新版本。回不去手动同步的时代了。
 
-GitHub 搜 **yxdwind/agent-skill-manager**，MIT 开源，纯 Python 标准库零依赖，288 个测试三平台 CI。觉得有用点个 star，也欢迎在 issue 里告诉我你用的产品没被覆盖，这就是这个项目最需要的输入。
+GitHub 搜 **yxdwind/skillshuttle**，MIT 开源，纯 Python 标准库零依赖，288 个测试三平台 CI。觉得有用点个 star，也欢迎在 issue 里告诉我你用的产品没被覆盖，这就是这个项目最需要的输入。
 
 ---
 

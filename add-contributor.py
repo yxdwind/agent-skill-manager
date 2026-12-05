@@ -79,4 +79,4 @@ print("\n=== 提交结果 ===")
 run('git log --oneline -3 --format="%h | %an <%ae> | %s"')
 
 print("\n等待 GitHub 刷新 Contributors 页面（可能需要几分钟到几小时）")
-print(f"查看: https://github.com/yxdwind/agent-skill-manager/graphs/contributors")
+print(f"查看: https://github.com/yxdwind/skillshuttle/graphs/contributors")

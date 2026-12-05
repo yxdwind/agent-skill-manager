@@ -25,7 +25,7 @@
 核心设计一句话：`~/.agents/skills/` 放唯一一份真身，其他所有产品目录全是指向它的链接。
 
 ```bash
-pip install cn-skill-sync
+pip install skillshuttle
 askill status    # 看看你的技能散落在几端
 askill sync      # 收拢到中央仓库并分发
 askill watch     # 以后改一处，0.4 秒内全端同步
@@ -110,12 +110,12 @@ skill 不只是文档。SKILL.md 的正文会改变 agent 的行为，`scripts/`
 如果你也同时在用两三个以上的国产 AI Agent，值得花一分钟试试：
 
 ```bash
-pip install cn-skill-sync
+pip install skillshuttle
 askill status    # 看看你的技能散落在几端
 askill sync      # 收拢
 askill watch     # 以后改一处，全同步
 ```
 
-GitHub：**yxdwind/agent-skill-manager**（觉得有用的话求个 star，这对我很重要）
+GitHub：**yxdwind/skillshuttle**（觉得有用的话求个 star，这对我很重要）
 
 欢迎提 issue：你用的产品不在列表里？某个产品的路径变了？frontmatter 又加新要求了？这类一线信息对项目最有价值，也是这个工具能覆盖全的前提。

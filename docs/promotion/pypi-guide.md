@@ -1,6 +1,6 @@
 # PyPI 上架：已完成（2026-09-21）
 
-> **cn-skill-sync 0.7.0 已上线**：https://pypi.org/project/cn-skill-sync/
+> **skillshuttle 0.7.0 已上线**：https://pypi.org/project/skillshuttle/
 > 首发已完成；以下为后续发版参考。
 
 

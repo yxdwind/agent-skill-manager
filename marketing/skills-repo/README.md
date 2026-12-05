@@ -6,8 +6,8 @@ from the [skills.sh](https://skills.sh) ecosystem and the
 
 ## Install
 
-With [agent-skill-manager](https://github.com/yxdwind/agent-skill-manager)
-(`pip install cn-skill-sync`) - installs into the central repo and syncs to 15
+With [agent-skill-manager](https://github.com/yxdwind/skillshuttle)
+(`pip install skillshuttle`) - installs into the central repo and syncs to 15
 Chinese AI agent products in one step:
 
 ```bash

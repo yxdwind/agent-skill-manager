@@ -15,7 +15,7 @@
 
 给三层解法：
 1. 手动：遵循 `~/.agents/skills/` 通用约定（部分工具原生扫描）
-2. 工具：自荐 agent-skill-manager（PyPI 包名 `cn-skill-sync`，命令 `askill`；中央仓库 + junction 分发 + audit 评分），给安装命令和一个使用场景
+2. 工具：自荐 agent-skill-manager（PyPI 包名 `skillshuttle`，命令 `askill`；中央仓库 + junction 分发 + audit 评分），给安装命令和一个使用场景
 3. 习惯：把 skill 当代码管理（git 版本化、写清 description 触发条件）
 
 结尾：附仓库链接 + "亲测管理 29 个 skill"。
@@ -49,6 +49,6 @@
 ## 通用注意事项
 
 - 不要新号直接发链接（降权），账号有历史回答最好
-- 数据要真实：写"我管理了 29 个 skill""489 个测试"这类可验证细节，比形容词可信（**发文前用 `askill list` 核对 skill 数、`pytest -q` 核对测试数**）
+- 数据要真实：写"我管理了 29 个 skill""497 个测试"这类可验证细节，比形容词可信（**发文前用 `askill list` 核对 skill 数、`pytest -q` 核对测试数**）
 - 每个答案结尾一句话引导："工具开源在 GitHub，搜索 agent-skill-manager 或直接点我主页"
 - 若答案被踩/被删：立刻停发同模板 2 周，换纯干货版（去掉工具名，只在个人简介挂链接）

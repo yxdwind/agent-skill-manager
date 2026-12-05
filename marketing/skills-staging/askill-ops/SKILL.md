@@ -22,8 +22,8 @@ description_zh: |
 
 # askill Ops
 
-Drive the `askill` CLI (from [agent-skill-manager](https://github.com/yxdwind/agent-skill-manager),
-`pip install cn-skill-sync`) to manage skills across 15 Chinese AI agent
+Drive the `askill` CLI (from [agent-skill-manager](https://github.com/yxdwind/skillshuttle),
+`pip install skillshuttle`) to manage skills across 15 Chinese AI agent
 products. The model: `~/.agents/skills/` is the single source of truth;
 every product directory is a link to it.
 

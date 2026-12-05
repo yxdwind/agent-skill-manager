@@ -13,7 +13,7 @@
 | 近 30 天 / 日均 | 1,023 / 36.5 | 同上 |
 | 月度分布 | 9月 465 · 10月 1,814 · 11月(至14日) 794 | 同上 |
 | 单日峰值 | 245（11-13） | 恰为 0.23/0.24/0.25 三版本发布日 → **峰值由发版自测驱动，非自然增长** |
-| skills.sh 收录 | 1 skill / 2 installs | `skills.sh/yxdwind/agent-skill-manager` |
+| skills.sh 收录 | 1 skill / 2 installs | `skills.sh/yxdwind/skillshuttle` |
 | 发版节奏 | 25 releases / 53 天 | 0.7.0 (9-21) → 0.25.0 (11-13) |
 | 产品 / 命令 / 测试 | 15 / 21 / 396 | `askill products` · `grep -c add_parser` · `pytest -q` |
 | 上游国产覆盖 | npx skills 9 行；DSH 7 行 | `scripts/check_upstream_paths.py` 对 2026-11-15 快照 |
@@ -23,7 +23,7 @@
 
 ```bash
 # GitHub
-curl -s https://api.github.com/repos/yxdwind/agent-skill-manager \
+curl -s https://api.github.com/repos/yxdwind/skillshuttle \
   | python -c "import json,sys; d=json.load(sys.stdin); print(d['stargazers_count'], d['forks_count'], d['open_issues_count'])"
 
 # PyPI 下载量（recent 含镜像，overall 可取 without_mirrors）

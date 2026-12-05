@@ -80,18 +80,18 @@ Kimi 的主目录是 `~/.config/agents/skills/`，但它还会扫描 `~/.kimi-co
 
 老实说，手维护一张表必死——产品一改名就烂。所以这张表在 askill 里不是文档，是代码：`products.py` 里 250 行声明式定义（路径、平台矩阵、frontmatter 要求、共享目录、settings 开关），外加 400 多行一致性测试锁，每次 CI 都会验证声明完整、行为和声明一致。新增产品只改一个文件，测试自动覆盖。
 
-发现表里哪条和你的机器对不上了？两个入口：直接提 [issue](https://github.com/yxdwind/agent-skill-manager/issues/new?template=new-product-support.md)（有现成模板，填产品名和路径就行），或者自己顺手改了提 PR——路径这种事，一线用户的实测比我的推断值钱。
+发现表里哪条和你的机器对不上了？两个入口：直接提 [issue](https://github.com/yxdwind/skillshuttle/issues/new?template=new-product-support.md)（有现成模板，填产品名和路径就行），或者自己顺手改了提 PR——路径这种事，一线用户的实测比我的推断值钱。
 
 ## 收尾
 
 如果你同时在用两三个以上的国产 AI Agent，这张表配合工具用价值最大：
 
 ```bash
-pip install cn-skill-sync
+pip install skillshuttle
 askill status    # 看你的技能散落在几端
 askill sync      # 收拢到 ~/.agents/skills 并分发
 ```
 
-GitHub：**yxdwind/agent-skill-manager**（MIT，零依赖，300 多个测试三平台 CI，具体数字以仓库 badge 为准）。
+GitHub：**yxdwind/skillshuttle**（MIT，零依赖，300 多个测试三平台 CI，具体数字以仓库 badge 为准）。
 
 觉得这张表有用的话，收藏加 star，下一个产品适配时你会第一时间看到更新。

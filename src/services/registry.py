@@ -27,7 +27,7 @@ import urllib.request
 from pathlib import Path
 
 SKILLS_SH_API = "https://skills.sh/api/search"
-USER_AGENT = "askill (+https://github.com/yxdwind/agent-skill-manager)"
+USER_AGENT = "askill (+https://github.com/yxdwind/skillshuttle)"
 REQUEST_TIMEOUT_S = 15
 
 # owner/repo or owner/repo@skill - the drive-letter colon of Windows paths

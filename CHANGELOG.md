@@ -10,6 +10,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Changed
+
+- **rename**: the project is now `skillshuttle` everywhere - PyPI package `cn-skill-sync` -> `skillshuttle`, GitHub repo `agent-skill-manager` -> [`yxdwind/skillshuttle`](https://github.com/yxdwind/skillshuttle) (old URLs 301-redirect), and the CLI gains a primary `skillshuttle` command with `askill` kept as a permanent alias entry point (same function, so old docs, skills.sh listings and muscle memory keep working); the import package stays `agent_skill_manager` (deliberate, avoids churn with no user benefit)
+- **upgrade**: `skillshuttle upgrade` detects machines still running the legacy `cn-skill-sync` distribution and prints a two-step migration (`pip uninstall cn-skill-sync` then `pip install skillshuttle`) instead of upgrading in place - both distributions would otherwise register the same console scripts; editable installs still get the `git pull` answer, and `--check` mentions the rename
+- **completion**: the shipped shell-completion scripts (bash/zsh/fish) still complete the `askill` alias form; `skillshuttle` completion lands in a follow-up
+
+### Deprecated
+
+- the `cn-skill-sync` PyPI package is frozen at 0.31.0 and receives no further releases; install `skillshuttle` instead (PyPI metadata cannot be edited post-upload, so the old project page keeps its old description)
+
 ## v0.31.0 (2026-12-03)
 
 ### Added

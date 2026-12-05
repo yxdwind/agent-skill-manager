@@ -1,19 +1,19 @@
 <div align="center">
 
-<img src="docs/logo.png" alt="Agent Skill Manager logo" width="140"/>
+<img src="docs/logo.png" alt="Skillshuttle logo" width="140"/>
 
-# Agent Skill Manager
+# Skillshuttle
 
 [English](README.en.md) | [简体中文](README.md)
 
-> **Package name ≠ repo name (intentional)**: the PyPI package is **`cn-skill-sync`** while the GitHub repo is **`agent-skill-manager`** — i.e. "install `cn-skill-sync`, source lives in `agent-skill-manager`". The `agent-skill-manager` name on PyPI is already taken by another project, and PyPI names cannot be transferred, so the package name stays `cn-skill-sync`. Every `pip install` below uses `cn-skill-sync`.
+> **Three names unified as skillshuttle since v0.32.0**: the PyPI package, the GitHub repo and the CLI command now share one name (`askill` stays as a permanent alias). The package was `cn-skill-sync` before (frozen at v0.31.0) and the repo was `agent-skill-manager` (old links 301-redirect).
 >
-> ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install cn-skill-sync`; the command it provides is called `askill`.
+> ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install skillshuttle`; the command is `skillshuttle` (the `askill` alias also works).
 
-[![CI](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/agent-skill-manager/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-489-22c55e)](tests/)
-[![skills.sh](https://skills.sh/b/yxdwind/agent-skill-manager)](https://skills.sh/yxdwind/agent-skill-manager)
+[![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-497-22c55e)](tests/)
+[![skills.sh](https://skills.sh/b/yxdwind/skillshuttle)](https://skills.sh/yxdwind/skillshuttle)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
-[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/agent-skill-manager)
+[![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/skillshuttle)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?logo=opensourceinitiative&logoColor=white)](LICENSE)
 [![Products](https://img.shields.io/badge/Products-15%20supported-8b5cf6)](#supported-products)
 
@@ -103,18 +103,18 @@ In one sentence: the other tool's main scenario is **discovering, downloading an
 
 | Concept | Value | Note |
 |---------|-------|------|
-| GitHub repo | `yxdwind/agent-skill-manager` | source |
-| PyPI package | `cn-skill-sync` | `pip install cn-skill-sync` |
+| GitHub repo | `yxdwind/skillshuttle` | source |
+| PyPI package | `skillshuttle` (since v0.32.0; `cn-skill-sync` before) | `pip install skillshuttle` |
 | Python package | `agent_skill_manager` | maps to `src/`, used for imports |
-| CLI command | `askill` | available after install; **an unrelated package named `askill` also exists on PyPI** |
+| CLI command | `skillshuttle` (alias: `askill`, both entry points install) | available after install; **an unrelated package named `askill` also exists on PyPI** |
 | Same-name PyPI package | `agent-skill-manager` (`sm`) | a different, dormant international project |
 
 ```bash
 # Install from PyPI (recommended)
-pip install cn-skill-sync
+pip install skillshuttle
 
 # Development install
-cd agent-skill-manager
+cd skillshuttle
 pip install -e .
 
 # If pip hits TLS certificate issues
@@ -131,7 +131,7 @@ npx skills add yxdwind/skills@skill-doctor
 npx skills add yxdwind/skills@sync-troubleshoot
 ```
 
-> The root `SKILL.md` of `yxdwind/agent-skill-manager` is a **meta skill** that
+> The root `SKILL.md` of `yxdwind/skillshuttle` is a **meta skill** that
 > tells an agent this tool exists — it is not a day-to-day capability. For
 > agent-driven skill management, install [`askill-ops`](https://github.com/yxdwind/skills):
 > `askill install yxdwind/skills@askill-ops`.
@@ -312,7 +312,7 @@ agent-skill-manager/
 │   └── utils/                  # filesystem.py (cross-platform file ops)
 │                               # watcher.py (native fs events: inotify/kqueue/ReadDirectoryChangesW)
 ├── .github/ISSUE_TEMPLATE/     # new-product support request (user files it, supported within a week)
-└── tests/                      # 489 tests (36 files, excerpt below)
+└── tests/                      # 497 tests (36 files, excerpt below)
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py
@@ -372,7 +372,7 @@ Install-mode aware (PEP 610 `direct_url.json`):
 
 - **pip install**: upgrades in place; open a **new terminal** afterwards (the running process keeps the old code)
 - **editable/source install**: refused with a `git pull` hint (the checkout *is* the running code; `--check` still works)
-- **pip-less environments** (uv tool venvs): hints `uv tool upgrade cn-skill-sync`
+- **pip-less environments** (uv tool venvs): hints `uv tool upgrade skillshuttle`
 
 Windows note: the running askill.exe is replaced via pip's rename handling (pip >= 21.1); if a file lock is reported, close other askill processes and retry.
 
@@ -458,7 +458,7 @@ Edit `src/config/products.py` and append to the `PRODUCTS` list:
 
 Once declared, sync/status/watch behavior, frontmatter validation and the consistency assertions in `tests/test_matrix.py` all cover the new product automatically - no other code changes needed.
 
-The full onboarding flow (per-platform verification checklist and release steps) lives in [docs/onboarding-new-product.md](docs/onboarding-new-product.md) - the goal is supporting a new product within one week of its launch. Users can also file a [new-product support request](https://github.com/yxdwind/agent-skill-manager/issues/new?template=new-product-support.md) directly.
+The full onboarding flow (per-platform verification checklist and release steps) lives in [docs/onboarding-new-product.md](docs/onboarding-new-product.md) - the goal is supporting a new product within one week of its launch. Users can also file a [new-product support request](https://github.com/yxdwind/skillshuttle/issues/new?template=new-product-support.md) directly.
 
 ### Run Tests
 
@@ -504,7 +504,7 @@ Commits (via commitizen) and requires `ruff check src tests` + `mypy src` +
 - [manage-my-skills](https://github.com/hchcx/manage-my-skills) — cross-platform skill manager for 20+ international products
 - [awesome-agent-skills](https://github.com/libukai/awesome-agent-skills) — the ultimate Agent Skills guide
 - [skills CLI](https://www.npmjs.com/package/skills) — npm-based agent skills package manager
-- [skill-creator](https://github.com/yxdwind/agent-skill-manager) — skill authoring reference
+- [skill-creator](https://github.com/yxdwind/skillshuttle) — skill authoring reference
 
 ## Contributors
 
