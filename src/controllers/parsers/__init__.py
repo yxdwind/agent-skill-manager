@@ -16,8 +16,17 @@ __all__ = ["build_parser"]
 
 
 def build_parser(product_count: int) -> argparse.ArgumentParser:
+    # v1.0.0 rebrand: the usage line follows the entry point that actually ran
+    # (``skillshuttle`` primary, ``askill`` alias); anything else - tests,
+    # ``python -m agent_skill_manager``, direct script runs - shows the
+    # primary brand instead of an interpreter/module name.
+    import os
+    import sys
+
+    stem = os.path.splitext(os.path.basename(sys.argv[0]))[0] if sys.argv and sys.argv[0] else ""
+    prog = stem if stem in ("skillshuttle", "askill") else "skillshuttle"
     parser = argparse.ArgumentParser(
-        prog="askill",
+        prog=prog,
         description=(
             "Skillshuttle - Cross-platform skill management for "
             f"{product_count} domestic AI agent products."
