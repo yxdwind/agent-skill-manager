@@ -9,6 +9,7 @@
 > **Three names unified as skillshuttle since v1.0.0**: the PyPI package, the GitHub repo and the CLI command now share one name (`askill` stays as a permanent alias). The package was `cn-skill-sync` before (frozen at v0.31.0) and the repo was `agent-skill-manager` (old links 301-redirect).
 >
 > ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install skillshuttle`; the command is `skillshuttle` (the `askill` alias also works).
+> 📦 **Upgrading from 0.x**: full guide at [docs/upgrade-to-1.0.md](docs/upgrade-to-1.0.md) (TL;DR: `pip uninstall cn-skill-sync` → `pip install skillshuttle`, zero data loss).
 
 [![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-497-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/skillshuttle)](https://skills.sh/yxdwind/skillshuttle)

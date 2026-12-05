@@ -9,6 +9,7 @@
 > **v1.0.0 起三名统一为 skillshuttle**：PyPI 包、GitHub 仓库、CLI 命令同名（`askill` 保留为永久别名）。此前包名为 `cn-skill-sync`（v0.31.0 及更早，已冻结）、仓库为 `agent-skill-manager`（旧链接自动 301 重定向）。
 >
 > ⚠️ **不要 `pip install askill`**——PyPI 上的 `askill` 是另一个不相关的项目。本项目安装用 `pip install skillshuttle`，装完的命令叫 `skillshuttle`（`askill` 别名同时可用）。
+> 📦 **0.x 老用户升级到 1.x**：完整指南见 [docs/upgrade-to-1.0.md](docs/upgrade-to-1.0.md)（TL;DR：`pip uninstall cn-skill-sync` → `pip install skillshuttle`，技能与配置零丢失）。
 
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/skillshuttle)
