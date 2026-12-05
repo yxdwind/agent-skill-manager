@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "skillshuttle"
-version = "1.0.2"
+version = "1.1.0"
 description = "Skillshuttle - cross-platform skill manager for 14 domestic AI agent products (command: skillshuttle, legacy alias: askill; formerly cn-skill-sync)"
 readme = "README.md"
 license = {text = "MIT"}
@@ -167,7 +167,7 @@ allowed-confusables = [
 # bump version + regenerate CHANGELOG.md in lockstep.
 [tool.commitizen]
 name = "cz_conventional_commits"
-version = "1.0.2"
+version = "1.1.0"
 tag_format = "v$version"
 version_files = [
     "pyproject.toml",
