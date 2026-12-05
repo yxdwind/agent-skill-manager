@@ -491,6 +491,19 @@ Usage:
                                      skills.sh shorthand (owner/repo,
                                      owner/repo@skill, skills.sh URL).
                                      Spec + security checks run by default
+    skillshuttle bundle [--output FILE]   Export a manifest for team / multi-machine sync
+        [--external-only]            Only git-sourced skills
+    skillshuttle get <source> [--dir]     Preview a skill without installing it
+        [--list]                    List the skills a repo offers
+    skillshuttle doctor [--fix]           Diagnose the environment and the repository
+        [--apply]                   With --fix: run the automatic repairs
+    skillshuttle rollback [skill-name]     Restore the pre-update snapshot of a skill
+        [--list]                    List the skills that have a snapshot
+    skillshuttle remove <skill-name>       Remove a skill from all products
+    skillshuttle pack <skill-name>         Package a skill as .zip for DuMate
+    skillshuttle adopt <platform|all> [skill]  Adopt skills from one platform (or
+                                     every product) into the central repo
+    skillshuttle audit [skill-name]        Security audit of skill(s) in central repo
     skillshuttle search <query> [--install N]  Search skills.sh; N installs that result
     skillshuttle new <name>                Scaffold a new skill (frontmatter
         [--target short] [--minimal] prefilled from product requirements)
@@ -498,21 +511,17 @@ Usage:
         [--push] [--root] [--create] (default: dry run, additive subdir)
     skillshuttle verify [skill-name]       Check skills against the agentskills.io spec
                                      plus per-product frontmatter requirements
-    skillshuttle remove <skill-name>       Remove a skill from all products
-    skillshuttle pack <skill-name>         Package a skill as .zip for DuMate
-    skillshuttle adopt <platform|all> [skill]  Adopt skills from one platform (or
-                                     every product) into the central repo
-    skillshuttle audit [skill-name]        Security audit of skill(s) in central repo
     skillshuttle watch                     Watch central repo; auto-sync changes
         [--interval N]               Poll/fallback seconds (native inotify /
                                      kqueue / ReadDirectoryChangesW events
                                      wake syncs instantly when available)
     skillshuttle update [skill-name]       Check/apply updates for tracked skills
+    skillshuttle upgrade [--check]         Upgrade the skillshuttle CLI itself from PyPI
     skillshuttle uninstall                 Remove skillshuttle's own links from all
         [--dry-run] [--yes]            products (your skills are kept)
+    skillshuttle products [--paths]        List products / export portable paths as JSON
     skillshuttle drift [product]           Report product-dir skills diverging
                                      from the central repo (new / differs)
-    skillshuttle products [--paths]        List products / export portable paths as JSON
     skillshuttle version                   Show version
 
 Exit codes: 0 success (incl. dry runs / empty results) · 1 operational

@@ -15,6 +15,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **uninstall**: new `skillshuttle uninstall` command - clears the footprint skillshuttle left in the product directories. It scans every product and removes the links that provably point into the central repository (symlinks / junctions, dead ones included), switches the matching entries off in a product's `settings.json`, and reports everything it kept: real directories (skills you installed by hand, or copies left behind when a link creation fell back to copying) and links pointing elsewhere are never deleted. The central repository `~/.agents/skills` and your own skills are never touched. `--dry-run` prints the plan, `--yes` skips the confirmation, `--json` prints the plan (or the result, with `--yes`) as JSON. The CLI distribution itself is not uninstalled by the tool - Windows locks the running `skillshuttle.exe`, so pip usually cannot remove the package it is running from; the command prints the right `pip uninstall` / `uv tool uninstall` line instead
 
+### Docs
+
+- **docs**: the usage block and the three shell-completion scripts now list **every** command - `doctor`, `rollback`, `bundle`, `get`, `upgrade` and `drift` were missing from the completions and five of them from the usage text, so a new user typing `skillshuttle` saw a third of the tool. A new test (`tests/test_completion.py`) compares the registered subcommands against every user-facing list (and checks that the packaged copies of the completions match the repo ones), so the next added command fails the build instead of being invisible
+
 ## v1.0.2 (2026-12-05)
 
 ### Fix

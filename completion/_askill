@@ -20,6 +20,10 @@ _askill_subcommands=(
   sync:'Sync skill(s) to all products'
   list:'List skills in central repository'
   install:'Install a skill (path / GitHub URL / skills.sh shorthand)'
+  bundle:'Export a manifest for team / multi-machine sync'
+  get:'Preview a skill without installing it'
+  doctor:'Environment & repository health diagnostics'
+  rollback:'Restore the pre-update snapshot of a skill'
   remove:'Remove a skill from all products'
   pack:'Package a skill as .zip for DuMate'
   adopt:'Adopt skills from one platform (or all) into the central repo'
@@ -30,7 +34,9 @@ _askill_subcommands=(
   verify:'Check skills against the agentskills.io spec'
   watch:'Watch central repo; auto-sync changes'
   update:'Check/apply updates for tracked skills'
+  upgrade:'Upgrade the skillshuttle CLI itself from PyPI'
   uninstall:'Remove skillshuttles own links from all products'
+  drift:'Report product-dir skills that diverge from the central repo'
   products:'List all supported products'
   version:'Show version'
   help:'Show this help message and exit'
@@ -110,6 +116,41 @@ case $state in
         _arguments -s $_askill_global_flags \
           '--dry-run[Print the plan and change nothing]' \
           '--yes[Skip the confirmation prompt]'
+        ret=0
+        ;;
+      bundle)
+        _arguments -s $_askill_global_flags \
+          '--output[Manifest path]:path:_files' \
+          '--external-only[Only git-sourced skills]'
+        ret=0
+        ;;
+      get)
+        _arguments -s $_askill_global_flags \
+          '--dir[Copy the full skill folder to a temp path]' \
+          '--list[List skills available in the repo]' \
+          '1:source:'
+        ret=0
+        ;;
+      doctor)
+        _arguments -s $_askill_global_flags \
+          '--fix[Print a repair plan (dry-run by default)]' \
+          '--apply[Execute the automatic repairs]'
+        ret=0
+        ;;
+      rollback)
+        _arguments -s $_askill_global_flags \
+          '--list[List skills that have a rollback snapshot]' \
+          '1:skill name:_askill_refresh_dynamic && print -r -- ${_askill_skill_names[@]}'
+        ret=0
+        ;;
+      upgrade)
+        _arguments -s $_askill_global_flags \
+          '--check[Only compare against PyPI, dont upgrade]'
+        ret=0
+        ;;
+      drift)
+        _arguments -s $_askill_global_flags \
+          '1:product short:($_askill_product_shorts)'
         ret=0
         ;;
     esac

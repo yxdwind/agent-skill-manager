@@ -10,7 +10,7 @@
 |-----------|-------------------|
 | 11 个产品 | **14 个产品**（新增 Trae CN、Qoder CN、QwenWork、豆包工作、ZCode 等） |
 | `pip install askill` | **`pip install skillshuttle`**（v1.0.0 起包名统一为 skillshuttle，曾用 cn-skill-sync） |
-| 76 个测试 | **521 个测试**（三平台矩阵 CI） |
+| 76 个测试 | **532 个测试**（三平台矩阵 CI） |
 | `docs/demo.svg` 截图 | **`docs/demo.gif`** 动图（另有 social-preview.png 封面） |
 | PyPI 版即将上线 | 已上线：https://pypi.org/project/cn-skill-sync/（v0.19.0） |
 | 33 个 skill | 本机中央仓库已达 25+ 个公开管理（数字随时间变化，发文前实查） |

@@ -11,7 +11,7 @@
 # and so on. Skill / product names are pulled from the live CLI.
 
 _askill_global_flags="--quiet -q --json"
-_askill_subcommands="status sync list install new publish remove pack adopt audit search verify watch update uninstall products version help"
+_askill_subcommands="status sync list install bundle get doctor rollback new publish remove pack adopt audit search verify watch update upgrade uninstall drift products version help"
 
 # Pull the live list of installed skill names and product short names from the
 # CLI itself - this is the zero-dep equivalent of argcomplete's lazy
@@ -51,8 +51,13 @@ _askill_complete() {
         case "$cmd" in
             sync)         flags="$flags --force" ;;
             install)      flags="$flags --sync --audit --no-audit" ;;
+            bundle)       flags="$flags --output --external-only" ;;
+            get)          flags="$flags --dir --list" ;;
+            doctor)       flags="$flags --fix --apply" ;;
+            rollback)     flags="$flags --list" ;;
             watch)        flags="$flags --interval" ;;
             update)       flags="$flags --check" ;;
+            upgrade)      flags="$flags --check" ;;
             search)       flags="$flags --install" ;;
             uninstall)    flags="$flags --dry-run --yes" ;;
         esac
@@ -67,10 +72,17 @@ _askill_complete() {
 
     # Positional completion per command.
     case "$cmd" in
-        status|remove|pack|verify|update)
+        status|remove|pack|verify|update|rollback)
             if [[ $cword -eq 2 ]]; then
                 [[ -z $_askill_skill_names ]] && _askill_refresh_dynamic
                 COMPREPLY=( $(compgen -W "$_askill_skill_names" -- "$cur") )
+                return 0
+            fi
+            ;;
+        drift)
+            if [[ $cword -eq 2 ]]; then
+                [[ -z $_askill_product_shorts ]] && _askill_refresh_dynamic
+                COMPREPLY=( $(compgen -W "$_askill_product_shorts" -- "$cur") )
                 return 0
             fi
             ;;

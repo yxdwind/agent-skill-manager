@@ -38,6 +38,10 @@ set -l subcmds \
     sync   'Sync skill(s) to all products' \
     list   'List skills in central repository' \
     install 'Install a skill (path / GitHub URL / skills.sh shorthand)' \
+    bundle 'Export a manifest for team / multi-machine sync' \
+    get    'Preview a skill without installing it' \
+    doctor 'Environment & repository health diagnostics' \
+    rollback 'Restore the pre-update snapshot of a skill' \
     remove 'Remove a skill from all products' \
     pack   'Package a skill as .zip for DuMate' \
     adopt  'Adopt skills from one platform (or all) into the central repo' \
@@ -48,7 +52,9 @@ set -l subcmds \
     verify 'Check skills against the agentskills.io spec' \
     watch  'Watch central repo; auto-sync changes' \
     update 'Check/apply updates for tracked skills' \
+    upgrade 'Upgrade the skillshuttle CLI itself from PyPI' \
     uninstall 'Remove skillshuttles own links from all products' \
+    drift  'Report product-dir skills that diverge from the central repo' \
     products 'List all supported products' \
     version 'Show version'
 
@@ -85,11 +91,36 @@ complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = un
 complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = uninstall' \
     -l yes -d 'Skip the confirmation prompt'
 
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = bundle' \
+    -l output -d 'Manifest path'
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = bundle' \
+    -l external-only -d 'Only git-sourced skills'
+
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = get' \
+    -l dir -d 'Copy the full skill folder to a temp path'
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = get' \
+    -l list -d 'List skills available in the repo'
+
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = doctor' \
+    -l fix -d 'Print a repair plan (dry-run by default)'
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = doctor' \
+    -l apply -d 'Execute the automatic repairs'
+
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = rollback' \
+    -l list -d 'List skills that have a rollback snapshot'
+
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = upgrade' \
+    -l check -d 'Only compare against PyPI, do not upgrade'
+
 # Skill-name positionals (single arg).
-for cmd in status remove pack verify update
+for cmd in status remove pack verify update rollback
     complete -c askill -n "__askill_using_command && test (commandline -opc)[2] = $cmd" \
         -a "(__askill_skill_names)" -f
 end
+
+# drift: the optional positional is a product short name.
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = drift' \
+    -a "(__askill_product_shorts)" -f
 
 # adopt: first positional = platform, second = skill.
 complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = adopt && test (count (commandline -opc)) -eq 3' \
