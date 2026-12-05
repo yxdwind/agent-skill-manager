@@ -16,7 +16,7 @@
     </filter>
   </defs>
   <rect width="900" height="620" fill="#0f172a"/>
-  <text x="450" y="35" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="600">Agent Skill Manager — Architecture</text>
+  <text x="450" y="35" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="600">Skillshuttle — Architecture</text>
   <rect x="330" y="60" width="240" height="80" rx="12" fill="url(#cg)" filter="url(#sh)"/>
   <text x="450" y="90" text-anchor="middle" fill="white" font-size="14" font-weight="600">Central Repository</text>
   <text x="450" y="112" text-anchor="middle" fill="#bfdbfe" font-size="12" font-family="monospace">~/.agents/skills/</text>

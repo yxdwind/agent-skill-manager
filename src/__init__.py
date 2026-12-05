@@ -1,4 +1,4 @@
-"""Agent Skill Manager - Cross-platform skill management for domestic AI agent products.
+"""Skillshuttle - Cross-platform skill management for domestic AI agent products.
 
 Layered package layout (mirrors MoneyPrinterTurbo's ``app/`` structure):
     config/       product registry & platform constants

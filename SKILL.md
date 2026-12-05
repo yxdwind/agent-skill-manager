@@ -10,7 +10,7 @@ description: >
 license: MIT
 ---
 
-# Agent Skill Manager
+# Skillshuttle
 
 Cross-platform (macOS / Windows / Linux) skill sync for 14 domestic AI agent products.
 

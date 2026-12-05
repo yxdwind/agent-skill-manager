@@ -40,7 +40,7 @@ Every Chinese AI agent product keeps its skills in its own directory. Developing
 ... and again, every time you change it
 ```
 
-**agent-skill-manager** solves this with a central repository + one-command distribution: edit once, sync everywhere.
+**skillshuttle** solves this with a central repository + one-command distribution: edit once, sync everywhere.
 
 ## Supported Products (14)
 
@@ -292,7 +292,7 @@ Published skills are installable via `askill install owner/repo@skill` and `npx 
 ## Project Structure
 
 ```
-agent-skill-manager/
+skillshuttle/
 ├── pyproject.toml              # PEP 621 project config
 ├── setup.py                    # setuptools compatibility entry
 ├── docs/

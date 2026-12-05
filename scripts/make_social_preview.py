@@ -58,7 +58,7 @@ d.rounded_rectangle([72, 66, 232, 226], radius=28, fill=(255, 255, 255),
 img.paste(logo, (88, 82), logo)
 
 # --- title ---
-d.text((80, 262), "Agent Skill Manager", font=mono(62), fill=WHITE)
+d.text((80, 262), "Skillshuttle", font=mono(62), fill=WHITE)
 
 # --- tagline (CJK) ---
 d.text((84, 356), "\u4e00\u6b21\u5f00\u53d1\uff0c\u5341\u4e94\u7aef\u540c\u6b65", font=zh(34, bold=True), fill=ACCENT2)

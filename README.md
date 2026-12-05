@@ -40,7 +40,7 @@
 ... 每改一次都要重复一遍
 ```
 
-**agent-skill-manager** 用「中央仓库 + 一键分发」解决这个问题：改一处，全同步。
+**skillshuttle** 用「中央仓库 + 一键分发」解决这个问题：改一处，全同步。
 
 ## 支持的产品（14 个）
 
@@ -280,7 +280,7 @@ askill products --json --paths
 ## 项目结构
 
 ```
-agent-skill-manager/
+skillshuttle/
 ├── pyproject.toml              # PEP 621 项目配置
 ├── setup.py                    # setuptools 兼容入口
 ├── docs/

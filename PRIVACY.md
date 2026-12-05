@@ -2,11 +2,11 @@
 
 **生效日期**：2026 年 8 月 27 日
 
-agent-skill-manager 是一个**本地运行**的开源命令行工具（CLI）。它没有账号体系、没有开发者运营的后端服务、没有遥测（telemetry）、没有广告，也没有分析 SDK。
+skillshuttle 是一个**本地运行**的开源命令行工具（CLI）。它没有账号体系、没有开发者运营的后端服务、没有遥测（telemetry）、没有广告，也没有分析 SDK。
 
 ## 本工具处理的数据
 
-取决于你使用的功能，agent-skill-manager 会处理以下数据：
+取决于你使用的功能，skillshuttle 会处理以下数据：
 
 - **skill 文件**：`SKILL.md` 及其辅助文件（脚本、参考文档、资源文件）；
 - **路径配置**：各 AI Agent 产品的 skill 目录路径（如 `~/.openclaw/skills/`）；
@@ -28,7 +28,7 @@ agent-skill-manager 是一个**本地运行**的开源命令行工具（CLI）�
 
 ## 无出售、无广告
 
-agent-skill-manager 不出售个人信息、不构建广告画像、不与数据经纪商共享任何数据、不包含任何分析 SDK。
+skillshuttle 不出售个人信息、不构建广告画像、不与数据经纪商共享任何数据、不包含任何分析 SDK。
 
 ## 变更
 

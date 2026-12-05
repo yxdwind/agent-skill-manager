@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for caring about agent-skill-manager. The project is intentionally
+Thanks for caring about skillshuttle. The project is intentionally
 small (zero runtime deps, stdlib only) and we want to keep it that way —
 so before opening a PR please skim this short guide.
 
@@ -49,7 +49,7 @@ remind you if you forget the type prefix.
 ```sh
 # clone + editable install with dev tooling (ruff, mypy, commitizen)
 git clone git@github.com:yxdwind/skillshuttle.git
-cd agent-skill-manager
+cd skillshuttle
 pip install -e ".[dev]"
 
 # run the full test matrix locally (defaults match CI)

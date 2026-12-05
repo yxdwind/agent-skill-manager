@@ -429,7 +429,7 @@ class TestInstallSync:
                 "https://github.com/yxdwind/skillshuttle",
                 verbose=False
             )
-            assert name == "agent-skill-manager"
+            assert name == "skillshuttle"
             assert ok is True
 
     def test_install_rejects_non_github_url(self, tmp_path):

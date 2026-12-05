@@ -19,7 +19,7 @@ def build_parser(product_count: int) -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="askill",
         description=(
-            "Agent Skill Manager - Cross-platform skill management for "
+            "Skillshuttle - Cross-platform skill management for "
             f"{product_count} domestic AI agent products."
         ),
         exit_on_error=False,   # raise ArgumentError instead of sys.exit (Py3.9+)

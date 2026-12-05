@@ -6,7 +6,7 @@
 
 | 字段 | 内容 |
 |------|------|
-| 作品名 | Agent Skill Manager — 11 个国产 AI Agent 的技能同步与安全评测工具 |
+| 作品名 | Skillshuttle — 14 个国产 AI Agent 的技能同步与安全评测工具 |
 | 一句话简介（短） | 一条命令，管住 11 个国产 AI Agent 的 skill：中央仓库 + symlink 分发 + 安全评测 |
 | 一句话简介（长） | 跨平台 CLI 工具，把散落在 AutoClaw/Kimi/Trae/Qoder/QwenWork/豆包工作等 11 个国产 AI Agent 的 skill 目录统一管理：中央仓库权威源 + junction/symlink 一键分发 + 零依赖安全评测（提示注入/危险代码/敏感信息 A-F 评分），与智谱 GLM-5.2 结对开发 |
 | 仓库链接 | https://github.com/yxdwind/skillshuttle |

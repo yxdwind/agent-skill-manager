@@ -477,7 +477,7 @@ def _print_overlap(*, quiet=False, json_mode=False, threshold=0.6):
 _SUPPORTED_NAMES = ", ".join(p["name"] for p in PRODUCTS)
 
 USAGE = f"""\
-Agent Skill Manager - Cross-platform skill management for domestic AI agent products.
+Skillshuttle - Cross-platform skill management for domestic AI agent products.
 
 Supports {len(PRODUCTS)} products: {_SUPPORTED_NAMES}
 
