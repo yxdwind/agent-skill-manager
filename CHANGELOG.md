@@ -4,11 +4,21 @@ All notable changes to **skillshuttle** are documented in this file.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
-> The package is published on PyPI as **`cn-skill-sync`** (the import
+> The package is published on PyPI as **`skillshuttle`** (v1.0.0+; `cn-skill-sync`
+> frozen at 0.31.0). The import
 > name `agent_skill_manager` is kept for the python package to avoid
-> confusion with skill-creator projects). ``pip install cn-skill-sync``.
+> confusion with skill-creator projects). ``pip install skillshuttle``.
 
 ## Unreleased
+
+## Unreleased
+
+### Fix
+
+- **cli**: the `--help` usage line follows the entry point - `skillshuttle.exe` shows `usage: skillshuttle`, the `askill` alias shows `usage: askill`; it was hardcoded to `askill` so the primary entry showed the wrong brand
+- **cli**: remaining hardcoded `askill <subcommand>` strings in help texts, command lists and hints (~219 places across src and tests) now say `skillshuttle`; real artifact filenames (`.askill-adoptions.json`, `.askill-sources.json`, `askill-manifest.json`), the legacy `askill.exe` name and the alias phrases are kept
+- **cli**: the version banner and the first-run welcome now say `skillshuttle` and the correct product count (14)
+- **docs**: CHANGELOG header blockquote updated to the skillshuttle naming
 
 ## v1.0.0 (2026-12-05)
 
