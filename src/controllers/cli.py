@@ -167,7 +167,7 @@ def _print_list(*, quiet=False, json_mode=False):
 
 def _print_status_grouped(sn, by_skill, product_shorts, term_w, central):
     """Render one skill as a grouped block (v0.25.1, replaces the 6-char
-    squeezed table when 15 products can not fit the terminal).
+    squeezed table when 14 products can not fit the terminal).
 
     Products are grouped by status with full (untruncated) short names,
     wrapped to the terminal width.  ``ok`` hides the per-product method
@@ -211,7 +211,7 @@ def _print_status(skill_name=None, *, quiet=False, json_mode=False):
     - product cell:      12 chars
     - score column:      dropped first when the table gets too wide; the audit
                          verdict is the least actionable info once packed in
-    - when even the score-less table can not fit (15 products on an 80-col
+    - when even the score-less table can not fit (14 products on an 80-col
       terminal), the whole matrix switches to a grouped vertical layout:
       one block per skill, products listed by status with full short names
       (v0.25.1 - replaces the old 6-char truncated columns that squeezed

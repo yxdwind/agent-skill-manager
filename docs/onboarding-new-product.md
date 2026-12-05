@@ -6,7 +6,7 @@
 ## 为什么 SLA 值得投入
 
 每新增一个产品 = 新增一个搜索入口（"XX skills 目录"）+ 一批新用户的自然到达 +
-一篇官宣内容的由头。15 端会自己长成 25 端，工具跟着生态长，这就是本项目的复利杠杆。
+一篇官宣内容的由头。14 端会自己长成 25 端，工具跟着生态长，这就是本项目的复利杠杆。
 
 ## Day 0：发现与建档（当天）
 
@@ -50,7 +50,7 @@
 
 1. **至少一台真机实测**（Windows 优先——junction 行为最特殊）：`skillshuttle sync` / `status` / `remove` 各跑一遍，确认链接生效、产品能加载技能
 2. 更新三处文档：
-   - `README.md` / `README.en.md` 支持矩阵加行（徽章数 15→16 记得同步，grep 旧数字）
+   - `README.md` / `README.en.md` 支持矩阵加行（徽章数 14→15 记得同步，grep 旧数字）
    - `docs/product-paths.md` 加路径参考
    - `docs/product-matrix.md` 能力矩阵加行
 3. `completion/` 补全脚本无需改（从 `products --json` 实时拉取）

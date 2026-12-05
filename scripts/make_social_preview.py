@@ -1,5 +1,9 @@
-"""Render docs/social-preview.png (1280x640) for agent-skill-manager."""
+"""Render docs/social-preview.png (1280x640) for skillshuttle."""
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
+
+REPO = Path(__file__).resolve().parents[1]
 
 W, H = 1280, 640
 DARK = (13, 17, 23)
@@ -51,7 +55,7 @@ def zh(size, bold=False):
 
 
 # --- logo framed as app icon (top-left) ---
-logo = Image.open(r"D:\pythonproject\agent-skill-manager\docs\logo.png").convert("RGBA")
+logo = Image.open(REPO / "docs" / "logo.png").convert("RGBA")
 logo.thumbnail((128, 128), Image.LANCZOS)
 d.rounded_rectangle([72, 66, 232, 226], radius=28, fill=(255, 255, 255),
                     outline=(48, 54, 61), width=2)
@@ -61,13 +65,13 @@ img.paste(logo, (88, 82), logo)
 d.text((80, 262), "Skillshuttle", font=mono(62), fill=WHITE)
 
 # --- tagline (CJK) ---
-d.text((84, 356), "\u4e00\u6b21\u5f00\u53d1\uff0c\u5341\u4e94\u7aef\u540c\u6b65", font=zh(34, bold=True), fill=ACCENT2)
+d.text((84, 356), "\u4e00\u6b21\u5f00\u53d1\uff0c\u5341\u56db\u7aef\u540c\u6b65", font=zh(34, bold=True), fill=ACCENT2)
 d.text((84, 412), "Cross-platform skill sync for", font=mono(25, bold=False), fill=GREY)
-d.text((84, 448), "15 Chinese AI agent products", font=mono(25, bold=False), fill=GREY)
+d.text((84, 448), "14 Chinese AI agent products", font=mono(25, bold=False), fill=GREY)
 
 # --- badges row ---
 badges = [
-    ("15 products", ACCENT),
+    ("14 products", ACCENT),
     ("Zero deps", ACCENT2),
     ("Python 3.10+", (59, 130, 246)),
     ("MIT", GREY),
@@ -85,7 +89,7 @@ d.rounded_rectangle([tx, ty, tx + tw_, ty + th], radius=14, fill=(9, 12, 18),
                     outline=(48, 54, 61), width=2)
 for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
     d.ellipse([tx + 20 + i * 24, ty + 16, tx + 32 + i * 24, ty + 28], fill=c)
-d.text((tx + 20, ty + 48), "$ askill sync", font=mono(23, bold=False), fill=ACCENT2)
+d.text((tx + 20, ty + 48), "$ skillshuttle sync", font=mono(23, bold=False), fill=ACCENT2)
 rows = ["autoclaw", "kimi", "minimax", "trae", "codebuddy", "dumate (zip)", "... +8 more"]
 ly = ty + 96
 for name in rows:
@@ -95,12 +99,14 @@ for name in rows:
         d.ellipse([tx + 22, ly + 8, tx + 34, ly + 20], fill=ACCENT2)  # status dot, no glyph risk
         d.text((tx + 46, ly), name, font=mono(21, bold=False), fill=WHITE)
     ly += 34
-d.text((tx + 20, ly + 6), "15/15 synced", font=mono(21), fill=ACCENT2)
+d.text((tx + 20, ly + 6), "14/14 synced", font=mono(21), fill=ACCENT2)
 
 # --- repo url under terminal, fills bottom-right void (right-aligned to terminal edge) ---
+# Below the badge row (y=512..556), not at ty+th+28 - that put the url on
+# top of the MIT badge.
 _url = "github.com/yxdwind/skillshuttle"
 _urlw = d.textlength(_url, font=mono(20, bold=False))
-d.text((tx + tw_ - _urlw, ty + th + 28), _url, font=mono(20, bold=False), fill=(125, 137, 150))
+d.text((tx + tw_ - _urlw, 574), _url, font=mono(20, bold=False), fill=(125, 137, 150))
 
-img.save(r"D:\pythonproject\agent-skill-manager\docs\social-preview.png", optimize=True)
-print("saved social-preview.png")
+img.save(REPO / "docs" / "social-preview.png", optimize=True)
+print("saved docs/social-preview.png")

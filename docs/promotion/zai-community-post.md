@@ -14,12 +14,12 @@
 所以我做了一个开源 CLI：**agent-skill-manager**（命令 `skillshuttle`），思路是中央仓库 + 一键分发：
 
 - `~/.agents/skills/` 作为唯一权威源
-- `skillshuttle sync` 一条命令，把 skill 用 junction/symlink（不是复制）分发到所有产品——中央改一处，15 个端立即可见
+- `skillshuttle sync` 一条命令，把 skill 用 junction/symlink（不是复制）分发到所有产品——中央改一处，14 个端立即可见
 - `skillshuttle install --sync <github-url>` 直接从 GitHub 装 skill，装完自动同步
 - `skillshuttle adopt autoclaw xxx` 把某个产品里调好的 skill 收编进中央仓库
 - 内置 `skillshuttle audit` 安全评测：提示注入 / 危险代码（curl|sh、exec）/ 敏感信息外发 / 二进制文件，A-F 评分——skill 本质是给 AI 的指令和脚本，装前扫一下很重要
 - Windows 用 junction（不用管理员权限），macOS 用 symlink，失败自动降级复制
-- 已支持 15 个产品：**AutoClaw、Kimi、MiniMax Code、WorkBuddy、Trae（含 Trae CN）、DuMate、CodeBuddy、Comate、Qoder（含 Qoder CN）、QwenWork（千问办公）、DoubaoWork（豆包工作）、ZCode 等**
+- 已支持 14 个产品：**AutoClaw、Kimi、MiniMax Code、WorkBuddy、Trae（含 Trae CN）、DuMate、CodeBuddy、Comate、Qoder（含 Qoder CN）、QwenWork（千问办公）、Qwen Code、DoubaoWork（豆包工作）、ZCode 等**
 
 安装：
 
@@ -29,7 +29,7 @@ pip install skillshuttle        # v1.0.0 起包名/仓库/命令统一（skillsh
 git clone https://github.com/yxdwind/skillshuttle && cd skillshuttle && pip install -e .
 ```
 
-项目与智谱 GLM-5.2 结对开发，GitHub Actions 三平台 CI，497 个测试，MIT 开源。
+项目与智谱 GLM-5.2 结对开发，GitHub Actions 三平台 CI，500 个测试，MIT 开源。
 
 仓库：**https://github.com/yxdwind/skillshuttle**
 
@@ -39,7 +39,7 @@ git clone https://github.com/yxdwind/skillshuttle && cd skillshuttle && pip inst
 
 ## 版本 B：群聊短版（100 字内）
 
-分享个自研开源小工具：写 AutoClaw skill 的朋友如果同时用 Kimi/Trae/Qoder 这些，可以试试 agent-skill-manager（`skillshuttle`）——`~/.agents/skills/` 当中央仓库，`skillshuttle sync` 一条命令 junction 同步到 15 个国产 AI Agent，改一处全端生效。还带个 skill 安全评测（防止装到提示注入/危险脚本的坏 skill）。开源 MIT：https://github.com/yxdwind/skillshuttle 求反馈+star 🙏
+分享个自研开源小工具：写 AutoClaw skill 的朋友如果同时用 Kimi/Trae/Qoder 这些，可以试试 agent-skill-manager（`skillshuttle`）——`~/.agents/skills/` 当中央仓库，`skillshuttle sync` 一条命令 junction 同步到 14 个国产 AI Agent，改一处全端生效。还带个 skill 安全评测（防止装到提示注入/危险脚本的坏 skill）。开源 MIT：https://github.com/yxdwind/skillshuttle 求反馈+star 🙏
 
 ---
 

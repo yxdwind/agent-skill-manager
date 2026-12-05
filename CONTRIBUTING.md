@@ -68,16 +68,16 @@ pre-commit install         # one-time setup
 ## Adding a new product
 
 1. Append a new entry to `PRODUCTS` in `src/config/products.py` with the
-   same shape as the existing 15 entries. `macos_path`, `windows_path`,
+   same shape as the existing 14 entries. `macos_path`, `windows_path`,
    and optionally `linux_path` are the only required product-specific
    fields; everything else (notes, settings_file, extra_dirs_*) is
    optional.
 2. Run `pytest tests/test_products.py` and
    `pytest tests/test_matrix.py::TestDeclarations` to confirm the new
    entry passes the doc-promised invariants (path uniqueness,
-   expected count = 15 → 16, etc.).
-3. Bump the `len(PRODUCTS) == 15` assertions in `tests/test_matrix.py`
-   to 16. There are several of them; the test failure will list them.
+   expected count = 14 → 15, etc.).
+3. Bump the `len(PRODUCTS) == 14` assertions in `tests/test_matrix.py`
+   to 15. There are several of them; the test failure will list them.
 4. Update `docs/product-matrix.md` if the new product needs a row.
 5. Update the **SupportedsProducts** section of `README.md` /
    `README.en.md` so the table stays accurate.

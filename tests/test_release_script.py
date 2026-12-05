@@ -189,6 +189,7 @@ def _fake_repo(tmp_path, monkeypatch):
     (tmp_path / "docs" / "promotion").mkdir(parents=True)
     (tmp_path / "README.md").write_text(
         "![Tests](https://img.shields.io/badge/Tests-362%20passed)](tests/)\n"
+        "![Products](https://img.shields.io/badge/Products-15%20supported-8b5cf6)\n"
         "## 支持的产品（15 个）\n"
         "| 产品覆盖 | 15 个国产 agent（口径：`skillshuttle products`） |\n"
         "│   ├── controllers/cli.py      # CLI 命令（22 commands）\n"
@@ -197,23 +198,54 @@ def _fake_repo(tmp_path, monkeypatch):
         encoding="utf-8")
     (tmp_path / "README.en.md").write_text(
         "![Tests](https://img.shields.io/badge/Tests-362%20passed)](tests/)\n"
+        "![Products](https://img.shields.io/badge/Products-15%20supported-8b5cf6)\n"
         "## Supported Products (15)\n"
         "| Product coverage | 15 domestic Chinese agents (cohort: `skillshuttle products`) |\n"
         "│   ├── controllers/cli.py      # CLI commands (22 commands)\n"
         "│   ├── config/products.py      # 15 product definitions\n"
         "└── tests/                      # 362 tests (25 files, excerpt below)\n",
         encoding="utf-8")
+    (tmp_path / "SKILL.md").write_text(
+        "---\n"
+        "name: agent-skill-manager\n"
+        "description: >\n"
+        "  Cross-platform skill manager for 15 domestic Chinese AI agent products\n",
+        encoding="utf-8")
+    (tmp_path / "package.json").write_text(
+        '{\n  "version": "1.0.1",\n'
+        '  "description": "Cross-platform skill manager for 15 domestic Chinese '
+        'AI agent products (macOS/Windows/Linux)"\n}\n',
+        encoding="utf-8")
+    (tmp_path / "pyproject.toml").write_text(
+        '[project]\n'
+        'name = "skillshuttle"\n'
+        'description = "Skillshuttle - cross-platform skill manager for 15 '
+        'domestic AI agent products"\n',
+        encoding="utf-8")
     (tmp_path / "docs" / "promotion" / "oschina-article.md").write_text(
-        "GitHub Actions 三平台矩阵，362 个测试\n", encoding="utf-8")
+        "GitHub Actions 三平台矩阵，362 个测试\n"
+        "管住 15 个国产 AI Agent 的技能同步\n"
+        "编辑中央仓库的 SKILL.md，15 个产品目录立即看到新版本\n",
+        encoding="utf-8")
     (tmp_path / "docs" / "promotion" / "zai-community-post.md").write_text(
-        "三平台 CI，362 个测试，MIT 开源。\n", encoding="utf-8")
+        "三平台 CI，362 个测试，MIT 开源。\n"
+        "中央改一处，15 个端立即可见\n"
+        "已支持 15 个产品：AutoClaw、Kimi\n"
+        "同步到 15 个国产 AI Agent，改一处全端生效\n",
+        encoding="utf-8")
     (tmp_path / "docs" / "promotion" / "zhihu-answers.md").write_text(
-        "写\"我管理了 29 个 skill\"\"362 个测试\"这类可验证细节\n", encoding="utf-8")
+        "写\"我管理了 29 个 skill\"\"362 个测试\"这类可验证细节\n"
+        "给一张目录对照表（我们 README 的 15 产品表浓缩版）\n",
+        encoding="utf-8")
+    (tmp_path / "docs" / "promotion" / "README.md").write_text(
+        "| 11 个产品 | **15 个产品**（新增 Trae CN 等） |\n"
+        "| 76 个测试 | **296 个测试**（三平台矩阵 CI） |\n",
+        encoding="utf-8")
     monkeypatch.setattr(rel, "REPO", tmp_path)
     return tmp_path
 
 
-FACTS = rel.Facts(tests=423, test_files=33, commands=22, products=15)
+FACTS = rel.Facts(tests=423, test_files=33, commands=22, products=14)
 
 
 def test_sync_numbers_rewrites_every_public_number(tmp_path, monkeypatch):
@@ -223,12 +255,51 @@ def test_sync_numbers_rewrites_every_public_number(tmp_path, monkeypatch):
     assert "Tests-423" in readme
     assert "423 个测试（33 个文件" in readme
     assert "（22 commands）" in readme
-    assert "15 个产品定义" in readme
+    assert "14 个产品定义" in readme
     en = (tmp_path / "README.en.md").read_text(encoding="utf-8")
     assert "423 tests (33 files" in en
     assert "(22 commands)" in en
     assert "362" not in readme
     assert changed
+
+
+def test_sync_numbers_rewrites_the_products_badge(tmp_path, monkeypatch):
+    """The products badge drifted once because it had no rewrite rule.
+
+    It is the most-read number on the page, so it must come from
+    ``len(PRODUCTS)`` like every other public number.
+    """
+    _fake_repo(tmp_path, monkeypatch)
+    rel.sync_numbers(FACTS)
+    readme = (tmp_path / "README.md").read_text(encoding="utf-8")
+    en = (tmp_path / "README.en.md").read_text(encoding="utf-8")
+    assert "Products-14" in readme
+    assert "Products-14" in en
+    assert "Products-15" not in readme
+    assert "Products-15" not in en
+
+
+def test_sync_numbers_rewrites_the_product_count_outside_the_readme(tmp_path, monkeypatch):
+    """The count also lives in the skill manifest and the package metadata."""
+    _fake_repo(tmp_path, monkeypatch)
+    rel.sync_numbers(FACTS)
+    skill = (tmp_path / "SKILL.md").read_text(encoding="utf-8")
+    pkg = (tmp_path / "package.json").read_text(encoding="utf-8")
+    pyproject = (tmp_path / "pyproject.toml").read_text(encoding="utf-8")
+    assert "for 14 domestic Chinese AI agent products" in skill
+    assert "for 14 domestic Chinese AI agent products" in pkg
+    assert "for 14 domestic AI agent products" in pyproject
+
+
+def test_sync_numbers_keeps_the_before_column_of_the_comparison_table(tmp_path, monkeypatch):
+    """The promotion table contrasts the old count with the new one."""
+    _fake_repo(tmp_path, monkeypatch)
+    rel.sync_numbers(FACTS)
+    table = (tmp_path / "docs" / "promotion" / "README.md").read_text(encoding="utf-8")
+    assert "11 个产品" in table
+    assert "**14 个产品**" in table
+    assert "76 个测试" in table
+    assert "**423 个测试**" in table
 
 
 def test_sync_numbers_dry_run_changes_nothing(tmp_path, monkeypatch):

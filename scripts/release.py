@@ -273,6 +273,11 @@ REWRITES: list[Rewrite] = [
     # the old "Tests-N passed" wording is accepted so the migration works.
     Rewrite("README.md", r"Tests-\d+(?:%20passed)?", "Tests-{tests}", "README badge"),
     Rewrite("README.en.md", r"Tests-\d+(?:%20passed)?", "Tests-{tests}", "README.en badge"),
+    # The products badge was added after the first sync run and drifted on
+    # its own - it is rewritten from ``len(PRODUCTS)`` like every other
+    # public number so a product add/remove cannot leave it stale.
+    Rewrite("README.md", r"Products-\d+", "Products-{products}", "README products badge"),
+    Rewrite("README.en.md", r"Products-\d+", "Products-{products}", "README.en products badge"),
     Rewrite("README.md", r"# \d+ 个测试（\d+ 个文件", "# {tests} 个测试（{test_files} 个文件",
             "README project tree (tests)"),
     Rewrite("README.en.md", r"# \d+ tests \(\d+ files", "# {tests} tests ({test_files} files",
@@ -300,6 +305,36 @@ REWRITES: list[Rewrite] = [
             "promotion draft (zai)"),
     Rewrite("docs/promotion/zhihu-answers.md", r"\d+ 个测试", "{tests} 个测试",
             "promotion draft (zhihu)"),
+    # The product count is a public number too: a draft that still says "15"
+    # while ``skillshuttle products`` prints 14 is the same drift class the
+    # badges had.
+    Rewrite("SKILL.md", r"for \d+ domestic Chinese AI agent products",
+            "for {products} domestic Chinese AI agent products",
+            "SKILL frontmatter (products)"),
+    Rewrite("package.json", r"for \d+ domestic Chinese AI agent products",
+            "for {products} domestic Chinese AI agent products",
+            "package.json description (products)"),
+    Rewrite("pyproject.toml", r"for \d+ domestic AI agent products",
+            "for {products} domestic AI agent products",
+            "pyproject description (products)"),
+    Rewrite("docs/promotion/oschina-article.md", r"\d+ 个国产 AI Agent",
+            "{products} 个国产 AI Agent", "promotion draft (oschina, products)"),
+    Rewrite("docs/promotion/oschina-article.md", r"\d+ 个产品目录",
+            "{products} 个产品目录", "promotion draft (oschina, product dirs)"),
+    Rewrite("docs/promotion/zai-community-post.md", r"\d+ 个端",
+            "{products} 个端", "promotion draft (zai, endpoints)"),
+    Rewrite("docs/promotion/zai-community-post.md", r"已支持 \d+ 个产品",
+            "已支持 {products} 个产品", "promotion draft (zai, products)"),
+    Rewrite("docs/promotion/zai-community-post.md", r"\d+ 个国产 AI Agent",
+            "{products} 个国产 AI Agent", "promotion draft (zai, agents)"),
+    Rewrite("docs/promotion/zhihu-answers.md", r"\d+ 产品表",
+            "{products} 产品表", "promotion draft (zhihu, product table)"),
+    # The comparison table keeps its "before" cell - only the bolded
+    # "after" number is the live one.
+    Rewrite("docs/promotion/README.md", r"\*\*\d+ 个产品\*\*",
+            "**{products} 个产品**", "promotion README (products)"),
+    Rewrite("docs/promotion/README.md", r"\*\*\d+ 个测试\*\*",
+            "**{tests} 个测试**", "promotion README (tests)"),
 ]
 
 

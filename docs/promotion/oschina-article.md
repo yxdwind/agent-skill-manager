@@ -1,13 +1,13 @@
 # 开源中国（OSCHINA）同步文章
 
 > 基于 Vibe Work 参赛文章适配：OSCHINA 读者更看重技术实现与工程实践，弱化比赛语境，强化架构与代码。
-> 标题候选：①《用 Python 标准库管理 15 个国产 AI Agent 的技能同步》②《junction + 中央仓库：解决国产 AI Agent 的 skill 割裂问题》
+> 标题候选：①《用 Python 标准库管理 14 个国产 AI Agent 的技能同步》②《junction + 中央仓库：解决国产 AI Agent 的 skill 割裂问题》
 >
 > **发文前实查**：产品数、测试数、中央仓库 skill 数随时间变化，发布前用 `skillshuttle status` / `skillshuttle list` 重新核对。
 
 ---
 
-## 用 Python 标准库，管住 15 个国产 AI Agent 的技能同步
+## 用 Python 标准库，管住 14 个国产 AI Agent 的技能同步
 
 ### 背景
 
@@ -22,7 +22,7 @@ Agent Skills 正在成为 AI 编程工具的标配扩展机制（一个文件夹
 - **Windows**：`mklink /J` 创建 junction——不需要管理员权限，这是选 junction 而非 symlink 的关键原因
 - **macOS**：`ln -s` 创建 symlink
 - **降级策略**：链接创建失败（权限、跨盘等）自动降级为整目录复制
-- **效果**：编辑中央仓库的 SKILL.md，15 个产品目录"立即"看到新版本，零同步延迟
+- **效果**：编辑中央仓库的 SKILL.md，14 个产品目录"立即"看到新版本，零同步延迟
 
 实现上有三个坑值得记录：
 
@@ -42,7 +42,7 @@ skill 本质是"给 AI 的提示词 + 可执行脚本"，跨工具复用放大�
 
 ### 工程实践
 
-- GitHub Actions 三平台矩阵（ubuntu/windows/macOS × Python 3.10/3.13），497 个测试
+- GitHub Actions 三平台矩阵（ubuntu/windows/macOS × Python 3.10/3.13），500 个测试
 - PyPI：`pip install skillshuttle`
 - 与智谱 GLM-5.2 结对开发：AI 负责实现与测试用例生成，人负责需求收敛、跨文档一致性（架构图/README/代码三方同步是 AI 最容易漏的）与验收
 

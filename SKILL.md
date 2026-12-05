@@ -1,10 +1,10 @@
 ---
 name: agent-skill-manager
 description: >
-  Cross-platform skill manager for 15 domestic Chinese AI agent products
-  (AutoClaw2, Kimi, MiniMax Code, WorkBuddy, Trae, Trae CN, TRAE SOLO CN,
-  DuMate, CodeBuddy, Comate, Qoder CN, Qoder CN IDE, QwenWork, DoubaoWork,
-  ZCode). Installs as the `skillshuttle` CLI — sync your skills to all products
+  Cross-platform skill manager for 14 domestic Chinese AI agent products
+  (AutoClaw2, Kimi, MiniMax Code, WorkBuddy, Trae, Trae CN, DuMate,
+  CodeBuddy, Comate, Qoder CN, QwenWork, Qwen Code, DoubaoWork, ZCode).
+  Installs as the `skillshuttle` CLI — sync your skills to all products
   with one command. Use when the user wants to manage, install, sync, or
   remove Agent Skills across multiple AI coding tools and platforms.
 license: MIT
@@ -91,15 +91,18 @@ package `agent-skill-manager` (`sm`) is another, dormant project.
 | WorkBuddy | Tencent | symlink + settings.json |
 | Trae | ByteDance | symlink/junction |
 | Trae CN | ByteDance | symlink/junction |
-| TRAE SOLO CN | ByteDance | symlink/junction |
 | DuMate | Baidu | pack .zip |
 | CodeBuddy | Tencent | symlink + settings.json |
 | Comate / Wenxin Kuaima | Baidu | symlink/junction |
 | Qoder CN | Alibaba | symlink/junction |
-| Qoder CN IDE | Alibaba | symlink/junction |
 | QwenWork / Qianwen Office | Alibaba | symlink/junction |
+| Qwen Code | Alibaba | symlink/junction |
 | DoubaoWork | ByteDance | symlink/junction |
 | ZCode | ZCode | symlink/junction |
+
+> 14 entries = 14 rows in `src/config/products.py`. TRAE SOLO CN shares the
+> Trae CN directory and Qoder CN IDE shares the Qoder CN directory, so both
+> are aliases of one row rather than extra products.
 
 ## Adding New Products
 
