@@ -11,6 +11,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## v1.0.1 (2026-12-05)
+
+### Fix
+
+- **cli**: sweep remaining askill command mentions to skillshuttle in help and output
+- **cli**: usage line follows the entry point (skillshuttle primary, askill alias)
+- **welcome**: 14 products (was 15) + test expectation follows the skillshuttle banner
+- **cli**: version banner and welcome say skillshuttle, not agent-skill-manager
+
+### Docs
+
+- **changelog**: post-1.0.0 fixes into Unreleased; header blockquote says skillshuttle
+- metrics row for the v1.0.0 skillshuttle rebrand release
+
 ## Unreleased
 
 ### Fix
