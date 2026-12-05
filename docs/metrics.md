@@ -54,6 +54,7 @@ python scripts/check_upstream_paths.py --json
 | 2026-12 | 12-03 | 2 | — | — | 2 | 9 | 发布 **v0.30.0**（平台瘦身：删 TRAE SOLO CN——SOLO Agent 已并入 Trae 统一 Agent（docs.trae.cn changelog 实证）、删 Qoder CN IDE——与 Qoder CN 共目录的纯别名；显示名对齐品牌现状：Kimi Code CLI / 千问办公；Comate note 记 2026-09 组织并入百度搭子）：release workflow `47120709615` success、PyPI `cn-skill-sync==0.30.0`、GitHub Release 已建；13 products / 489 tests |
 | 2026-12 | 12-03 | 2 | — | — | 2 | 9 | 发布 **v0.31.0**（加 Qwen Code——阿里开源 CLI `~/.qwen/skills/` 三平台，原生扫 `~/.agents/skills/`，上游 npx skills 已列且路径一致；askill-ops 同步发 1.4.0 对齐 14 平台口径）：release workflow `47127473288` success、PyPI `cn-skill-sync==0.31.0`、GitHub Release 已建；14 products / 489 tests / 22 commands |
 | 2026-12 | 12-05 | 2 | — | — | 2 | 9 | **三名统一 skillshuttle + v1.0.0**：GitHub 仓库 agent-skill-manager→yxdwind/skillshuttle（旧 URL 301）、PyPI 包 cn-skill-sync→skillshuttle（旧包冻结 0.31.0）、CLI 主命令 skillshuttle（askill 永久别名）；发 **v1.0.0**（release workflow `47464523177` success、PyPI `skillshuttle==1.0.0`、GitHub Release 已建）；askill-ops 1.5.0 同步口径（`baf78f3`）；50 星评分 Alpha→Beta；首装冒烟双入口 ✓；后续 patch：welcome 版本横幅/产品数残留（9e0698f） |
+| 2026-12 | 12-05 | 4 | — | — | 4 | 9 | 发布 **v1.0.1**（post-1.0.0 修复包：prog 按入口名动态 `98093c7`、help/输出残留 askill 清扫 ~219 处 `0ee0b9c`、版本横幅/welcome 14 产品 `ee624ee`/`9e0698f`、CHANGELOG 头部横幅）：release workflow `47483970165` success、PyPI `skillshuttle==1.0.1`、GitHub Release 已建；真装冒烟：banner/usage/别名全对，help 残留仅 manifest 文件名（刻意保留） |
 
 > 每月更新一行即可。**「非发版日基线」**是关键指标：把发版当天的自测下载剔除后，才能看出真实用户是否增长。
 > 若该值连续两月不涨，而上游国产条目数持续上升 → Bear 情景（标准收敛）正在发生，应把重心从路径同步迁到审计/门禁。
