@@ -76,6 +76,7 @@ package `agent-skill-manager` (`sm`) is another, dormant project.
 | `skillshuttle adopt <platform\|all> [name]` | Adopt skills from one product (or every product) into the central repo |
 | `skillshuttle remove <name>` | Remove a skill from central repo and all products |
 | `skillshuttle update [name]` | Check/apply updates for skills installed from GitHub |
+| `skillshuttle uninstall [--dry-run] [--yes]` | Remove skillshuttle's own links from all products (your skills are kept) |
 | `skillshuttle watch` | Auto-sync on every change (native fs events, Ctrl+C to stop) |
 | `skillshuttle pack <name>` | Package a skill as .zip for DuMate upload |
 | `skillshuttle products` | List all supported products |

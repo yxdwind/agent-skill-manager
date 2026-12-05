@@ -43,9 +43,12 @@ set -l subcmds \
     adopt  'Adopt skills from one platform (or all) into the central repo' \
     audit  'Security audit of skill(s) in central repo' \
     search 'Search skills.sh; N installs that result' \
-    new    'Scaffold a new skill in the central repository' \n    publish 'Publish a skill from the central repo to a git repository' \n    verify 'Check skills against the agentskills.io spec' \
+    new    'Scaffold a new skill in the central repository' \
+    publish 'Publish a skill from the central repo to a git repository' \
+    verify 'Check skills against the agentskills.io spec' \
     watch  'Watch central repo; auto-sync changes' \
     update 'Check/apply updates for tracked skills' \
+    uninstall 'Remove skillshuttles own links from all products' \
     products 'List all supported products' \
     version 'Show version'
 
@@ -76,6 +79,11 @@ complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = up
 
 complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = search' \
     -l install -d 'Install the Nth result'
+
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = uninstall' \
+    -l dry-run -d 'Print the plan and change nothing'
+complete -c askill -n '__askill_using_command && test (commandline -opc)[2] = uninstall' \
+    -l yes -d 'Skip the confirmation prompt'
 
 # Skill-name positionals (single arg).
 for cmd in status remove pack verify update

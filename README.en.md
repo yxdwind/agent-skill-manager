@@ -11,7 +11,7 @@
 > ⚠️ **Do not `pip install askill`** — the `askill` package on PyPI is an unrelated project. Install with `pip install skillshuttle`; the command is `skillshuttle` (the `askill` alias also works).
 > 📦 **Upgrading from 0.x**: full guide at [docs/upgrade-to-1.0.md](docs/upgrade-to-1.0.md) (TL;DR: `pip uninstall cn-skill-sync` → `pip install skillshuttle`, zero data loss).
 
-[![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-500-22c55e)](tests/)
+[![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-521-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/skillshuttle)](https://skills.sh/yxdwind/skillshuttle)
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/skillshuttle)
@@ -262,6 +262,10 @@ skillshuttle sync --gc
 # compares against PyPI, then lets pip do the replacement)
 skillshuttle upgrade [--check]
 
+# Uninstall cleanup: drop the links skillshuttle left in the product
+# directories (your own skills and the central repo are kept)
+skillshuttle uninstall [--dry-run] [--yes]
+
 # List all supported products
 skillshuttle products
 
@@ -306,14 +310,14 @@ skillshuttle/
 │   ├── __init__.py / __main__.py
 │   ├── config/products.py      # 14 product definitions (paths / sync method /
 │   │                           # settings / shared dirs / frontmatter needs, declarative)
-│   ├── controllers/cli.py      # CLI commands (22 commands)
+│   ├── controllers/cli.py      # CLI commands (23 commands)
 │   ├── models/                 # TypedDict data shapes
 │   ├── services/               # business logic (sync / audit / watch / sources
 │   │                           #             / registry / spec / welcome (first-run))
 │   └── utils/                  # filesystem.py (cross-platform file ops)
 │                               # watcher.py (native fs events: inotify/kqueue/ReadDirectoryChangesW)
 ├── .github/ISSUE_TEMPLATE/     # new-product support request (user files it, supported within a week)
-└── tests/                      # 500 tests (36 files, excerpt below)
+└── tests/                      # 521 tests (37 files, excerpt below)
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py
@@ -376,6 +380,33 @@ Install-mode aware (PEP 610 `direct_url.json`):
 - **pip-less environments** (uv tool venvs): hints `uv tool upgrade skillshuttle`
 
 Windows note: the running skillshuttle.exe is replaced via pip's rename handling (pip >= 21.1); if a file lock is reported, close other skillshuttle processes and retry.
+
+### skillshuttle uninstall — uninstall cleanup
+
+`skillshuttle uninstall` clears the footprint skillshuttle left in the **product directories**: it scans every product, removes the links that provably point into the central repository (symlinks / junctions), and switches the matching entries off in the product's `settings.json`.
+
+```bash
+skillshuttle uninstall --dry-run    # print the plan, change nothing
+skillshuttle uninstall              # print the plan -> confirm -> execute
+skillshuttle uninstall --yes        # skip the confirmation (scripts)
+skillshuttle uninstall --json       # machine-readable: on its own it prints the plan; with --yes it executes and prints the result
+```
+
+Two hard rules:
+
+- **Only links, never data** - **real directories** in a product directory (a skill you installed by hand, or a copy left behind when a link creation fell back to copying) are **kept** and listed; links pointing outside the central repository are kept too. Leaving litter behind beats deleting your data.
+- **The central repo is never touched** - `~/.agents/skills` holds your own skills; an uninstall does not delete it.
+
+The CLI itself is removed by the command the tool prints at the end (on Windows the running `skillshuttle.exe` is locked, so pip often fails to uninstall the package it is running from - the tool cleans up and hands you the command):
+
+```
+Removed 1648 link(s).
+Central repository kept: C:\Users\<you>\.agents\skills (127 skill(s)).
+To remove the CLI itself, run:
+  pip uninstall skillshuttle
+```
+
+An editable install (source checkout) gets "this directory is the code, delete it yourself" instead; a machine still running the pre-rename `cn-skill-sync` 0.x gets the matching uninstall command.
 
 ## skills.sh Ecosystem (v0.11.0)
 

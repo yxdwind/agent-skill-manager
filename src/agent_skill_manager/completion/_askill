@@ -30,6 +30,7 @@ _askill_subcommands=(
   verify:'Check skills against the agentskills.io spec'
   watch:'Watch central repo; auto-sync changes'
   update:'Check/apply updates for tracked skills'
+  uninstall:'Remove skillshuttles own links from all products'
   products:'List all supported products'
   version:'Show version'
   help:'Show this help message and exit'
@@ -103,6 +104,12 @@ case $state in
         _arguments -s $_askill_global_flags \
           '1:platform short:(all $_askill_product_shorts)' \
           '2:skill name:_askill_refresh_dynamic && print -r -- ${_askill_skill_names[@]}'
+        ret=0
+        ;;
+      uninstall)
+        _arguments -s $_askill_global_flags \
+          '--dry-run[Print the plan and change nothing]' \
+          '--yes[Skip the confirmation prompt]'
         ret=0
         ;;
     esac

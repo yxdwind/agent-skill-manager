@@ -102,6 +102,23 @@ def add_upgrade(sub, *, quiet, common) -> None:
     )
 
 
+def add_uninstall(sub, *, quiet, common) -> None:
+    """Register ``uninstall`` (remove skillshuttle's own footprint)."""
+    p_uninstall = sub.add_parser(
+        "uninstall",
+        help="Remove skillshuttle's links from all products (your skills are kept)",
+        parents=[common],
+    )
+    p_uninstall.add_argument(
+        "--dry-run", action="store_true",
+        help="Print the plan and change nothing",
+    )
+    p_uninstall.add_argument(
+        "--yes", action="store_true",
+        help="Skip the confirmation prompt",
+    )
+
+
 def add_version(sub, *, quiet, common) -> None:
     """Register ``version`` (flags unchanged from the monolithic parser)."""
     sub.add_parser("version", help="Show version", parents=[quiet])

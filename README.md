@@ -14,7 +14,7 @@
 [![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Platform](https://img.shields.io/badge/Platform-macOS%20%7C%20Windows%20%7C%20Linux-0078D4?logo=linux&logoColor=white)](https://github.com/yxdwind/skillshuttle)
 [![License](https://img.shields.io/badge/License-MIT-22c55e?logo=opensourceinitiative&logoColor=white)](LICENSE)
-[![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-500-22c55e)](tests/)
+[![CI](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml/badge.svg)](https://github.com/yxdwind/skillshuttle/actions/workflows/ci.yml) [![Tests](https://img.shields.io/badge/Tests-521-22c55e)](tests/)
 [![skills.sh](https://skills.sh/b/yxdwind/skillshuttle)](https://skills.sh/yxdwind/skillshuttle)
 [![Products](https://img.shields.io/badge/Products-14%20supported-8b5cf6)](#支持的产品)
 
@@ -252,6 +252,9 @@ skillshuttle sync --gc
 # 工具自升级（v0.29.0）：升级 skillshuttle 本体（pip/uv 托管；对比 PyPI 后由 pip 执行）
 skillshuttle upgrade [--check]
 
+# 卸载清理：清掉 skillshuttle 在各产品目录留下的链接（你自己的 skill 与中央仓库保留）
+skillshuttle uninstall [--dry-run] [--yes]
+
 # 列出所有支持的产品
 skillshuttle products
 
@@ -294,14 +297,14 @@ skillshuttle/
 │   ├── __init__.py / __main__.py
 │   ├── config/products.py      # 14 个产品定义（路径/sync方式/settings/共享目录/
 │   │                           # 产品级 frontmatter 要求，全部声明式）
-│   ├── controllers/cli.py      # CLI 命令（22 commands）
+│   ├── controllers/cli.py      # CLI 命令（23 commands）
 │   ├── models/                 # TypedDict 数据模型
 │   ├── services/               # 业务逻辑（sync / audit / watch / sources
 │   │                           #             / registry / spec / welcome（首跑引导））
 │   └── utils/                  # filesystem.py（跨平台文件操作）
 │                               # watcher.py（原生文件事件：inotify/kqueue/ReadDirectoryChangesW）
 ├── .github/ISSUE_TEMPLATE/     # 新产品支持请求模板（用户填报 → 一周内适配）
-└── tests/                      # 500 个测试（36 个文件，下方为节选）
+└── tests/                      # 521 个测试（37 个文件，下方为节选）
     ├── test_products.py
     ├── test_utils.py
     ├── test_core.py
@@ -364,6 +367,33 @@ skillshuttle upgrade --json     # 机器可读（current / latest / upgrade_avai
 - **无 pip 的环境**（uv tool venv）：提示 `uv tool upgrade skillshuttle`
 
 Windows 说明：运行中的 skillshuttle.exe 由 pip 的重命名机制替换（pip ≥ 21.1）；万一报文件锁，关闭其他 skillshuttle 进程后重试。
+
+### skillshuttle uninstall — 卸载清理
+
+`skillshuttle uninstall` 把 skillshuttle 在**各产品目录**留下的足迹收干净：逐个产品扫描，把**能证明指向中央仓库**的链接（symlink / junction）删掉，并关掉对应产品在 `settings.json` 里的技能开关。
+
+```bash
+skillshuttle uninstall --dry-run    # 只打印计划，不动任何东西
+skillshuttle uninstall              # 打印计划 → 确认 → 执行
+skillshuttle uninstall --yes        # 跳过确认（脚本用）
+skillshuttle uninstall --json       # 机器可读：--json 单独用只输出计划；配合 --yes 则执行并输出结果
+```
+
+两条硬规则：
+
+- **只删链接，不删数据**——产品目录里的**真实目录**（自己手工装的 skill，或链接创建失败降级复制出来的）**原样保留**并列出；指向中央仓库之外的链接也保留。宁可留垃圾，不误删。
+- **中央仓库不动**——`~/.agents/skills` 里是你自己的 skill，卸载不碰它。
+
+CLI 本体由命令末尾给出的那条指令卸载（Windows 上运行中的 `skillshuttle.exe` 被占用，pip 卸自己常常失败，所以工具只负责清理并把命令交给你）：
+
+```
+Removed 1648 link(s).
+Central repository kept: C:\Users\<你>\.agents\skills (127 skill(s)).
+To remove the CLI itself, run:
+  pip uninstall skillshuttle
+```
+
+editable 安装（源码 checkout）会改成提示「这个目录就是代码本身，请自行删除」；装的是改名前的 `cn-skill-sync` 0.x 时给出对应的那条卸载指令。
 
 ## skills.sh 生态接入（v0.11.0）
 

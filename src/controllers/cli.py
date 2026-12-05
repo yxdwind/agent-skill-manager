@@ -508,6 +508,8 @@ Usage:
                                      kqueue / ReadDirectoryChangesW events
                                      wake syncs instantly when available)
     skillshuttle update [skill-name]       Check/apply updates for tracked skills
+    skillshuttle uninstall                 Remove skillshuttle's own links from all
+        [--dry-run] [--yes]            products (your skills are kept)
     skillshuttle drift [product]           Report product-dir skills diverging
                                      from the central repo (new / differs)
     skillshuttle products [--paths]        List products / export portable paths as JSON
@@ -961,6 +963,56 @@ def _cmd_update(skill_name, check_only, *, quiet=False, json_mode=False):
         update_skill(name, verbose=not quiet)
 
 
+def _cmd_uninstall(args: argparse.Namespace) -> int:
+    """``skillshuttle uninstall`` body: drop skillshuttle's managed links.
+
+    The CLI never removes its own distribution: on Windows the running
+    ``skillshuttle.exe`` is locked by the loader, so ``pip uninstall``
+    fails on the very file it is trying to delete.  The command cleans up
+    what it *can* clean up - the links in every product directory - and
+    prints the command that removes the package.
+
+    Only links whose target provably points into the central repository
+    are removed; real directories and links pointing elsewhere are kept
+    and reported.
+    """
+    from ..services import uninstall as un
+
+    quiet = bool(getattr(args, "quiet", False))
+    json_mode = bool(getattr(args, "json_mode", False))
+    dry_run = bool(getattr(args, "dry_run", False))
+    assume_yes = bool(getattr(args, "yes", False))
+
+    plan = un.build_plan()
+
+    # ``--json`` is an output format, not a mode: on its own it prints the
+    # plan and changes nothing (a prompt would pollute the JSON stream).
+    if json_mode:
+        if not assume_yes:
+            print(json.dumps(plan, ensure_ascii=False, indent=2))
+            return 0
+        result = un.apply_plan(plan, verbose=False)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return 0
+
+    if not quiet:
+        un.print_plan(plan)
+    if dry_run:
+        return 0
+
+    if not assume_yes:
+        try:
+            answer = input("Confirm uninstall? [y/N] ")
+        except EOFError:
+            answer = ""
+        if answer.strip().lower() not in {"y", "yes"}:
+            print("Cancelled - nothing was changed.")
+            return 1
+
+    un.apply_plan(plan, verbose=not quiet)
+    return 0
+
+
 # ---------------------------------------------------------------- dispatch
 # Command -> handler table (health check 2026-10-31 §9). Each handler takes
 # the parsed Namespace and returns an exit code (None counts as success).
@@ -1330,6 +1382,7 @@ _HANDLERS: dict[str, Callable[[argparse.Namespace], int | None]] = {
     "watch": _dispatch_watch,
     "update": lambda a: _cmd_update(a.skill_name, a.check, quiet=a.quiet, json_mode=a.json_mode),
     "upgrade": _cmd_upgrade,
+    "uninstall": _cmd_uninstall,
     "products": lambda a: (
         _print_product_paths()
         if getattr(a, "paths", False)
