@@ -10,7 +10,7 @@ def test_welcome_prints_once(tmp_path, capsys):
     """First call prints the banner, second call is silent."""
     assert welcome.maybe_print_welcome(central=tmp_path) is True
     out = capsys.readouterr().out
-    assert "agent-skill-manager" in out
+    assert "skillshuttle" in out
     assert "askill status" in out
     assert "github.com/yxdwind/skillshuttle" in out
 

@@ -39,7 +39,7 @@ def maybe_print_welcome(quiet: bool = False, json_mode: bool = False,
         from .. import __version__
         print(
             f"skillshuttle v{__version__} - one repo, synced to "
-            "15 domestic AI agent products. "
+            "14 domestic AI agent products. "
             "Start with: askill status   (github.com/yxdwind/skillshuttle)"
         )
         base.mkdir(parents=True, exist_ok=True)
