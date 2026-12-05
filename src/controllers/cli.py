@@ -971,7 +971,7 @@ def _cmd_update(skill_name, check_only, *, quiet=False, json_mode=False):
 def _print_version() -> None:
     from .. import __version__
 
-    print(f"agent-skill-manager v{__version__}")
+    print(f"skillshuttle v{__version__}")
 
 
 def _dispatch_install(args: argparse.Namespace) -> int:
