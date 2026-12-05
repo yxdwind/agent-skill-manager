@@ -11,6 +11,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+### Fix
+
+- **scripts**: the product count was published by hand, so it drifted - the README badge said 15 while `skillshuttle products` printed 14. `release.py` now rewrites the products badge, `SKILL.md`, `package.json`, `pyproject.toml` and the promo drafts from `len(PRODUCTS)` like every other public number, so the `release.py --check` gate (a CI job) fails on the next drift instead of letting it ship
+
+### Docs
+
+- **docs**: the product count now reads 14 everywhere it is published - the README badges (both languages), `SKILL.md`'s frontmatter, `package.json`'s description, `CONTRIBUTING.md` and the four `docs/promotion/` drafts; `SKILL.md`'s product table now mirrors the 14 rows of `src/config/products.py` (TRAE SOLO CN and Qoder CN IDE are aliases of Trae CN / Qoder CN, and Qwen Code was missing)
+- **docs**: a customer upgrade guide for machines still on the frozen `cn-skill-sync` 0.x distribution - per-scenario steps (pip / pipx / uv / from source), a verification checklist, an asset-safety statement, a rollback path and an FAQ (`docs/upgrade-to-1.0.md`)
+- **assets**: `docs/social-preview.png` and `docs/demo.gif` regenerated - they advertised "15 products" and the pre-rename `askill` command; their generators no longer hardcode the old project path and now write into this repository
+
 ## v1.0.1 (2026-12-05)
 
 ### Fix
@@ -24,15 +34,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 - **changelog**: post-1.0.0 fixes into Unreleased; header blockquote says skillshuttle
 - metrics row for the v1.0.0 skillshuttle rebrand release
-
-## Unreleased
-
-### Fix
-
-- **cli**: the `--help` usage line follows the entry point - `skillshuttle.exe` shows `usage: skillshuttle`, the `askill` alias shows `usage: askill`; it was hardcoded to `askill` so the primary entry showed the wrong brand
-- **cli**: remaining hardcoded `askill <subcommand>` strings in help texts, command lists and hints (~219 places across src and tests) now say `skillshuttle`; real artifact filenames (`.askill-adoptions.json`, `.askill-sources.json`, `askill-manifest.json`), the legacy `askill.exe` name and the alias phrases are kept
-- **cli**: the version banner and the first-run welcome now say `skillshuttle` and the correct product count (14)
-- **docs**: CHANGELOG header blockquote updated to the skillshuttle naming
 
 ## v1.0.0 (2026-12-05)
 
